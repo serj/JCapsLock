@@ -1,0 +1,4 @@
+[submodule "capslock-proto"]
+	path = capslock-proto
+	url = https://github.com/jcd2/capslock.git
+	branch = import

@@ -1,0 +1,178 @@
+# Java Capability Mappings
+# Format: method <fully_qualified_method> <CAPABILITY>
+# Using standard Java notation with dots (.)
+
+# ===== java.awt =====
+method java.awt.Desktop.open CAPABILITY_EXEC
+method java.awt.Desktop.browse CAPABILITY_EXEC
+method java.awt.Desktop.mail CAPABILITY_EXEC
+method java.awt.Desktop.edit CAPABILITY_EXEC
+method java.awt.Desktop.print CAPABILITY_EXEC
+
+# ===== java.io =====
+method java.io.File.delete CAPABILITY_FILES
+method java.io.File.length CAPABILITY_FILES
+method java.io.File.toPath CAPABILITY_FILES
+method java.io.File.isDirectory CAPABILITY_FILES
+method java.io.File.getAbsolutePath CAPABILITY_FILES
+method java.io.FileInputStream.<init> CAPABILITY_FILES
+method java.io.FileOutputStream.<init> CAPABILITY_FILES
+method java.io.FileOutputStream.getChannel CAPABILITY_FILES
+
+# ===== java.lang =====
+method java.lang.Class.forName CAPABILITY_REFLECT
+method java.lang.Class.getDeclaredField CAPABILITY_REFLECT
+method java.lang.Class.getDeclaredFields CAPABILITY_REFLECT
+method java.lang.Class.getDeclaredMethod CAPABILITY_REFLECT
+method java.lang.Class.getDeclaredMethods CAPABILITY_REFLECT
+method java.lang.Class.getDeclaredConstructor CAPABILITY_REFLECT
+method java.lang.Class.getDeclaredConstructors CAPABILITY_REFLECT
+method java.lang.Class.getField CAPABILITY_REFLECT
+method java.lang.Class.getFields CAPABILITY_REFLECT
+method java.lang.Class.getMethod CAPABILITY_REFLECT
+method java.lang.Class.getMethods CAPABILITY_REFLECT
+method java.lang.Class.getConstructor CAPABILITY_REFLECT
+method java.lang.Class.getConstructors CAPABILITY_REFLECT
+method java.lang.Class.newInstance CAPABILITY_REFLECT
+
+method java.lang.ClassLoader.loadClass CAPABILITY_REFLECT
+method java.lang.ClassLoader.defineClass CAPABILITY_REFLECT
+method java.lang.ClassLoader.findClass CAPABILITY_REFLECT
+
+method java.lang.ProcessBuilder.start CAPABILITY_EXEC
+method java.lang.ProcessBuilder.command CAPABILITY_EXEC
+method java.lang.ProcessBuilder.<init> CAPABILITY_EXEC
+method java.lang.ProcessBuilder.redirectInput CAPABILITY_EXEC
+method java.lang.ProcessBuilder.redirectInput CAPABILITY_FILES
+method java.lang.ProcessBuilder.redirectOutput CAPABILITY_EXEC
+method java.lang.ProcessBuilder.redirectOutput CAPABILITY_FILES
+method java.lang.ProcessBuilder.redirectError CAPABILITY_EXEC
+method java.lang.ProcessBuilder.redirectError CAPABILITY_FILES
+
+method java.lang.Runtime.exec CAPABILITY_EXEC
+method java.lang.Runtime.load CAPABILITY_CGO
+method java.lang.Runtime.loadLibrary CAPABILITY_CGO
+method java.lang.Runtime.getRuntime CAPABILITY_READ_SYSTEM_STATE
+method java.lang.Runtime.availableProcessors CAPABILITY_READ_SYSTEM_STATE
+
+method java.lang.System.load CAPABILITY_CGO
+method java.lang.System.loadLibrary CAPABILITY_CGO
+method java.lang.System.mapLibraryName CAPABILITY_CGO
+method java.lang.System.setProperty CAPABILITY_MODIFY_SYSTEM_STATE
+method java.lang.System.setProperty CAPABILITY_OPERATING_SYSTEM
+method java.lang.System.setSecurityManager CAPABILITY_MODIFY_SYSTEM_STATE
+method java.lang.System.setSecurityManager CAPABILITY_OPERATING_SYSTEM
+
+# ===== java.lang.foreign =====
+method java.lang.foreign.MemorySegment.allocateNative CAPABILITY_UNSAFE_POINTER
+method java.lang.foreign.Linker.nativeLinker CAPABILITY_CGO
+method java.lang.foreign.SymbolLookup.loaderLookup CAPABILITY_CGO
+method java.lang.foreign.FunctionDescriptor.of CAPABILITY_CGO
+
+# ===== java.lang.invoke =====
+method java.lang.invoke.MethodHandles.lookup CAPABILITY_REFLECT
+method java.lang.invoke.MethodHandles.privateLookupIn CAPABILITY_REFLECT
+method java.lang.invoke.MethodHandle.invoke CAPABILITY_REFLECT
+method java.lang.invoke.MethodHandle.invokeExact CAPABILITY_REFLECT
+
+# ===== java.lang.reflect =====
+method java.lang.reflect.Field.setAccessible CAPABILITY_REFLECT
+method java.lang.reflect.Method.setAccessible CAPABILITY_REFLECT
+method java.lang.reflect.Constructor.setAccessible CAPABILITY_REFLECT
+method java.lang.reflect.AccessibleObject.setAccessible CAPABILITY_REFLECT
+method java.lang.reflect.Field.set CAPABILITY_REFLECT
+method java.lang.reflect.Field.get CAPABILITY_REFLECT
+method java.lang.reflect.Method.invoke CAPABILITY_REFLECT
+method java.lang.reflect.Constructor.newInstance CAPABILITY_REFLECT
+method java.lang.reflect.Proxy.newProxyInstance CAPABILITY_REFLECT
+method java.lang.reflect.Proxy.getProxyClass CAPABILITY_REFLECT
+
+# ===== java.net =====
+# Network socket operations
+method java.net.Socket.<init> CAPABILITY_NETWORK
+method java.net.Socket.connect CAPABILITY_NETWORK
+method java.net.Socket.bind CAPABILITY_NETWORK
+method java.net.Socket.getInputStream CAPABILITY_NETWORK
+method java.net.Socket.getOutputStream CAPABILITY_NETWORK
+method java.net.ServerSocket.<init> CAPABILITY_NETWORK
+method java.net.ServerSocket.accept CAPABILITY_NETWORK
+method java.net.ServerSocket.bind CAPABILITY_NETWORK
+method java.net.DatagramSocket.<init> CAPABILITY_NETWORK
+method java.net.DatagramSocket.send CAPABILITY_NETWORK
+method java.net.DatagramSocket.receive CAPABILITY_NETWORK
+method java.net.DatagramSocket.connect CAPABILITY_NETWORK
+method java.net.MulticastSocket.<init> CAPABILITY_NETWORK
+method java.net.MulticastSocket.joinGroup CAPABILITY_NETWORK
+method java.net.MulticastSocket.leaveGroup CAPABILITY_NETWORK
+
+# URL/HTTP connections
+method java.net.URL.openConnection CAPABILITY_NETWORK
+method java.net.URL.openStream CAPABILITY_NETWORK
+method java.net.URLConnection.connect CAPABILITY_NETWORK
+method java.net.URLConnection.getInputStream CAPABILITY_NETWORK
+method java.net.URLConnection.getOutputStream CAPABILITY_NETWORK
+method java.net.HttpURLConnection.connect CAPABILITY_NETWORK
+method java.net.HttpURLConnection.getInputStream CAPABILITY_NETWORK
+method java.net.HttpURLConnection.getOutputStream CAPABILITY_NETWORK
+
+# DNS lookups
+method java.net.InetAddress.getByName CAPABILITY_NETWORK
+method java.net.InetAddress.getAllByName CAPABILITY_NETWORK
+method java.net.InetAddress.getLocalHost CAPABILITY_NETWORK
+
+# ClassLoader operations
+method java.net.URLClassLoader.<init> CAPABILITY_REFLECT
+method java.net.URLClassLoader.addURL CAPABILITY_REFLECT
+method java.net.URLClassLoader.newInstance CAPABILITY_REFLECT
+method java.net.URLClassLoader.newInstance CAPABILITY_FILES
+
+# ===== java.nio.channels =====
+# NIO socket channels
+method java.nio.channels.SocketChannel.open CAPABILITY_NETWORK
+method java.nio.channels.SocketChannel.connect CAPABILITY_NETWORK
+method java.nio.channels.SocketChannel.bind CAPABILITY_NETWORK
+method java.nio.channels.ServerSocketChannel.open CAPABILITY_NETWORK
+method java.nio.channels.ServerSocketChannel.accept CAPABILITY_NETWORK
+method java.nio.channels.ServerSocketChannel.bind CAPABILITY_NETWORK
+method java.nio.channels.DatagramChannel.open CAPABILITY_NETWORK
+method java.nio.channels.DatagramChannel.connect CAPABILITY_NETWORK
+method java.nio.channels.DatagramChannel.bind CAPABILITY_NETWORK
+method java.nio.channels.DatagramChannel.send CAPABILITY_NETWORK
+method java.nio.channels.DatagramChannel.receive CAPABILITY_NETWORK
+method java.nio.channels.AsynchronousSocketChannel.open CAPABILITY_NETWORK
+method java.nio.channels.AsynchronousSocketChannel.connect CAPABILITY_NETWORK
+method java.nio.channels.AsynchronousServerSocketChannel.open CAPABILITY_NETWORK
+method java.nio.channels.AsynchronousServerSocketChannel.accept CAPABILITY_NETWORK
+
+# ===== java.nio.file =====
+method java.nio.file.Files.readAllBytes CAPABILITY_FILES
+method java.nio.file.Files.write CAPABILITY_FILES
+method java.nio.file.Files.delete CAPABILITY_FILES
+method java.nio.file.Files.deleteIfExists CAPABILITY_FILES
+method java.nio.file.Files.copy CAPABILITY_FILES
+method java.nio.file.Files.newInputStream CAPABILITY_FILES
+method java.nio.file.Files.newOutputStream CAPABILITY_FILES
+method java.nio.file.Files.newByteChannel CAPABILITY_FILES
+method java.nio.file.Files.size CAPABILITY_FILES
+method java.nio.file.Files.isDirectory CAPABILITY_FILES
+
+# ===== jdk.internal.misc =====
+method jdk.internal.misc.Unsafe.allocateMemory CAPABILITY_CGO
+method jdk.internal.misc.Unsafe.freeMemory CAPABILITY_CGO
+method jdk.internal.misc.Unsafe.setMemory CAPABILITY_CGO
+method jdk.internal.misc.Unsafe.copyMemory CAPABILITY_CGO
+
+# ===== sun.misc =====
+method sun.misc.Unsafe.allocateMemory CAPABILITY_CGO
+method sun.misc.Unsafe.freeMemory CAPABILITY_CGO
+method sun.misc.Unsafe.putAddress CAPABILITY_CGO
+method sun.misc.Unsafe.getAddress CAPABILITY_CGO
+method sun.misc.Unsafe.allocateInstance CAPABILITY_UNSAFE_POINTER
+method sun.misc.Unsafe.objectFieldOffset CAPABILITY_UNSAFE_POINTER
+method sun.misc.Unsafe.compareAndSwapInt CAPABILITY_UNSAFE_POINTER
+method sun.misc.Unsafe.compareAndSwapLong CAPABILITY_UNSAFE_POINTER
+method sun.misc.Unsafe.compareAndSwapObject CAPABILITY_UNSAFE_POINTER
+method sun.misc.Unsafe.getObject CAPABILITY_UNSAFE_POINTER
+method sun.misc.Unsafe.getObject CAPABILITY_REFLECT
+method sun.misc.Unsafe.putObject CAPABILITY_UNSAFE_POINTER
+method sun.misc.Unsafe.putObject CAPABILITY_REFLECT

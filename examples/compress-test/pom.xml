@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.github.serj</groupId>
+        <artifactId>jcapslock-examples</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>compress-test</artifactId>
+    <packaging>jar</packaging>
+
+    <name>Compress Test Project</name>
+    <description>Test project for JCapsLock Maven plugin with Apache Commons Compress</description>
+
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <commons.compress.version>1.28.0</commons.compress.version>
+    </properties>
+
+    <dependencies>
+        <!-- Apache Commons Compress - Main dependency to analyze -->
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-compress</artifactId>
+            <version>${commons.compress.version}</version>
+        </dependency>
+        
+        <!-- Additional dependencies for testing capability detection -->
+        <!-- Note: commons-compress 1.28.0 requires commons-io 2.20.0 -->
+        <dependency>
+            <groupId>commons-io</groupId>
+            <artifactId>commons-io</artifactId>
+            <version>2.20.0</version>
+        </dependency>
+
+        <!-- NOTE: zstd-jni is NOT listed here - it's an optional dependency of commons-compress.
+             JavaCapsLock will automatically discover it and mark capabilities from it
+             as TRANSITIVE_OPTIONAL -->
+
+        <!-- JUnit for tests -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.10.1</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Maven Dependency Plugin for managing dependencies -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <version>3.6.0</version>
+                <executions>
+                    <execution>
+                        <id>copy-dependencies</id>
+                        <phase>process-resources</phase>
+                        <goals>
+                            <goal>copy-dependencies</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${project.build.directory}/dependency</outputDirectory>
+                            <overWriteReleases>false</overWriteReleases>
+                            <overWriteSnapshots>false</overWriteSnapshots>
+                            <overWriteIfNewer>true</overWriteIfNewer>
+                            <includeScope>runtime</includeScope>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            
+            <!-- JCapsLock Maven Plugin -->
+            <plugin>
+                <groupId>com.github.serj</groupId>
+                <artifactId>mvn-capslock</artifactId>
+                <version>${project.version}</version>
+                <executions>
+                    <execution>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>analyze</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <!-- Verbose output to see detailed capabilities -->
+                    <verbose>true</verbose>
+                    
+                    <!-- Output format: text, json, or sarif -->
+                    <outputFormat>text</outputFormat>
+                    
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+        <!-- Profile for JSON output -->
+        <profile>
+            <id>json-report</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>com.github.serj</groupId>
+                        <artifactId>mvn-capslock</artifactId>
+                        <version>${project.version}</version>
+                        <configuration>
+                            <outputFormat>json</outputFormat>
+                            <outputFile>${project.build.directory}/capslock-report.json</outputFile>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+        
+        <!-- Profile for SARIF output (for security tools) -->
+        <profile>
+            <id>sarif-report</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>com.github.serj</groupId>
+                        <artifactId>mvn-capslock</artifactId>
+                        <version>${project.version}</version>
+                        <configuration>
+                            <outputFormat>sarif</outputFormat>
+                            <outputFile>${project.build.directory}/capslock-report.sarif</outputFile>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+</project>

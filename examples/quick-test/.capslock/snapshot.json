@@ -1,0 +1,114 @@
+{
+  "capability_info": [{
+    "package_name": "com.test",
+    "capability": "CAPABILITY_READ_SYSTEM_STATE",
+    "dep_path": "com.test.SimpleApp.executeCommand java.lang.Runtime.getRuntime",
+    "package_dir": "com.test",
+    "capability_type": "CAPABILITY_TYPE_DIRECT",
+    "path": [{
+      "name": "com.test.SimpleApp.executeCommand",
+      "package": "com.test"
+    }, {
+      "name": "java.lang.Runtime.getRuntime",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.test",
+    "capability": "CAPABILITY_READ_SYSTEM_STATE",
+    "dep_path": "com.test.SimpleApp.main com.test.SimpleApp.runSystemCommand com.test.SimpleApp.executeCommand java.lang.Runtime.getRuntime",
+    "package_dir": "com.test",
+    "capability_type": "CAPABILITY_TYPE_DIRECT",
+    "path": [{
+      "name": "com.test.SimpleApp.main",
+      "package": "com.test"
+    }, {
+      "name": "com.test.SimpleApp.runSystemCommand",
+      "package": "com.test"
+    }, {
+      "name": "com.test.SimpleApp.executeCommand",
+      "package": "com.test"
+    }, {
+      "name": "java.lang.Runtime.getRuntime",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.test",
+    "capability": "CAPABILITY_READ_SYSTEM_STATE",
+    "dep_path": "com.test.SimpleApp.runSystemCommand com.test.SimpleApp.executeCommand java.lang.Runtime.getRuntime",
+    "package_dir": "com.test",
+    "capability_type": "CAPABILITY_TYPE_DIRECT",
+    "path": [{
+      "name": "com.test.SimpleApp.runSystemCommand",
+      "package": "com.test"
+    }, {
+      "name": "com.test.SimpleApp.executeCommand",
+      "package": "com.test"
+    }, {
+      "name": "java.lang.Runtime.getRuntime",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.test",
+    "capability": "CAPABILITY_REFLECT",
+    "dep_path": "com.test.SimpleApp.useReflection",
+    "package_dir": "com.test",
+    "capability_type": "CAPABILITY_TYPE_DIRECT",
+    "path": [{
+      "name": "com.test.SimpleApp.useReflection",
+      "package": "com.test"
+    }]
+  }, {
+    "package_name": "com.test",
+    "capability": "CAPABILITY_EXEC",
+    "dep_path": "com.test.SimpleApp.executeCommand java.lang.Runtime.exec",
+    "package_dir": "com.test",
+    "capability_type": "CAPABILITY_TYPE_DIRECT",
+    "path": [{
+      "name": "com.test.SimpleApp.executeCommand",
+      "package": "com.test"
+    }, {
+      "name": "java.lang.Runtime.exec",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.test",
+    "capability": "CAPABILITY_EXEC",
+    "dep_path": "com.test.SimpleApp.main com.test.SimpleApp.runSystemCommand com.test.SimpleApp.executeCommand java.lang.Runtime.exec",
+    "package_dir": "com.test",
+    "capability_type": "CAPABILITY_TYPE_DIRECT",
+    "path": [{
+      "name": "com.test.SimpleApp.main",
+      "package": "com.test"
+    }, {
+      "name": "com.test.SimpleApp.runSystemCommand",
+      "package": "com.test"
+    }, {
+      "name": "com.test.SimpleApp.executeCommand",
+      "package": "com.test"
+    }, {
+      "name": "java.lang.Runtime.exec",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.test",
+    "capability": "CAPABILITY_EXEC",
+    "dep_path": "com.test.SimpleApp.runSystemCommand com.test.SimpleApp.executeCommand java.lang.Runtime.exec",
+    "package_dir": "com.test",
+    "capability_type": "CAPABILITY_TYPE_DIRECT",
+    "path": [{
+      "name": "com.test.SimpleApp.runSystemCommand",
+      "package": "com.test"
+    }, {
+      "name": "com.test.SimpleApp.executeCommand",
+      "package": "com.test"
+    }, {
+      "name": "java.lang.Runtime.exec",
+      "package": "java.lang"
+    }]
+  }],
+  "module_info": [{
+    "path": "com.github.serj:quick-test",
+    "version": "1.0-SNAPSHOT"
+  }],
+  "package_info": []
+}

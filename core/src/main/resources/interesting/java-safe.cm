@@ -1,0 +1,252 @@
+# Java Safe Functions
+# Functions marked as SAFE block capability inheritance from callees.
+# This is similar to Go CapsLock's CAPABILITY_SAFE marking.
+#
+# Format: SAFE <fully.qualified.ClassName>.<methodName>
+# Use * as wildcard for all methods in a class
+#
+# A SAFE function:
+# - Does not inherit capabilities from functions it calls
+# - Prevents capability propagation through it
+# - Is considered to have no security-relevant side effects
+
+# java.lang.String - All string operations are safe
+SAFE java.lang.String.*
+
+# java.lang.Object - Basic object methods
+SAFE java.lang.Object.equals
+SAFE java.lang.Object.hashCode
+SAFE java.lang.Object.toString
+SAFE java.lang.Object.getClass
+
+# Primitive wrapper classes - value operations
+SAFE java.lang.Integer.valueOf
+SAFE java.lang.Integer.parseInt
+SAFE java.lang.Integer.intValue
+SAFE java.lang.Integer.toString
+SAFE java.lang.Integer.compareTo
+SAFE java.lang.Integer.equals
+SAFE java.lang.Integer.hashCode
+
+SAFE java.lang.Long.valueOf
+SAFE java.lang.Long.parseLong
+SAFE java.lang.Long.longValue
+SAFE java.lang.Long.toString
+SAFE java.lang.Long.compareTo
+SAFE java.lang.Long.equals
+SAFE java.lang.Long.hashCode
+
+SAFE java.lang.Double.valueOf
+SAFE java.lang.Double.parseDouble
+SAFE java.lang.Double.doubleValue
+SAFE java.lang.Double.toString
+SAFE java.lang.Double.compareTo
+SAFE java.lang.Double.equals
+SAFE java.lang.Double.hashCode
+SAFE java.lang.Double.isNaN
+SAFE java.lang.Double.isInfinite
+
+SAFE java.lang.Float.valueOf
+SAFE java.lang.Float.parseFloat
+SAFE java.lang.Float.floatValue
+SAFE java.lang.Float.toString
+SAFE java.lang.Float.compareTo
+SAFE java.lang.Float.equals
+SAFE java.lang.Float.hashCode
+SAFE java.lang.Float.isNaN
+SAFE java.lang.Float.isInfinite
+
+SAFE java.lang.Boolean.valueOf
+SAFE java.lang.Boolean.parseBoolean
+SAFE java.lang.Boolean.booleanValue
+SAFE java.lang.Boolean.toString
+SAFE java.lang.Boolean.compareTo
+SAFE java.lang.Boolean.equals
+SAFE java.lang.Boolean.hashCode
+
+SAFE java.lang.Byte.valueOf
+SAFE java.lang.Byte.parseByte
+SAFE java.lang.Byte.byteValue
+SAFE java.lang.Byte.toString
+
+SAFE java.lang.Short.valueOf
+SAFE java.lang.Short.parseShort
+SAFE java.lang.Short.shortValue
+SAFE java.lang.Short.toString
+
+SAFE java.lang.Character.valueOf
+SAFE java.lang.Character.charValue
+SAFE java.lang.Character.toString
+SAFE java.lang.Character.isDigit
+SAFE java.lang.Character.isLetter
+SAFE java.lang.Character.isWhitespace
+SAFE java.lang.Character.toLowerCase
+SAFE java.lang.Character.toUpperCase
+
+# java.lang.Math - All math operations are safe
+SAFE java.lang.Math.*
+
+# java.lang.StrictMath - All strict math operations are safe
+SAFE java.lang.StrictMath.*
+
+# java.util.Objects - Utility methods
+SAFE java.util.Objects.requireNonNull
+SAFE java.util.Objects.equals
+SAFE java.util.Objects.deepEquals
+SAFE java.util.Objects.hashCode
+SAFE java.util.Objects.hash
+SAFE java.util.Objects.toString
+SAFE java.util.Objects.compare
+SAFE java.util.Objects.isNull
+SAFE java.util.Objects.nonNull
+
+# java.util.Optional - Safe container operations
+SAFE java.util.Optional.*
+SAFE java.util.OptionalInt.*
+SAFE java.util.OptionalLong.*
+SAFE java.util.OptionalDouble.*
+
+# java.util.Arrays - Array utility methods (most are safe)
+SAFE java.util.Arrays.equals
+SAFE java.util.Arrays.deepEquals
+SAFE java.util.Arrays.hashCode
+SAFE java.util.Arrays.deepHashCode
+SAFE java.util.Arrays.toString
+SAFE java.util.Arrays.deepToString
+SAFE java.util.Arrays.binarySearch
+SAFE java.util.Arrays.copyOf
+SAFE java.util.Arrays.copyOfRange
+SAFE java.util.Arrays.fill
+SAFE java.util.Arrays.sort
+SAFE java.util.Arrays.asList
+
+# java.util.Collections - Unmodifiable wrappers are safe
+SAFE java.util.Collections.unmodifiableCollection
+SAFE java.util.Collections.unmodifiableList
+SAFE java.util.Collections.unmodifiableSet
+SAFE java.util.Collections.unmodifiableMap
+SAFE java.util.Collections.unmodifiableSortedSet
+SAFE java.util.Collections.unmodifiableSortedMap
+SAFE java.util.Collections.emptyList
+SAFE java.util.Collections.emptySet
+SAFE java.util.Collections.emptyMap
+SAFE java.util.Collections.singleton
+SAFE java.util.Collections.singletonList
+SAFE java.util.Collections.singletonMap
+SAFE java.util.Collections.sort
+SAFE java.util.Collections.binarySearch
+SAFE java.util.Collections.reverse
+SAFE java.util.Collections.shuffle
+SAFE java.util.Collections.min
+SAFE java.util.Collections.max
+
+# Collection interface - Read-only operations
+SAFE java.util.Collection.size
+SAFE java.util.Collection.isEmpty
+SAFE java.util.Collection.contains
+SAFE java.util.Collection.containsAll
+SAFE java.util.Collection.iterator
+SAFE java.util.Collection.toArray
+
+# List interface - Read-only operations
+SAFE java.util.List.get
+SAFE java.util.List.indexOf
+SAFE java.util.List.lastIndexOf
+SAFE java.util.List.subList
+
+# Map interface - Read-only operations
+SAFE java.util.Map.size
+SAFE java.util.Map.isEmpty
+SAFE java.util.Map.containsKey
+SAFE java.util.Map.containsValue
+SAFE java.util.Map.get
+SAFE java.util.Map.getOrDefault
+SAFE java.util.Map.keySet
+SAFE java.util.Map.values
+SAFE java.util.Map.entrySet
+
+# Set interface - Read-only operations
+SAFE java.util.Set.size
+SAFE java.util.Set.isEmpty
+SAFE java.util.Set.contains
+SAFE java.util.Set.containsAll
+SAFE java.util.Set.iterator
+SAFE java.util.Set.toArray
+
+# StringBuilder/StringBuffer - String building is safe
+SAFE java.lang.StringBuilder.*
+SAFE java.lang.StringBuffer.*
+
+# java.util.regex - Pattern matching (read-only)
+SAFE java.util.regex.Pattern.compile
+SAFE java.util.regex.Pattern.matcher
+SAFE java.util.regex.Pattern.matches
+SAFE java.util.regex.Pattern.pattern
+SAFE java.util.regex.Pattern.flags
+SAFE java.util.regex.Matcher.matches
+SAFE java.util.regex.Matcher.find
+SAFE java.util.regex.Matcher.group
+SAFE java.util.regex.Matcher.start
+SAFE java.util.regex.Matcher.end
+SAFE java.util.regex.Matcher.reset
+SAFE java.util.regex.Matcher.replaceAll
+SAFE java.util.regex.Matcher.replaceFirst
+
+# java.time - Immutable time classes are safe
+SAFE java.time.Instant.*
+SAFE java.time.LocalDate.*
+SAFE java.time.LocalTime.*
+SAFE java.time.LocalDateTime.*
+SAFE java.time.ZonedDateTime.*
+SAFE java.time.Duration.*
+SAFE java.time.Period.*
+SAFE java.time.ZoneId.*
+SAFE java.time.ZoneOffset.*
+
+# java.math - BigInteger and BigDecimal are safe
+SAFE java.math.BigInteger.*
+SAFE java.math.BigDecimal.*
+SAFE java.math.MathContext.*
+
+# java.util.UUID - UUID generation and parsing
+SAFE java.util.UUID.randomUUID
+SAFE java.util.UUID.fromString
+SAFE java.util.UUID.toString
+SAFE java.util.UUID.equals
+SAFE java.util.UUID.hashCode
+SAFE java.util.UUID.compareTo
+
+# java.nio - Buffer read operations
+SAFE java.nio.Buffer.position
+SAFE java.nio.Buffer.limit
+SAFE java.nio.Buffer.capacity
+SAFE java.nio.Buffer.remaining
+SAFE java.nio.Buffer.hasRemaining
+SAFE java.nio.ByteBuffer.get
+SAFE java.nio.ByteBuffer.getInt
+SAFE java.nio.ByteBuffer.getLong
+SAFE java.nio.ByteBuffer.getDouble
+SAFE java.nio.ByteBuffer.wrap
+SAFE java.nio.ByteBuffer.allocate
+
+# Logging frameworks - Logging is generally safe
+SAFE java.util.logging.Logger.info
+SAFE java.util.logging.Logger.warning
+SAFE java.util.logging.Logger.severe
+SAFE java.util.logging.Logger.fine
+SAFE java.util.logging.Logger.finer
+SAFE java.util.logging.Logger.finest
+SAFE java.util.logging.Logger.log
+SAFE java.util.logging.Logger.isLoggable
+
+# Common third-party logging (if used)
+SAFE org.slf4j.Logger.info
+SAFE org.slf4j.Logger.warn
+SAFE org.slf4j.Logger.error
+SAFE org.slf4j.Logger.debug
+SAFE org.slf4j.Logger.trace
+SAFE org.slf4j.Logger.isInfoEnabled
+SAFE org.slf4j.Logger.isDebugEnabled
+SAFE org.slf4j.Logger.isWarnEnabled
+SAFE org.slf4j.Logger.isErrorEnabled
+SAFE org.slf4j.Logger.isTraceEnabled

@@ -47,29 +47,6 @@
             <artifactId>protobuf-java-util</artifactId>
         </dependency>
         
-        <!-- SootUp for call graph generation (via JitPack) -->
-        <dependency>
-            <groupId>com.github.soot-oss.SootUp</groupId>
-            <artifactId>sootup.core</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.github.soot-oss.SootUp</groupId>
-            <artifactId>sootup.java.bytecode.frontend</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.github.soot-oss.SootUp</groupId>
-            <artifactId>sootup.java.core</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.github.soot-oss.SootUp</groupId>
-            <artifactId>sootup.callgraph</artifactId>
-        </dependency>
-        <!-- Qilin for precise pointer analysis -->
-        <dependency>
-            <groupId>com.github.soot-oss.SootUp</groupId>
-            <artifactId>sootup.qilin</artifactId>
-        </dependency>
-
         <!-- Testing -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>

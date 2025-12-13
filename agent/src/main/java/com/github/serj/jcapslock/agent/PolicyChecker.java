@@ -26,6 +26,11 @@ public class PolicyChecker {
             return;
         }
 
+        // Record to call graph if enabled
+        if (RuntimeCallGraph.isRecording()) {
+            RuntimeCallGraph.recordPath(capability, appFrames);
+        }
+
         logFrames(capability, appFrames);
 
         if (blockedPackages != null) {

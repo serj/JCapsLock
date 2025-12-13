@@ -17,10 +17,10 @@
     <description>Maven plugin for capability analysis</description>
 
     <dependencies>
-        <!-- Core dependency -->
+        <!-- Core analysis dependency (includes SootUp for static analysis) -->
         <dependency>
             <groupId>com.github.serj</groupId>
-            <artifactId>jcapslock-core</artifactId>
+            <artifactId>jcapslock-core-analysis</artifactId>
             <version>${project.version}</version>
         </dependency>
 

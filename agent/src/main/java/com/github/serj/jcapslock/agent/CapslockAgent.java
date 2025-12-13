@@ -1,13 +1,15 @@
 package com.github.serj.jcapslock.agent;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
 import org.objectweb.asm.Type;
 
-import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileReader;
 import java.lang.instrument.Instrumentation;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.jar.JarFile;
@@ -56,10 +58,6 @@ public class CapslockAgent {
         }
     }
 
-    /**
-     * Load policy from YAML file and set system properties.
-     * Format: capslock.block.CAPABILITY_NAME=pkg1,pkg2,...
-     */
     private static void loadPolicy(String policyPath) {
         File policyFile = new File(policyPath);
         if (!policyFile.exists()) {
@@ -69,44 +67,41 @@ public class CapslockAgent {
 
         Log.info("Loading policy from: " + policyPath);
 
-        // Simple YAML parsing (no external deps)
-        Map<String, Set<String>> capabilityToPackages = new HashMap<>();
+        try {
+            ObjectMapper mapper = new ObjectMapper(new YAMLFactory());
+            PolicyFile policy = mapper.readValue(policyFile, PolicyFile.class);
 
-        try (BufferedReader reader = new BufferedReader(new FileReader(policyFile))) {
-            String line;
-            String currentPackage = null;
-            boolean inBlocked = false;
-
-            while ((line = reader.readLine()) != null) {
-                String trimmed = line.trim();
-
-                // Handle "- package:" or "package:"
-                if (trimmed.contains("package:")) {
-                    int idx = trimmed.indexOf("package:");
-                    currentPackage = trimmed.substring(idx + 8).trim().replace("\"", "").replace("'", "");
-                    inBlocked = false;
-                } else if (trimmed.equals("blocked:")) {
-                    inBlocked = true;
-                } else if (inBlocked && trimmed.startsWith("- ")) {
-                    String capability = trimmed.substring(2).trim();
-                    if (currentPackage != null) {
-                        capabilityToPackages
-                                .computeIfAbsent(capability, k -> new HashSet<>())
-                                .add(currentPackage);
+            Map<String, Set<String>> capabilityToPackages = new HashMap<>();
+            if (policy.policies != null) {
+                for (PolicyEntry entry : policy.policies) {
+                    if (entry.blocked != null) {
+                        for (String capability : entry.blocked) {
+                            capabilityToPackages
+                                    .computeIfAbsent(capability, k -> new HashSet<>())
+                                    .add(entry.pkg);
+                        }
                     }
                 }
             }
+
+            for (Map.Entry<String, Set<String>> entry : capabilityToPackages.entrySet()) {
+                String propName = "capslock.block." + entry.getKey();
+                String propValue = String.join(",", entry.getValue());
+                System.setProperty(propName, propValue);
+                Log.info("Policy: " + entry.getKey() + " blocked for: " + propValue);
+            }
         } catch (Exception e) {
             Log.error("Failed to load policy: " + e.getMessage());
-            return;
         }
+    }
 
-        // Set system properties for each capability
-        for (Map.Entry<String, Set<String>> entry : capabilityToPackages.entrySet()) {
-            String propName = "capslock.block." + entry.getKey();
-            String propValue = String.join(",", entry.getValue());
-            System.setProperty(propName, propValue);
-            Log.info("Policy: " + entry.getKey() + " blocked for: " + propValue);
-        }
+    public static class PolicyFile {
+        public List<PolicyEntry> policies;
+    }
+
+    public static class PolicyEntry {
+        @JsonProperty("package")
+        public String pkg;
+        public List<String> blocked;
     }
 }

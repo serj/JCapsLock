@@ -1,21 +1,15 @@
 package com.github.serj.jcapslock.analyzer;
 
-import capslock.proto.GraphOuterClass;
 import capslock.proto.GraphOuterClass.Graph;
 import capslock.proto.CapabilityOuterClass.Capability;
 import com.github.serj.jcapslock.util.JavaUtils;
-import sootup.core.model.SootMethod;
-import sootup.core.signatures.MethodSignature;
-import sootup.core.types.ClassType;
 import org.objectweb.asm.Type;
 
-import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.logging.Logger;
 
 /**
@@ -26,44 +20,38 @@ import java.util.logging.Logger;
 public class GraphProtoBuilder {
     private static final Logger LOGGER = Logger.getLogger(GraphProtoBuilder.class.getName());
 
-    private final Graph.Builder graphBuilder;
+    private Graph.Builder graphBuilder;
     private final Map<String, Integer> functionIndex;
+    private final Map<Integer, Graph.Package.Builder> packageBuilders;
     private final Map<String, Integer> packageIndex;
-    private final List<Graph.Package.Builder> packageBuilders;
     private final Set<String> rootPackages;
     private final Set<String> optionalPackages;
-    private int nextFunctionId = 0;
-    private int nextPackageId = 0;
-    
+    private final AtomicInteger nextFunctionId = new AtomicInteger(0);
+    private final AtomicInteger nextPackageId = new AtomicInteger(0);
+
     public GraphProtoBuilder() {
         this.graphBuilder = Graph.newBuilder();
         this.graphBuilder.setLanguage("java");
-        this.functionIndex = new HashMap<>();
-        this.packageIndex = new HashMap<>();
-        this.packageBuilders = new ArrayList<>();
-        this.rootPackages = new HashSet<>();
-        this.optionalPackages = new HashSet<>();
+        this.functionIndex = new ConcurrentHashMap<>();
+        this.packageIndex = new ConcurrentHashMap<>();
+        this.packageBuilders = new ConcurrentHashMap<>();
+        this.rootPackages = ConcurrentHashMap.newKeySet();
+        this.optionalPackages = ConcurrentHashMap.newKeySet();
     }
-    
+
     /**
-     * Add a function from a SootUp SootMethod.
-     * @param method The SootMethod to add
-     * @return The index of the added function
+     * Clear all recorded data, resetting the builder for reuse.
      */
-    public int addFunction(SootMethod method) {
-        ClassType classType = method.getDeclaringClassType();
-        String className = classType.getFullyQualifiedName();
-        String methodName = method.getName();
-        String fullyQualifiedName = className + "." + methodName;
-        
-        // Get package name from the class type
-        sootup.core.signatures.PackageName pkg = classType.getPackageName();
-        String packageName = pkg != null ? pkg.getName() : "";
-        
-        // Use SootUp's built-in method to get simple class name
-        String simpleClassName = classType.getClassName();
-        
-        return addFunctionInternal(fullyQualifiedName, packageName, simpleClassName, methodName);
+    public void clear() {
+        this.graphBuilder = Graph.newBuilder();
+        this.graphBuilder.setLanguage("java");
+        this.functionIndex.clear();
+        this.packageIndex.clear();
+        this.packageBuilders.clear();
+        this.rootPackages.clear();
+        this.optionalPackages.clear();
+        this.nextFunctionId.set(0);
+        this.nextPackageId.set(0);
     }
     
     /**
@@ -95,7 +83,7 @@ public class GraphProtoBuilder {
             return existingIndex;
         }
         
-        int functionId = nextFunctionId++;
+        int functionId = nextFunctionId.getAndIncrement();
         functionIndex.put(fullyQualifiedName, functionId);
         
         int packageId = getOrCreatePackage(packageName);
@@ -166,10 +154,10 @@ public class GraphProtoBuilder {
      * Packages are built here with their final isRoot flags.
      */
     public Graph build() {
-        // Build all packages now (with correct isRoot flags)
-        for (Graph.Package.Builder pkgBuilder : packageBuilders) {
-            graphBuilder.addPackages(pkgBuilder.build());
-        }
+        // Build all packages in order by ID (with correct isRoot flags)
+        packageBuilders.entrySet().stream()
+                .sorted(Map.Entry.comparingByKey())
+                .forEach(entry -> graphBuilder.addPackages(entry.getValue().build()));
 
         Graph graph = graphBuilder.build();
         LOGGER.info("Built graph with " + graph.getFunctionsCount() + " functions, " +
@@ -189,7 +177,7 @@ public class GraphProtoBuilder {
             return existingIndex;
         }
 
-        int packageId = nextPackageId++;
+        int packageId = nextPackageId.getAndIncrement();
         packageIndex.put(packageName, packageId);
 
         // Store builder - don't build yet, isRoot may be set later
@@ -198,7 +186,7 @@ public class GraphProtoBuilder {
             .setPath(packageName)
             .setIsStandardLibrary(JavaUtils.isJdkPackage(packageName));
 
-        packageBuilders.add(pkgBuilder);
+        packageBuilders.put(packageId, pkgBuilder);
 
         return packageId;
     }
@@ -227,17 +215,6 @@ public class GraphProtoBuilder {
      */
     public boolean isRootPackage(String packageName) {
         return rootPackages.contains(packageName);
-    }
-
-    /**
-     * Add a function and mark its package as root.
-     */
-    public int addRootFunction(SootMethod method) {
-        ClassType classType = method.getDeclaringClassType();
-        sootup.core.signatures.PackageName pkg = classType.getPackageName();
-        String packageName = pkg != null ? pkg.getName() : "";
-        markPackageAsRoot(packageName);
-        return addFunction(method);
     }
 
     /**

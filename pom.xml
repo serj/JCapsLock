@@ -15,8 +15,8 @@
     <modules>
         <module>core</module>
         <module>core/analysis</module>
-        <module>maven-plugin</module>
         <module>agent</module>
+        <module>maven-plugin</module>
         <module>examples</module>
     </modules>
 
@@ -46,16 +46,6 @@
         <dependency>
             <groupId>org.ow2.asm</groupId>
             <artifactId>asm</artifactId>
-            <version>${asm.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.ow2.asm</groupId>
-            <artifactId>asm-tree</artifactId>
-            <version>${asm.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.ow2.asm</groupId>
-            <artifactId>asm-analysis</artifactId>
             <version>${asm.version}</version>
         </dependency>
         <dependency>

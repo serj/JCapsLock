@@ -17,20 +17,12 @@
     <description>Core capability analysis engine for Java packages</description>
 
     <dependencies>
-        <!-- ASM for bytecode analysis -->
+        <!-- ASM for bytecode analysis (Type class for method signatures) -->
         <dependency>
             <groupId>org.ow2.asm</groupId>
             <artifactId>asm</artifactId>
         </dependency>
-        <dependency>
-            <groupId>org.ow2.asm</groupId>
-            <artifactId>asm-tree</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.ow2.asm</groupId>
-            <artifactId>asm-analysis</artifactId>
-        </dependency>
-        
+
         <!-- JSON support -->
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>

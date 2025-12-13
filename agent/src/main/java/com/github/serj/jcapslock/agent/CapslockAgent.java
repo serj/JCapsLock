@@ -22,7 +22,7 @@ import java.util.jar.JarFile;
 public class CapslockAgent {
 
     public static void premain(String args, Instrumentation inst) {
-        System.err.println(PolicyChecker.LOG_PREFIX + "Runtime capability monitoring enabled");
+        Log.info("Runtime capability monitoring enabled");
 
         // Load policy if provided
         if (args != null && !args.isEmpty()) {
@@ -35,7 +35,7 @@ public class CapslockAgent {
                     .getCodeSource().getLocation().toURI().getPath();
             inst.appendToBootstrapClassLoaderSearch(new JarFile(new File(agentJarPath)));
         } catch (Exception e) {
-            System.err.println(PolicyChecker.LOG_PREFIX + "Warning: Could not add to bootstrap classpath: " + e.getMessage());
+            Log.warn("Could not add to bootstrap classpath: " + e.getMessage());
         }
 
         inst.addTransformer(new CapabilityTransformer(), true);
@@ -51,7 +51,7 @@ public class CapslockAgent {
             } catch (ClassNotFoundException e) {
                 // Class not yet loaded, transformer will catch it later
             } catch (Exception e) {
-                System.err.println(PolicyChecker.LOG_PREFIX + "Warning: Could not retransform " + javaClassName + ": " + e.getMessage());
+                Log.warn("Could not retransform " + javaClassName + ": " + e.getMessage());
             }
         }
     }
@@ -63,11 +63,11 @@ public class CapslockAgent {
     private static void loadPolicy(String policyPath) {
         File policyFile = new File(policyPath);
         if (!policyFile.exists()) {
-            System.err.println(PolicyChecker.LOG_PREFIX + "Policy file not found: " + policyPath);
+            Log.error("Policy file not found: " + policyPath);
             return;
         }
 
-        System.err.println(PolicyChecker.LOG_PREFIX + "Loading policy from: " + policyPath);
+        Log.info("Loading policy from: " + policyPath);
 
         // Simple YAML parsing (no external deps)
         Map<String, Set<String>> capabilityToPackages = new HashMap<>();
@@ -97,7 +97,7 @@ public class CapslockAgent {
                 }
             }
         } catch (Exception e) {
-            System.err.println(PolicyChecker.LOG_PREFIX + "Failed to load policy: " + e.getMessage());
+            Log.error("Failed to load policy: " + e.getMessage());
             return;
         }
 
@@ -106,7 +106,7 @@ public class CapslockAgent {
             String propName = "capslock.block." + entry.getKey();
             String propValue = String.join(",", entry.getValue());
             System.setProperty(propName, propValue);
-            System.err.println(PolicyChecker.LOG_PREFIX + "Policy: " + entry.getKey() + " blocked for: " + propValue);
+            Log.info("Policy: " + entry.getKey() + " blocked for: " + propValue);
         }
     }
 }

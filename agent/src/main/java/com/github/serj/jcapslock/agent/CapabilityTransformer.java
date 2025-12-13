@@ -61,7 +61,7 @@ public class CapabilityTransformer implements ClassFileTransformer {
             cr.accept(cv, ClassReader.EXPAND_FRAMES);
             return cw.toByteArray();
         } catch (Exception e) {
-            System.err.println(PolicyChecker.LOG_PREFIX + "Failed to transform " + className + ": " + e.getMessage());
+            Log.error("Failed to transform " + className + ": " + e.getMessage());
             return null;
         }
     }

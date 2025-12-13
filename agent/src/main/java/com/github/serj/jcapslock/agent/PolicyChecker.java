@@ -12,7 +12,6 @@ import java.util.List;
 public class PolicyChecker {
 
     public static final String PROP_PREFIX = "capslock.block.";
-    public static final String LOG_PREFIX = "[CAPSLOCK] ";
 
     /**
      * Check if capability is allowed for the current call stack.
@@ -32,7 +31,7 @@ public class PolicyChecker {
         if (blockedPackages != null) {
             String violator = findViolator(appFrames, blockedPackages);
             if (violator != null) {
-                throw new SecurityException(LOG_PREFIX + capability + " blocked for " + violator);
+                throw new SecurityException("[CAPSLOCK] " + capability + " blocked for " + violator);
             }
         }
     }
@@ -50,11 +49,11 @@ public class PolicyChecker {
 
     private static void logFrames(String capability, List<StackTraceElement> frames) {
         StringBuilder sb = new StringBuilder();
-        sb.append(LOG_PREFIX).append(capability).append(":\n");
+        sb.append(capability).append(":");
         for (StackTraceElement frame : frames) {
-            sb.append("  ").append(frame.getClassName()).append(".").append(frame.getMethodName()).append("()\n");
+            sb.append("\n  ").append(frame.getClassName()).append(".").append(frame.getMethodName()).append("()");
         }
-        System.err.print(sb);
+        Log.info(sb.toString());
     }
 
     private static String findViolator(List<StackTraceElement> frames, String[] blockedPackages) {

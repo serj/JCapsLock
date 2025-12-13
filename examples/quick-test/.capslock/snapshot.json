@@ -48,6 +48,35 @@
       "package": "java.lang"
     }]
   }, {
+    "package_name": "com.test.blocked",
+    "capability": "CAPABILITY_READ_SYSTEM_STATE",
+    "dep_path": "com.test.blocked.BlockedExec.main com.test.blocked.BlockedExec.runCommand java.lang.Runtime.getRuntime",
+    "package_dir": "com.test.blocked",
+    "capability_type": "CAPABILITY_TYPE_DIRECT",
+    "path": [{
+      "name": "com.test.blocked.BlockedExec.main",
+      "package": "com.test.blocked"
+    }, {
+      "name": "com.test.blocked.BlockedExec.runCommand",
+      "package": "com.test.blocked"
+    }, {
+      "name": "java.lang.Runtime.getRuntime",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.test.blocked",
+    "capability": "CAPABILITY_READ_SYSTEM_STATE",
+    "dep_path": "com.test.blocked.BlockedExec.runCommand java.lang.Runtime.getRuntime",
+    "package_dir": "com.test.blocked",
+    "capability_type": "CAPABILITY_TYPE_DIRECT",
+    "path": [{
+      "name": "com.test.blocked.BlockedExec.runCommand",
+      "package": "com.test.blocked"
+    }, {
+      "name": "java.lang.Runtime.getRuntime",
+      "package": "java.lang"
+    }]
+  }, {
     "package_name": "com.test",
     "capability": "CAPABILITY_REFLECT",
     "dep_path": "com.test.SimpleApp.useReflection",
@@ -101,6 +130,35 @@
     }, {
       "name": "com.test.SimpleApp.executeCommand",
       "package": "com.test"
+    }, {
+      "name": "java.lang.Runtime.exec",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.test.blocked",
+    "capability": "CAPABILITY_EXEC",
+    "dep_path": "com.test.blocked.BlockedExec.main com.test.blocked.BlockedExec.runCommand java.lang.Runtime.exec",
+    "package_dir": "com.test.blocked",
+    "capability_type": "CAPABILITY_TYPE_DIRECT",
+    "path": [{
+      "name": "com.test.blocked.BlockedExec.main",
+      "package": "com.test.blocked"
+    }, {
+      "name": "com.test.blocked.BlockedExec.runCommand",
+      "package": "com.test.blocked"
+    }, {
+      "name": "java.lang.Runtime.exec",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.test.blocked",
+    "capability": "CAPABILITY_EXEC",
+    "dep_path": "com.test.blocked.BlockedExec.runCommand java.lang.Runtime.exec",
+    "package_dir": "com.test.blocked",
+    "capability_type": "CAPABILITY_TYPE_DIRECT",
+    "path": [{
+      "name": "com.test.blocked.BlockedExec.runCommand",
+      "package": "com.test.blocked"
     }, {
       "name": "java.lang.Runtime.exec",
       "package": "java.lang"

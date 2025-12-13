@@ -15,6 +15,7 @@
     <modules>
         <module>core</module>
         <module>maven-plugin</module>
+        <module>agent</module>
         <module>examples</module>
     </modules>
 
@@ -23,10 +24,12 @@
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <skipTests>false</skipTests>
-        <asm.version>9.8</asm.version>
+        <asm.version>9.9</asm.version>
         <maven.plugin.version>3.9.10</maven.plugin.version>
-        <jackson.version>2.18.4</jackson.version>
-        <junit.version>5.11.4</junit.version>
+        <jackson.version>2.20.1</jackson.version>
+        <junit.version>5.14.1</junit.version>
+        <mockito.version>5.21.0</mockito.version>
+        <protobuf.version>4.33.2</protobuf.version>
         <sootup.version>7d35a1df0ad7f2ae177e269a58eba5a51d6dfd6f</sootup.version>
     </properties>
     
@@ -55,6 +58,11 @@
             <artifactId>asm-analysis</artifactId>
             <version>${asm.version}</version>
         </dependency>
+        <dependency>
+            <groupId>org.ow2.asm</groupId>
+            <artifactId>asm-commons</artifactId>
+            <version>${asm.version}</version>
+        </dependency>
         
         
         <!-- JSON support -->
@@ -68,12 +76,12 @@
         <dependency>
             <groupId>com.google.protobuf</groupId>
             <artifactId>protobuf-java</artifactId>
-            <version>4.32.0</version>
+            <version>${protobuf.version}</version>
         </dependency>
         <dependency>
             <groupId>com.google.protobuf</groupId>
             <artifactId>protobuf-java-util</artifactId>
-            <version>4.32.0</version>
+            <version>${protobuf.version}</version>
         </dependency>
         
         <!-- SootUp for call graph generation (via JitPack) -->
@@ -125,7 +133,7 @@
         <dependency>
             <groupId>org.mockito</groupId>
             <artifactId>mockito-core</artifactId>
-            <version>5.15.2</version>
+            <version>${mockito.version}</version>
             <scope>test</scope>
         </dependency>
         </dependencies>
@@ -147,7 +155,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.5.2</version>
+                <version>3.5.4</version>
             </plugin>
             <!-- Protobuf compilation -->
             <plugin>
@@ -161,7 +169,7 @@
                             <goal>run</goal>
                         </goals>
                         <configuration>
-                            <protocVersion>4.32.0</protocVersion>
+                            <protocVersion>${protobuf.version}</protocVersion>
                             <inputDirectories>
                                 <include>capslock-proto/proto</include>
                             </inputDirectories>
@@ -173,7 +181,7 @@
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>build-helper-maven-plugin</artifactId>
-                <version>3.6.0</version>
+                <version>3.6.1</version>
                 <executions>
                     <execution>
                         <phase>generate-sources</phase>

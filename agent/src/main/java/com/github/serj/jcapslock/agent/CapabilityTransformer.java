@@ -1,6 +1,5 @@
 package com.github.serj.jcapslock.agent;
 
-import capslock.proto.CapabilityOuterClass.Capability;
 import com.github.serj.jcapslock.capability.CapabilityMapper;
 import org.objectweb.asm.*;
 import org.objectweb.asm.commons.AdviceAdapter;

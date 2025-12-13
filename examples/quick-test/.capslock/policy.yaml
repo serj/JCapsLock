@@ -1,0 +1,7 @@
+# Capability policy for quick-test
+# Packages listed here are blocked from using specified capabilities
+
+policies:
+  - package: "com.test.blocked"
+    blocked:
+      - CAPABILITY_EXEC

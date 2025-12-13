@@ -1,6 +1,8 @@
 # JCapsLock Agent
 
-A Java agent for runtime capability monitoring and policy enforcement. 
+> **Experimental**: This feature is under active development. APIs and behavior may change.
+
+A Java agent for runtime capability monitoring and policy enforcement.
 Instruments JDK classes to detect and optionally block capability usage at runtime.
 
 ## Usage

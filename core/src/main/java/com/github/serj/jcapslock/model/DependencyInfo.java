@@ -1,7 +1,5 @@
 package com.github.serj.jcapslock.model;
 
-import org.jetbrains.annotations.NotNull;
-
 import java.io.File;
 import java.util.Objects;
 
@@ -41,7 +39,7 @@ public record DependencyInfo(String groupId, String artifactId, String version, 
     }
 
     @Override
-    public @NotNull String toString() {
+    public String toString() {
         return getCoordinate();
     }
 }

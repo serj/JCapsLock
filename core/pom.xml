@@ -81,12 +81,6 @@
             <artifactId>mockito-core</artifactId>
             <scope>test</scope>
         </dependency>
-        <dependency>
-            <groupId>org.jetbrains</groupId>
-            <artifactId>annotations</artifactId>
-            <version>25.0.0</version>
-            <scope>compile</scope>
-        </dependency>
     </dependencies>
 
     <build>
@@ -110,7 +104,7 @@
                             <goal>run</goal>
                         </goals>
                         <configuration>
-                            <protocVersion>4.32.0</protocVersion>
+                            <protocVersion>${protobuf.version}</protocVersion>
                             <inputDirectories>
                                 <include>${project.parent.basedir}/capslock-proto/proto</include>
                             </inputDirectories>

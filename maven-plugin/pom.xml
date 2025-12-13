@@ -16,10 +16,6 @@
     <name>Maven Capslock Plugin</name>
     <description>Maven plugin for capability analysis</description>
 
-    <properties>
-        <maven.plugin.version>3.9.10</maven.plugin.version>
-    </properties>
-
     <dependencies>
         <!-- Core dependency -->
         <dependency>
@@ -106,6 +102,9 @@
                         <pomInclude>*/pom.xml</pomInclude>
                     </pomIncludes>
                     <localRepositoryPath>${project.build.directory}/local-repo</localRepositoryPath>
+                    <extraArtifacts>
+                        <extraArtifact>com.github.serj:jcapslock-agent:${project.version}</extraArtifact>
+                    </extraArtifacts>
                     <goals>
                         <goal>clean</goal>
                         <goal>compile</goal>

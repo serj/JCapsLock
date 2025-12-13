@@ -20,6 +20,7 @@ mvn capslock:check
 - **Maven integration** - Runs as part of your build, not a separate CLI
 - **Dependency awareness** - Distinguishes between direct, transitive, and optional dependencies
 - **Capability locking** - Snapshot your baseline and get alerted when dependencies gain new capabilities
+- **Runtime agent** (Experimental) - Monitor and block capabilities at runtime with policy enforcement. See [agent/README.md](agent/README.md)
 
 ## How It Differs from Go Capslock
 

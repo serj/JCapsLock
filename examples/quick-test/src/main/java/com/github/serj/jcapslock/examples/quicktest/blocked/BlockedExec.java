@@ -1,4 +1,4 @@
-package com.test.blocked;
+package com.github.serj.jcapslock.examples.quicktest.blocked;
 
 import java.io.IOException;
 

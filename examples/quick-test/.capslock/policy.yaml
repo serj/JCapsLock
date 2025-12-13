@@ -2,6 +2,6 @@
 # Packages listed here are blocked from using specified capabilities
 
 policies:
-  - package: "com.test.blocked"
+  - package: "com.github.serj.jcapslock.examples.quicktest.blocked"
     blocked:
       - CAPABILITY_EXEC

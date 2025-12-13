@@ -23,7 +23,18 @@ import java.util.jar.JarFile;
  */
 public class CapslockAgent {
 
+    private static Instrumentation instrumentation;
+
     public static void premain(String args, Instrumentation inst) {
+        initialize(args, inst);
+    }
+
+    public static void agentmain(String args, Instrumentation inst) {
+        initialize(args, inst);
+    }
+
+    private static void initialize(String args, Instrumentation inst) {
+        instrumentation = inst;
         Log.info("Runtime capability monitoring enabled");
 
         // Load policy if provided
@@ -56,6 +67,10 @@ public class CapslockAgent {
                 Log.warn("Could not retransform " + javaClassName + ": " + e.getMessage());
             }
         }
+    }
+
+    public static Instrumentation getInstrumentation() {
+        return instrumentation;
     }
 
     private static void loadPolicy(String policyPath) {

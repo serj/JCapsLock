@@ -7,7 +7,7 @@ CLASSES="target/classes"
 
 # Test 1: BlockedExec should FAIL with SecurityException
 echo "Test 1: BlockedExec should be blocked..."
-OUTPUT=$(java -javaagent:$AGENT_JAR=$POLICY -cp $CLASSES com.test.blocked.BlockedExec 2>&1 || true)
+OUTPUT=$(java -javaagent:$AGENT_JAR=$POLICY -cp $CLASSES com.github.serj.jcapslock.examples.quicktest.blocked.BlockedExec 2>&1 || true)
 if ! echo "$OUTPUT" | grep -q "SecurityException"; then
     echo "FAIL: BlockedExec should have thrown SecurityException"
     echo "Output was:"
@@ -18,7 +18,7 @@ echo "PASS: BlockedExec was blocked with SecurityException"
 
 # Test 2: SimpleApp should PASS and show [CAPSLOCK] logging
 echo "Test 2: SimpleApp should be allowed and log capabilities..."
-OUTPUT=$(java -javaagent:$AGENT_JAR=$POLICY -cp $CLASSES com.test.SimpleApp 2>&1)
+OUTPUT=$(java -javaagent:$AGENT_JAR=$POLICY -cp $CLASSES com.github.serj.jcapslock.examples.quicktest.SimpleApp 2>&1)
 if ! echo "$OUTPUT" | grep -q "\[CAPSLOCK\]"; then
     echo "FAIL: Expected [CAPSLOCK] logging output for capability monitoring"
     echo "Output was:"

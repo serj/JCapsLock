@@ -55,6 +55,7 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
+                    <argLine>-Djdk.attach.allowAttachSelf=true</argLine>
                     <systemPropertyVariables>
                         <agent.jar>${com.github.serj:jcapslock-agent:jar}</agent.jar>
                         <policy.file>${project.basedir}/.capslock/policy.yaml</policy.file>
@@ -79,21 +80,24 @@
                     <verbose>true</verbose>
                 </configuration>
             </plugin>
-            <!-- E2E policy enforcement test -->
+            <!-- Integration tests (PolicyEnforcementIT) -->
             <plugin>
-                <groupId>org.codehaus.mojo</groupId>
-                <artifactId>exec-maven-plugin</artifactId>
-                <version>3.1.0</version>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-failsafe-plugin</artifactId>
+                <version>3.5.4</version>
+                <configuration>
+                    <systemPropertyVariables>
+                        <agent.jar>${com.github.serj:jcapslock-agent:jar}</agent.jar>
+                        <policy.file>${project.basedir}/.capslock/policy.yaml</policy.file>
+                        <test.classes>${project.build.outputDirectory}</test.classes>
+                    </systemPropertyVariables>
+                </configuration>
                 <executions>
                     <execution>
-                        <id>policy-e2e-test</id>
-                        <phase>integration-test</phase>
                         <goals>
-                            <goal>exec</goal>
+                            <goal>integration-test</goal>
+                            <goal>verify</goal>
                         </goals>
-                        <configuration>
-                            <executable>./test-policy.sh</executable>
-                        </configuration>
                     </execution>
                 </executions>
             </plugin>

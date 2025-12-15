@@ -2,6 +2,12 @@
 # Packages listed here are blocked from using specified capabilities
 
 policies:
+  # Block all capabilities not in snapshot.json for this package
+  - package: "com.github.serj.jcapslock.examples.quicktest"
+    blocked:
+      - DEFAULT
+
+  # Explicit blocking example
   - package: "com.github.serj.jcapslock.examples.quicktest.blocked"
     blocked:
       - CAPABILITY_EXEC

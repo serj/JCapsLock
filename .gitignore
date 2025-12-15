@@ -93,6 +93,7 @@ current_output.txt
 *.tmp
 *.bak
 *.backup
+dependency-reduced-pom.xml
 
 ### Maven invoker generated files ###
 examples/**/invoker.properties

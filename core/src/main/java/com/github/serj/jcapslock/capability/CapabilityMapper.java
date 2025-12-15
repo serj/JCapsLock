@@ -73,7 +73,10 @@ public final class CapabilityMapper {
      * Load safe function mappings from a classpath resource.
      */
     public static void loadSafeFromResource(String resourcePath) throws IOException {
-        InputStream is = CapabilityMapper.class.getClassLoader().getResourceAsStream(resourcePath);
+        ClassLoader cl = CapabilityMapper.class.getClassLoader();
+        InputStream is = (cl != null)
+            ? cl.getResourceAsStream(resourcePath)
+            : ClassLoader.getSystemResourceAsStream(resourcePath);
         if (is == null) {
             throw new IOException("Resource not found: " + resourcePath);
         }
@@ -133,7 +136,10 @@ public final class CapabilityMapper {
      * Load capability mappings from a classpath resource.
      */
     public static void loadFromResource(String resourcePath) throws IOException {
-        InputStream is = CapabilityMapper.class.getClassLoader().getResourceAsStream(resourcePath);
+        ClassLoader cl = CapabilityMapper.class.getClassLoader();
+        InputStream is = (cl != null)
+            ? cl.getResourceAsStream(resourcePath)
+            : ClassLoader.getSystemResourceAsStream(resourcePath);
         if (is == null) {
             throw new IOException("Resource not found: " + resourcePath);
         }

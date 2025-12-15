@@ -1,106 +1,164 @@
 {
   "capability_info": [{
-    "package_name": "com.test",
+    "package_name": "com.github.serj.jcapslock.examples.quicktest",
     "capability": "CAPABILITY_READ_SYSTEM_STATE",
-    "dep_path": "com.test.SimpleApp.executeCommand java.lang.Runtime.getRuntime",
-    "package_dir": "com.test",
+    "dep_path": "com.github.serj.jcapslock.examples.quicktest.SimpleApp.executeCommand java.lang.Runtime.getRuntime",
+    "package_dir": "com.github.serj.jcapslock.examples.quicktest",
     "capability_type": "CAPABILITY_TYPE_DIRECT",
     "path": [{
-      "name": "com.test.SimpleApp.executeCommand",
-      "package": "com.test"
+      "name": "com.github.serj.jcapslock.examples.quicktest.SimpleApp.executeCommand",
+      "package": "com.github.serj.jcapslock.examples.quicktest"
     }, {
       "name": "java.lang.Runtime.getRuntime",
       "package": "java.lang"
     }]
   }, {
-    "package_name": "com.test",
+    "package_name": "com.github.serj.jcapslock.examples.quicktest",
     "capability": "CAPABILITY_READ_SYSTEM_STATE",
-    "dep_path": "com.test.SimpleApp.main com.test.SimpleApp.runSystemCommand com.test.SimpleApp.executeCommand java.lang.Runtime.getRuntime",
-    "package_dir": "com.test",
+    "dep_path": "com.github.serj.jcapslock.examples.quicktest.SimpleApp.main com.github.serj.jcapslock.examples.quicktest.SimpleApp.runSystemCommand com.github.serj.jcapslock.examples.quicktest.SimpleApp.executeCommand java.lang.Runtime.getRuntime",
+    "package_dir": "com.github.serj.jcapslock.examples.quicktest",
     "capability_type": "CAPABILITY_TYPE_DIRECT",
     "path": [{
-      "name": "com.test.SimpleApp.main",
-      "package": "com.test"
+      "name": "com.github.serj.jcapslock.examples.quicktest.SimpleApp.main",
+      "package": "com.github.serj.jcapslock.examples.quicktest"
     }, {
-      "name": "com.test.SimpleApp.runSystemCommand",
-      "package": "com.test"
+      "name": "com.github.serj.jcapslock.examples.quicktest.SimpleApp.runSystemCommand",
+      "package": "com.github.serj.jcapslock.examples.quicktest"
     }, {
-      "name": "com.test.SimpleApp.executeCommand",
-      "package": "com.test"
+      "name": "com.github.serj.jcapslock.examples.quicktest.SimpleApp.executeCommand",
+      "package": "com.github.serj.jcapslock.examples.quicktest"
     }, {
       "name": "java.lang.Runtime.getRuntime",
       "package": "java.lang"
     }]
   }, {
-    "package_name": "com.test",
+    "package_name": "com.github.serj.jcapslock.examples.quicktest",
     "capability": "CAPABILITY_READ_SYSTEM_STATE",
-    "dep_path": "com.test.SimpleApp.runSystemCommand com.test.SimpleApp.executeCommand java.lang.Runtime.getRuntime",
-    "package_dir": "com.test",
+    "dep_path": "com.github.serj.jcapslock.examples.quicktest.SimpleApp.runSystemCommand com.github.serj.jcapslock.examples.quicktest.SimpleApp.executeCommand java.lang.Runtime.getRuntime",
+    "package_dir": "com.github.serj.jcapslock.examples.quicktest",
     "capability_type": "CAPABILITY_TYPE_DIRECT",
     "path": [{
-      "name": "com.test.SimpleApp.runSystemCommand",
-      "package": "com.test"
+      "name": "com.github.serj.jcapslock.examples.quicktest.SimpleApp.runSystemCommand",
+      "package": "com.github.serj.jcapslock.examples.quicktest"
     }, {
-      "name": "com.test.SimpleApp.executeCommand",
-      "package": "com.test"
+      "name": "com.github.serj.jcapslock.examples.quicktest.SimpleApp.executeCommand",
+      "package": "com.github.serj.jcapslock.examples.quicktest"
     }, {
       "name": "java.lang.Runtime.getRuntime",
       "package": "java.lang"
     }]
   }, {
-    "package_name": "com.test",
+    "package_name": "com.github.serj.jcapslock.examples.quicktest.blocked",
+    "capability": "CAPABILITY_READ_SYSTEM_STATE",
+    "dep_path": "com.github.serj.jcapslock.examples.quicktest.blocked.BlockedExec.main com.github.serj.jcapslock.examples.quicktest.blocked.BlockedExec.runCommand java.lang.Runtime.getRuntime",
+    "package_dir": "com.github.serj.jcapslock.examples.quicktest.blocked",
+    "capability_type": "CAPABILITY_TYPE_DIRECT",
+    "path": [{
+      "name": "com.github.serj.jcapslock.examples.quicktest.blocked.BlockedExec.main",
+      "package": "com.github.serj.jcapslock.examples.quicktest.blocked"
+    }, {
+      "name": "com.github.serj.jcapslock.examples.quicktest.blocked.BlockedExec.runCommand",
+      "package": "com.github.serj.jcapslock.examples.quicktest.blocked"
+    }, {
+      "name": "java.lang.Runtime.getRuntime",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.github.serj.jcapslock.examples.quicktest.blocked",
+    "capability": "CAPABILITY_READ_SYSTEM_STATE",
+    "dep_path": "com.github.serj.jcapslock.examples.quicktest.blocked.BlockedExec.runCommand java.lang.Runtime.getRuntime",
+    "package_dir": "com.github.serj.jcapslock.examples.quicktest.blocked",
+    "capability_type": "CAPABILITY_TYPE_DIRECT",
+    "path": [{
+      "name": "com.github.serj.jcapslock.examples.quicktest.blocked.BlockedExec.runCommand",
+      "package": "com.github.serj.jcapslock.examples.quicktest.blocked"
+    }, {
+      "name": "java.lang.Runtime.getRuntime",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.github.serj.jcapslock.examples.quicktest",
     "capability": "CAPABILITY_REFLECT",
-    "dep_path": "com.test.SimpleApp.useReflection",
-    "package_dir": "com.test",
+    "dep_path": "com.github.serj.jcapslock.examples.quicktest.SimpleApp.useReflection",
+    "package_dir": "com.github.serj.jcapslock.examples.quicktest",
     "capability_type": "CAPABILITY_TYPE_DIRECT",
     "path": [{
-      "name": "com.test.SimpleApp.useReflection",
-      "package": "com.test"
+      "name": "com.github.serj.jcapslock.examples.quicktest.SimpleApp.useReflection",
+      "package": "com.github.serj.jcapslock.examples.quicktest"
     }]
   }, {
-    "package_name": "com.test",
+    "package_name": "com.github.serj.jcapslock.examples.quicktest",
     "capability": "CAPABILITY_EXEC",
-    "dep_path": "com.test.SimpleApp.executeCommand java.lang.Runtime.exec",
-    "package_dir": "com.test",
+    "dep_path": "com.github.serj.jcapslock.examples.quicktest.SimpleApp.executeCommand java.lang.Runtime.exec",
+    "package_dir": "com.github.serj.jcapslock.examples.quicktest",
     "capability_type": "CAPABILITY_TYPE_DIRECT",
     "path": [{
-      "name": "com.test.SimpleApp.executeCommand",
-      "package": "com.test"
+      "name": "com.github.serj.jcapslock.examples.quicktest.SimpleApp.executeCommand",
+      "package": "com.github.serj.jcapslock.examples.quicktest"
     }, {
       "name": "java.lang.Runtime.exec",
       "package": "java.lang"
     }]
   }, {
-    "package_name": "com.test",
+    "package_name": "com.github.serj.jcapslock.examples.quicktest",
     "capability": "CAPABILITY_EXEC",
-    "dep_path": "com.test.SimpleApp.main com.test.SimpleApp.runSystemCommand com.test.SimpleApp.executeCommand java.lang.Runtime.exec",
-    "package_dir": "com.test",
+    "dep_path": "com.github.serj.jcapslock.examples.quicktest.SimpleApp.main com.github.serj.jcapslock.examples.quicktest.SimpleApp.runSystemCommand com.github.serj.jcapslock.examples.quicktest.SimpleApp.executeCommand java.lang.Runtime.exec",
+    "package_dir": "com.github.serj.jcapslock.examples.quicktest",
     "capability_type": "CAPABILITY_TYPE_DIRECT",
     "path": [{
-      "name": "com.test.SimpleApp.main",
-      "package": "com.test"
+      "name": "com.github.serj.jcapslock.examples.quicktest.SimpleApp.main",
+      "package": "com.github.serj.jcapslock.examples.quicktest"
     }, {
-      "name": "com.test.SimpleApp.runSystemCommand",
-      "package": "com.test"
+      "name": "com.github.serj.jcapslock.examples.quicktest.SimpleApp.runSystemCommand",
+      "package": "com.github.serj.jcapslock.examples.quicktest"
     }, {
-      "name": "com.test.SimpleApp.executeCommand",
-      "package": "com.test"
+      "name": "com.github.serj.jcapslock.examples.quicktest.SimpleApp.executeCommand",
+      "package": "com.github.serj.jcapslock.examples.quicktest"
     }, {
       "name": "java.lang.Runtime.exec",
       "package": "java.lang"
     }]
   }, {
-    "package_name": "com.test",
+    "package_name": "com.github.serj.jcapslock.examples.quicktest",
     "capability": "CAPABILITY_EXEC",
-    "dep_path": "com.test.SimpleApp.runSystemCommand com.test.SimpleApp.executeCommand java.lang.Runtime.exec",
-    "package_dir": "com.test",
+    "dep_path": "com.github.serj.jcapslock.examples.quicktest.SimpleApp.runSystemCommand com.github.serj.jcapslock.examples.quicktest.SimpleApp.executeCommand java.lang.Runtime.exec",
+    "package_dir": "com.github.serj.jcapslock.examples.quicktest",
     "capability_type": "CAPABILITY_TYPE_DIRECT",
     "path": [{
-      "name": "com.test.SimpleApp.runSystemCommand",
-      "package": "com.test"
+      "name": "com.github.serj.jcapslock.examples.quicktest.SimpleApp.runSystemCommand",
+      "package": "com.github.serj.jcapslock.examples.quicktest"
     }, {
-      "name": "com.test.SimpleApp.executeCommand",
-      "package": "com.test"
+      "name": "com.github.serj.jcapslock.examples.quicktest.SimpleApp.executeCommand",
+      "package": "com.github.serj.jcapslock.examples.quicktest"
+    }, {
+      "name": "java.lang.Runtime.exec",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.github.serj.jcapslock.examples.quicktest.blocked",
+    "capability": "CAPABILITY_EXEC",
+    "dep_path": "com.github.serj.jcapslock.examples.quicktest.blocked.BlockedExec.main com.github.serj.jcapslock.examples.quicktest.blocked.BlockedExec.runCommand java.lang.Runtime.exec",
+    "package_dir": "com.github.serj.jcapslock.examples.quicktest.blocked",
+    "capability_type": "CAPABILITY_TYPE_DIRECT",
+    "path": [{
+      "name": "com.github.serj.jcapslock.examples.quicktest.blocked.BlockedExec.main",
+      "package": "com.github.serj.jcapslock.examples.quicktest.blocked"
+    }, {
+      "name": "com.github.serj.jcapslock.examples.quicktest.blocked.BlockedExec.runCommand",
+      "package": "com.github.serj.jcapslock.examples.quicktest.blocked"
+    }, {
+      "name": "java.lang.Runtime.exec",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.github.serj.jcapslock.examples.quicktest.blocked",
+    "capability": "CAPABILITY_EXEC",
+    "dep_path": "com.github.serj.jcapslock.examples.quicktest.blocked.BlockedExec.runCommand java.lang.Runtime.exec",
+    "package_dir": "com.github.serj.jcapslock.examples.quicktest.blocked",
+    "capability_type": "CAPABILITY_TYPE_DIRECT",
+    "path": [{
+      "name": "com.github.serj.jcapslock.examples.quicktest.blocked.BlockedExec.runCommand",
+      "package": "com.github.serj.jcapslock.examples.quicktest.blocked"
     }, {
       "name": "java.lang.Runtime.exec",
       "package": "java.lang"

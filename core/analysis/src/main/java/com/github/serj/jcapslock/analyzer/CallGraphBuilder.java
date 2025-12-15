@@ -186,8 +186,9 @@ public class CallGraphBuilder {
 
             LOGGER.info("Found " + appClasses.size() + " application classes (excluding JDK)");
 
-            // Create GraphBuilder
-            GraphProtoBuilder graphBuilder = new GraphProtoBuilder();
+            // Create SootGraphBuilder for SootUp-aware graph construction
+            SootGraphBuilder sootBuilder = new SootGraphBuilder();
+            GraphProtoBuilder graphBuilder = sootBuilder.getBuilder();
             Map<MethodSignature, Integer> methodToFunctionId = new HashMap<>();
 
             // Create implicit capability detector
@@ -249,7 +250,7 @@ public class CallGraphBuilder {
 
                 int functionId;
                 if (method != null) {
-                    functionId = isRoot ? graphBuilder.addRootFunction(method) : graphBuilder.addFunction(method);
+                    functionId = isRoot ? sootBuilder.addRootFunction(method) : sootBuilder.addFunction(method);
                     Set<Capability> implicitCaps = implicitDetector.detectImplicitCapabilities(method);
                     for (Capability cap : implicitCaps) {
                         graphBuilder.addCapability(functionId, cap, true);

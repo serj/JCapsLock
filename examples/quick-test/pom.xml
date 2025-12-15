@@ -18,9 +18,51 @@
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
-    
+
+    <dependencies>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.github.serj</groupId>
+            <artifactId>jcapslock-agent</artifactId>
+            <version>${project.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
     <build>
         <plugins>
+            <!-- Resolve agent JAR path for surefire -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <version>3.9.0</version>
+                <executions>
+                    <execution>
+                        <id>set-agent-path</id>
+                        <phase>initialize</phase>
+                        <goals>
+                            <goal>properties</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- Expose agent JAR path as system property for tests -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <argLine>-Djdk.attach.allowAttachSelf=true</argLine>
+                    <systemPropertyVariables>
+                        <agent.jar>${com.github.serj:jcapslock-agent:jar}</agent.jar>
+                        <policy.file>${project.basedir}/.capslock/policy.yaml</policy.file>
+                        <test.classes>${project.build.outputDirectory}</test.classes>
+                    </systemPropertyVariables>
+                </configuration>
+            </plugin>
             <!-- JCapsLock Maven Plugin -->
             <plugin>
                 <groupId>com.github.serj</groupId>
@@ -37,6 +79,27 @@
                 <configuration>
                     <verbose>true</verbose>
                 </configuration>
+            </plugin>
+            <!-- Integration tests (PolicyEnforcementIT) -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-failsafe-plugin</artifactId>
+                <version>3.5.4</version>
+                <configuration>
+                    <systemPropertyVariables>
+                        <agent.jar>${com.github.serj:jcapslock-agent:jar}</agent.jar>
+                        <policy.file>${project.basedir}/.capslock/policy.yaml</policy.file>
+                        <test.classes>${project.build.outputDirectory}</test.classes>
+                    </systemPropertyVariables>
+                </configuration>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>integration-test</goal>
+                            <goal>verify</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>

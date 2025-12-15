@@ -17,20 +17,12 @@
     <description>Core capability analysis engine for Java packages</description>
 
     <dependencies>
-        <!-- ASM for bytecode analysis -->
+        <!-- ASM for bytecode analysis (Type class for method signatures) -->
         <dependency>
             <groupId>org.ow2.asm</groupId>
             <artifactId>asm</artifactId>
         </dependency>
-        <dependency>
-            <groupId>org.ow2.asm</groupId>
-            <artifactId>asm-tree</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.ow2.asm</groupId>
-            <artifactId>asm-analysis</artifactId>
-        </dependency>
-        
+
         <!-- JSON support -->
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
@@ -47,29 +39,6 @@
             <artifactId>protobuf-java-util</artifactId>
         </dependency>
         
-        <!-- SootUp for call graph generation (via JitPack) -->
-        <dependency>
-            <groupId>com.github.soot-oss.SootUp</groupId>
-            <artifactId>sootup.core</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.github.soot-oss.SootUp</groupId>
-            <artifactId>sootup.java.bytecode.frontend</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.github.soot-oss.SootUp</groupId>
-            <artifactId>sootup.java.core</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.github.soot-oss.SootUp</groupId>
-            <artifactId>sootup.callgraph</artifactId>
-        </dependency>
-        <!-- Qilin for precise pointer analysis -->
-        <dependency>
-            <groupId>com.github.soot-oss.SootUp</groupId>
-            <artifactId>sootup.qilin</artifactId>
-        </dependency>
-
         <!-- Testing -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
@@ -80,12 +49,6 @@
             <groupId>org.mockito</groupId>
             <artifactId>mockito-core</artifactId>
             <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.jetbrains</groupId>
-            <artifactId>annotations</artifactId>
-            <version>25.0.0</version>
-            <scope>compile</scope>
         </dependency>
     </dependencies>
 
@@ -110,7 +73,7 @@
                             <goal>run</goal>
                         </goals>
                         <configuration>
-                            <protocVersion>4.32.0</protocVersion>
+                            <protocVersion>${protobuf.version}</protocVersion>
                             <inputDirectories>
                                 <include>${project.parent.basedir}/capslock-proto/proto</include>
                             </inputDirectories>

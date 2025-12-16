@@ -40,6 +40,7 @@ method java.lang.ClassLoader.defineClass CAPABILITY_REFLECT
 method java.lang.ClassLoader.findClass CAPABILITY_REFLECT
 
 method java.lang.ProcessBuilder.start CAPABILITY_EXEC
+method java.lang.ProcessBuilder.start CAPABILITY_FILES
 method java.lang.ProcessBuilder.command CAPABILITY_EXEC
 method java.lang.ProcessBuilder.<init> CAPABILITY_EXEC
 method java.lang.ProcessBuilder.redirectInput CAPABILITY_EXEC
@@ -50,6 +51,7 @@ method java.lang.ProcessBuilder.redirectError CAPABILITY_EXEC
 method java.lang.ProcessBuilder.redirectError CAPABILITY_FILES
 
 method java.lang.Runtime.exec CAPABILITY_EXEC
+method java.lang.Runtime.exec CAPABILITY_FILES
 method java.lang.Runtime.load CAPABILITY_CGO
 method java.lang.Runtime.loadLibrary CAPABILITY_CGO
 method java.lang.Runtime.getRuntime CAPABILITY_READ_SYSTEM_STATE

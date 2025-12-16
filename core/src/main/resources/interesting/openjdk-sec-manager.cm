@@ -1,0 +1,450 @@
+# OpenJDK SecurityManager-Derived Capability Mappings
+#
+# Generated from SecurityManager.check* call site analysis in OpenJDK 11 and 17 source.
+# These mappings represent methods that historically required security permissions in the security manager
+#
+# Sources:
+#   - https://github.com/openjdk/jdk8u (JDK 8)
+#   - https://github.com/openjdk/jdk11u (JDK 11)
+#   - https://github.com/openjdk/jdk17u (JDK 17)
+#   - https://github.com/openjdk/jdk (JDK 22/24) --> only for unsafe.
+#
+# Methodology: Analyzed SecurityManager.check* calls to map to capabilities
+#
+# Note on JDK 22+: SecurityManager was deprecated for removal in JDK 17 and
+# removed in JDK 24. @Restricted (an internal marker used by the JDK) is used to
+# label restricted methods: Java SE methods whose misuse can violate JVM 
+# integrity (crashes, memory corruption) or otherwise cross the Java runtime 
+# boundary in a way the runtime can’t validate --> NATIVE
+#
+# SecurityManager Method -> Capability Mapping:
+#   checkRead             -> CAPABILITY_FILES
+#   checkWrite            -> CAPABILITY_FILES
+#   checkDelete           -> CAPABILITY_FILES
+#   checkConnect          -> CAPABILITY_NETWORK
+#   checkListen           -> CAPABILITY_NETWORK
+#   checkAccept           -> CAPABILITY_NETWORK
+#   checkExec             -> CAPABILITY_EXEC
+#   checkLink             -> CAPABILITY_CGO
+#   checkPropertyAccess   -> CAPABILITY_READ_SYSTEM_STATE
+#   checkPropertiesAccess -> CAPABILITY_READ_SYSTEM_STATE
+#   checkPermission(getenv) -> CAPABILITY_READ_SYSTEM_STATE
+#   checkSetFactory       -> CAPABILITY_MODIFY_SYSTEM_STATE
+#   checkCreateClassLoader -> CAPABILITY_ARBITRARY_EXECUTION
+#   checkAccess(Thread)   -> CAPABILITY_RUNTIME
+#   checkAccess(ThreadGroup) -> CAPABILITY_RUNTIME
+#   checkExit             -> CAPABILITY_OPERATING_SYSTEM
+#   checkMemberAccess     -> CAPABILITY_REFLECT
+#   checkPermission(ReflectPermission) -> CAPABILITY_REFLECT
+
+# ===== CAPABILITY_FILES =====
+# From: java.io.File (checkRead/checkWrite/checkDelete)
+method java.io.File.canRead CAPABILITY_FILES
+method java.io.File.canWrite CAPABILITY_FILES
+method java.io.File.exists CAPABILITY_FILES
+method java.io.File.isDirectory CAPABILITY_FILES
+method java.io.File.isFile CAPABILITY_FILES
+method java.io.File.isHidden CAPABILITY_FILES
+method java.io.File.lastModified CAPABILITY_FILES
+method java.io.File.length CAPABILITY_FILES
+method java.io.File.createNewFile CAPABILITY_FILES
+method java.io.File.delete CAPABILITY_FILES
+method java.io.File.deleteOnExit CAPABILITY_FILES
+method java.io.File.list CAPABILITY_FILES
+method java.io.File.listFiles CAPABILITY_FILES
+method java.io.File.renameTo CAPABILITY_FILES
+method java.io.File.setLastModified CAPABILITY_FILES
+method java.io.File.setReadOnly CAPABILITY_FILES
+method java.io.File.setWritable CAPABILITY_FILES
+method java.io.File.setReadable CAPABILITY_FILES
+method java.io.File.setExecutable CAPABILITY_FILES
+method java.io.File.canExecute CAPABILITY_FILES
+method java.io.File.getTotalSpace CAPABILITY_FILES
+method java.io.File.getFreeSpace CAPABILITY_FILES
+method java.io.File.getUsableSpace CAPABILITY_FILES
+method java.io.File.createTempFile CAPABILITY_FILES
+method java.io.File.mkdir CAPABILITY_FILES
+method java.io.File.mkdirs CAPABILITY_FILES
+
+# From: java.io.FileInputStream (checkRead)
+method java.io.FileInputStream.<init> CAPABILITY_FILES
+
+# From: java.io.FileOutputStream (checkWrite)
+method java.io.FileOutputStream.<init> CAPABILITY_FILES
+
+# From: java.io.RandomAccessFile (checkRead/checkWrite)
+method java.io.RandomAccessFile.<init> CAPABILITY_FILES
+
+# From: java.nio.file.Files (checkRead/checkWrite/checkDelete)
+method java.nio.file.Files.newInputStream CAPABILITY_FILES
+method java.nio.file.Files.newOutputStream CAPABILITY_FILES
+method java.nio.file.Files.newByteChannel CAPABILITY_FILES
+method java.nio.file.Files.newDirectoryStream CAPABILITY_FILES
+method java.nio.file.Files.createFile CAPABILITY_FILES
+method java.nio.file.Files.createDirectory CAPABILITY_FILES
+method java.nio.file.Files.createDirectories CAPABILITY_FILES
+method java.nio.file.Files.createTempFile CAPABILITY_FILES
+method java.nio.file.Files.createTempDirectory CAPABILITY_FILES
+method java.nio.file.Files.createSymbolicLink CAPABILITY_FILES
+method java.nio.file.Files.createLink CAPABILITY_FILES
+method java.nio.file.Files.delete CAPABILITY_FILES
+method java.nio.file.Files.deleteIfExists CAPABILITY_FILES
+method java.nio.file.Files.copy CAPABILITY_FILES
+method java.nio.file.Files.move CAPABILITY_FILES
+method java.nio.file.Files.getFileStore CAPABILITY_FILES
+method java.nio.file.Files.isSameFile CAPABILITY_FILES
+method java.nio.file.Files.isHidden CAPABILITY_FILES
+method java.nio.file.Files.getFileAttributeView CAPABILITY_FILES
+method java.nio.file.Files.readAttributes CAPABILITY_FILES
+method java.nio.file.Files.setAttribute CAPABILITY_FILES
+method java.nio.file.Files.getAttribute CAPABILITY_FILES
+method java.nio.file.Files.getPosixFilePermissions CAPABILITY_FILES
+method java.nio.file.Files.setPosixFilePermissions CAPABILITY_FILES
+method java.nio.file.Files.getOwner CAPABILITY_FILES
+method java.nio.file.Files.setOwner CAPABILITY_FILES
+method java.nio.file.Files.exists CAPABILITY_FILES
+method java.nio.file.Files.notExists CAPABILITY_FILES
+method java.nio.file.Files.isReadable CAPABILITY_FILES
+method java.nio.file.Files.isWritable CAPABILITY_FILES
+method java.nio.file.Files.isExecutable CAPABILITY_FILES
+method java.nio.file.Files.readAllBytes CAPABILITY_FILES
+method java.nio.file.Files.readString CAPABILITY_FILES
+method java.nio.file.Files.readAllLines CAPABILITY_FILES
+method java.nio.file.Files.write CAPABILITY_FILES
+method java.nio.file.Files.lines CAPABILITY_FILES
+method java.nio.file.Files.list CAPABILITY_FILES
+method java.nio.file.Files.walk CAPABILITY_FILES
+method java.nio.file.Files.find CAPABILITY_FILES
+method java.nio.file.Files.size CAPABILITY_FILES
+method java.nio.file.Files.isRegularFile CAPABILITY_FILES
+method java.nio.file.Files.isSymbolicLink CAPABILITY_FILES
+method java.nio.file.Files.getLastModifiedTime CAPABILITY_FILES
+method java.nio.file.Files.setLastModifiedTime CAPABILITY_FILES
+method java.nio.file.Files.probeContentType CAPABILITY_FILES
+method java.nio.file.Files.readSymbolicLink CAPABILITY_FILES
+method java.nio.file.Files.newBufferedReader CAPABILITY_FILES
+method java.nio.file.Files.newBufferedWriter CAPABILITY_FILES
+method java.nio.file.Files.writeString CAPABILITY_FILES
+method java.nio.file.Files.mismatch CAPABILITY_FILES
+
+# ===== CAPABILITY_NETWORK =====
+# From: java.net.Socket (checkConnect/checkListen)
+method java.net.Socket.<init> CAPABILITY_NETWORK
+method java.net.Socket.connect CAPABILITY_NETWORK
+method java.net.Socket.bind CAPABILITY_NETWORK
+method java.net.Socket.getLocalAddress CAPABILITY_NETWORK
+method java.net.Socket.setSocketImplFactory CAPABILITY_NETWORK
+
+# From: java.net.ServerSocket (checkListen/checkAccept/checkConnect)
+method java.net.ServerSocket.<init> CAPABILITY_NETWORK
+method java.net.ServerSocket.bind CAPABILITY_NETWORK
+method java.net.ServerSocket.accept CAPABILITY_NETWORK
+method java.net.ServerSocket.getInetAddress CAPABILITY_NETWORK
+method java.net.ServerSocket.setSocketFactory CAPABILITY_NETWORK
+
+# From: java.net.DatagramSocket (checkListen/checkConnect/checkAccept/checkMulticast)
+method java.net.DatagramSocket.<init> CAPABILITY_NETWORK
+method java.net.DatagramSocket.bind CAPABILITY_NETWORK
+method java.net.DatagramSocket.connect CAPABILITY_NETWORK
+method java.net.DatagramSocket.send CAPABILITY_NETWORK
+method java.net.DatagramSocket.receive CAPABILITY_NETWORK
+method java.net.DatagramSocket.getLocalAddress CAPABILITY_NETWORK
+method java.net.DatagramSocket.setDatagramSocketImplFactory CAPABILITY_NETWORK
+
+# From: java.net.MulticastSocket
+method java.net.MulticastSocket.<init> CAPABILITY_NETWORK
+method java.net.MulticastSocket.joinGroup CAPABILITY_NETWORK
+method java.net.MulticastSocket.leaveGroup CAPABILITY_NETWORK
+method java.net.MulticastSocket.setInterface CAPABILITY_NETWORK
+method java.net.MulticastSocket.setNetworkInterface CAPABILITY_NETWORK
+
+# From: java.net.InetAddress (checkConnect)
+method java.net.InetAddress.getHostName CAPABILITY_NETWORK
+method java.net.InetAddress.getCanonicalHostName CAPABILITY_NETWORK
+method java.net.InetAddress.getByName CAPABILITY_NETWORK
+method java.net.InetAddress.getAllByName CAPABILITY_NETWORK
+method java.net.InetAddress.getLocalHost CAPABILITY_NETWORK
+
+# From: java.net.URL (checkConnect/checkSetFactory)
+method java.net.URL.openConnection CAPABILITY_NETWORK
+method java.net.URL.openStream CAPABILITY_NETWORK
+method java.net.URL.setURLStreamHandlerFactory CAPABILITY_NETWORK
+
+# From: java.net.URLConnection (checkSetFactory)
+method java.net.URLConnection.setFileNameMap CAPABILITY_NETWORK
+method java.net.URLConnection.setContentHandlerFactory CAPABILITY_NETWORK
+
+# From: java.net.http.HttpClient (JDK 11+, URLPermission)
+method java.net.http.HttpClient.send CAPABILITY_NETWORK
+method java.net.http.HttpClient.sendAsync CAPABILITY_NETWORK
+method java.net.http.HttpClient.newHttpClient CAPABILITY_NETWORK
+method java.net.http.HttpClient.newBuilder CAPABILITY_NETWORK
+
+# ===== CAPABILITY_RUNTIME =====
+# From: java.lang.Thread (checkAccess)
+method java.lang.Thread.stop CAPABILITY_RUNTIME
+method java.lang.Thread.destroy CAPABILITY_RUNTIME
+method java.lang.Thread.interrupt CAPABILITY_RUNTIME
+method java.lang.Thread.suspend CAPABILITY_RUNTIME
+method java.lang.Thread.resume CAPABILITY_RUNTIME
+method java.lang.Thread.setPriority CAPABILITY_RUNTIME
+method java.lang.Thread.setName CAPABILITY_RUNTIME
+method java.lang.Thread.setDaemon CAPABILITY_RUNTIME
+method java.lang.Thread.checkAccess CAPABILITY_RUNTIME
+method java.lang.Thread.getContextClassLoader CAPABILITY_RUNTIME
+method java.lang.Thread.setContextClassLoader CAPABILITY_RUNTIME
+method java.lang.Thread.getStackTrace CAPABILITY_RUNTIME
+method java.lang.Thread.getAllStackTraces CAPABILITY_RUNTIME
+method java.lang.Thread.setDefaultUncaughtExceptionHandler CAPABILITY_RUNTIME
+method java.lang.Thread.setUncaughtExceptionHandler CAPABILITY_RUNTIME
+
+# From: java.lang.ThreadGroup (checkAccess)
+method java.lang.ThreadGroup.getParent CAPABILITY_RUNTIME
+method java.lang.ThreadGroup.checkAccess CAPABILITY_RUNTIME
+method java.lang.ThreadGroup.enumerate CAPABILITY_RUNTIME
+method java.lang.ThreadGroup.setDaemon CAPABILITY_RUNTIME
+method java.lang.ThreadGroup.setMaxPriority CAPABILITY_RUNTIME
+method java.lang.ThreadGroup.stop CAPABILITY_RUNTIME
+method java.lang.ThreadGroup.suspend CAPABILITY_RUNTIME
+method java.lang.ThreadGroup.interrupt CAPABILITY_RUNTIME
+method java.lang.ThreadGroup.resume CAPABILITY_RUNTIME
+method java.lang.ThreadGroup.destroy CAPABILITY_RUNTIME
+
+# From: java.lang.Runtime (memory/gc related)
+method java.lang.Runtime.gc CAPABILITY_RUNTIME
+method java.lang.Runtime.freeMemory CAPABILITY_RUNTIME
+method java.lang.Runtime.totalMemory CAPABILITY_RUNTIME
+method java.lang.Runtime.maxMemory CAPABILITY_RUNTIME
+method java.lang.Runtime.addShutdownHook CAPABILITY_RUNTIME
+method java.lang.Runtime.removeShutdownHook CAPABILITY_RUNTIME
+
+# From: java.lang.System
+method java.lang.System.gc CAPABILITY_RUNTIME
+method java.lang.System.runFinalization CAPABILITY_RUNTIME
+method java.lang.System.runFinalizersOnExit CAPABILITY_RUNTIME
+
+# From: java.lang.Runtime (deprecated JDK 8)
+method java.lang.Runtime.runFinalizersOnExit CAPABILITY_RUNTIME
+
+# ===== CAPABILITY_READ_SYSTEM_STATE =====
+# From: java.lang.System (checkPropertyAccess/checkPropertiesAccess/getenv)
+method java.lang.System.getProperties CAPABILITY_READ_SYSTEM_STATE
+method java.lang.System.getProperty CAPABILITY_READ_SYSTEM_STATE
+method java.lang.System.getenv CAPABILITY_READ_SYSTEM_STATE
+method java.lang.System.lineSeparator CAPABILITY_READ_SYSTEM_STATE
+method java.lang.System.console CAPABILITY_READ_SYSTEM_STATE
+
+# From: java.lang.Runtime
+method java.lang.Runtime.availableProcessors CAPABILITY_READ_SYSTEM_STATE
+method java.lang.Runtime.getRuntime CAPABILITY_READ_SYSTEM_STATE
+method java.lang.Runtime.version CAPABILITY_READ_SYSTEM_STATE
+
+# From: java.lang.ProcessBuilder (getenv)
+method java.lang.ProcessBuilder.environment CAPABILITY_READ_SYSTEM_STATE
+
+# From: java.lang.ProcessHandle
+method java.lang.ProcessHandle.current CAPABILITY_READ_SYSTEM_STATE
+method java.lang.ProcessHandle.of CAPABILITY_READ_SYSTEM_STATE
+method java.lang.ProcessHandle.allProcesses CAPABILITY_READ_SYSTEM_STATE
+method java.lang.ProcessHandle.info CAPABILITY_READ_SYSTEM_STATE
+method java.lang.ProcessHandle.pid CAPABILITY_READ_SYSTEM_STATE
+method java.lang.ProcessHandle.parent CAPABILITY_READ_SYSTEM_STATE
+method java.lang.ProcessHandle.children CAPABILITY_READ_SYSTEM_STATE
+method java.lang.ProcessHandle.descendants CAPABILITY_READ_SYSTEM_STATE
+
+# From: java.net.NetworkInterface (getNetworkInformation permission)
+method java.net.NetworkInterface.getInetAddresses CAPABILITY_READ_SYSTEM_STATE
+method java.net.NetworkInterface.inetAddresses CAPABILITY_READ_SYSTEM_STATE
+method java.net.NetworkInterface.getInterfaceAddresses CAPABILITY_READ_SYSTEM_STATE
+method java.net.NetworkInterface.getHardwareAddress CAPABILITY_READ_SYSTEM_STATE
+method java.net.NetworkInterface.getNetworkInterfaces CAPABILITY_READ_SYSTEM_STATE
+method java.net.NetworkInterface.getByName CAPABILITY_READ_SYSTEM_STATE
+method java.net.NetworkInterface.getByIndex CAPABILITY_READ_SYSTEM_STATE
+method java.net.NetworkInterface.getByInetAddress CAPABILITY_READ_SYSTEM_STATE
+
+# ===== CAPABILITY_MODIFY_SYSTEM_STATE =====
+# From: java.lang.System (checkPropertiesAccess/setIO)
+method java.lang.System.setProperties CAPABILITY_MODIFY_SYSTEM_STATE
+method java.lang.System.setProperty CAPABILITY_MODIFY_SYSTEM_STATE
+method java.lang.System.clearProperty CAPABILITY_MODIFY_SYSTEM_STATE
+method java.lang.System.setIn CAPABILITY_MODIFY_SYSTEM_STATE
+method java.lang.System.setOut CAPABILITY_MODIFY_SYSTEM_STATE
+method java.lang.System.setErr CAPABILITY_MODIFY_SYSTEM_STATE
+method java.lang.System.setSecurityManager CAPABILITY_MODIFY_SYSTEM_STATE
+
+# From: various setFactory methods (checkSetFactory)
+method java.net.Socket.setSocketImplFactory CAPABILITY_MODIFY_SYSTEM_STATE
+method java.net.ServerSocket.setSocketFactory CAPABILITY_MODIFY_SYSTEM_STATE
+method java.net.DatagramSocket.setDatagramSocketImplFactory CAPABILITY_MODIFY_SYSTEM_STATE
+method java.net.URL.setURLStreamHandlerFactory CAPABILITY_MODIFY_SYSTEM_STATE
+method java.net.URLConnection.setFileNameMap CAPABILITY_MODIFY_SYSTEM_STATE
+method java.net.URLConnection.setContentHandlerFactory CAPABILITY_MODIFY_SYSTEM_STATE
+
+# ===== CAPABILITY_OPERATING_SYSTEM =====
+# From: java.lang.Runtime (checkExit)
+method java.lang.Runtime.exit CAPABILITY_OPERATING_SYSTEM
+method java.lang.Runtime.halt CAPABILITY_OPERATING_SYSTEM
+
+# From: java.lang.System
+method java.lang.System.exit CAPABILITY_OPERATING_SYSTEM
+
+# From: java.awt.Desktop (checkExit for quit handlers)
+method java.awt.Desktop.setQuitHandler CAPABILITY_OPERATING_SYSTEM
+method java.awt.Desktop.setQuitStrategy CAPABILITY_OPERATING_SYSTEM
+method java.awt.Desktop.enableSuddenTermination CAPABILITY_OPERATING_SYSTEM
+method java.awt.Desktop.disableSuddenTermination CAPABILITY_OPERATING_SYSTEM
+method java.awt.Desktop.moveToTrash CAPABILITY_OPERATING_SYSTEM
+method java.awt.Desktop.open CAPABILITY_EXEC
+method java.awt.Desktop.browse CAPABILITY_EXEC
+method java.awt.Desktop.mail CAPABILITY_EXEC
+method java.awt.Desktop.edit CAPABILITY_EXEC
+method java.awt.Desktop.print CAPABILITY_EXEC
+
+# ===== CAPABILITY_ARBITRARY_EXECUTION =====
+# From: java.lang.ClassLoader (checkCreateClassLoader)
+method java.lang.ClassLoader.<init> CAPABILITY_ARBITRARY_EXECUTION
+method java.lang.ClassLoader.defineClass CAPABILITY_ARBITRARY_EXECUTION
+method java.lang.ClassLoader.getParent CAPABILITY_ARBITRARY_EXECUTION
+method java.lang.ClassLoader.getPlatformClassLoader CAPABILITY_ARBITRARY_EXECUTION
+method java.lang.ClassLoader.getSystemClassLoader CAPABILITY_ARBITRARY_EXECUTION
+
+# From: java.net.URLClassLoader
+method java.net.URLClassLoader.<init> CAPABILITY_ARBITRARY_EXECUTION
+method java.net.URLClassLoader.newInstance CAPABILITY_ARBITRARY_EXECUTION
+method java.net.URLClassLoader.addURL CAPABILITY_ARBITRARY_EXECUTION
+
+# From: java.lang.Class.forName (with custom classloader)
+method java.lang.Class.forName CAPABILITY_ARBITRARY_EXECUTION
+
+# From: java.lang.invoke.MethodHandles.Lookup (RuntimePermission defineClass)
+method java.lang.invoke.MethodHandles$Lookup.defineClass CAPABILITY_ARBITRARY_EXECUTION
+method java.lang.invoke.MethodHandles$Lookup.defineHiddenClass CAPABILITY_ARBITRARY_EXECUTION
+method java.lang.invoke.MethodHandles$Lookup.defineHiddenClassWithClassData CAPABILITY_ARBITRARY_EXECUTION
+
+# ===== CAPABILITY_CGO =====
+# From: java.lang.Runtime (checkLink)
+method java.lang.Runtime.load CAPABILITY_CGO
+method java.lang.Runtime.loadLibrary CAPABILITY_CGO
+
+# From: java.lang.System (checkLink)
+method java.lang.System.load CAPABILITY_CGO
+method java.lang.System.loadLibrary CAPABILITY_CGO
+method java.lang.System.mapLibraryName CAPABILITY_CGO
+
+# From: java.lang.foreign (JDK 21+?, @Restricted - requires native access)
+method java.lang.foreign.Linker.nativeLinker CAPABILITY_CGO
+method java.lang.foreign.Linker.downcallHandle CAPABILITY_CGO
+method java.lang.foreign.Linker.upcallStub CAPABILITY_CGO
+method java.lang.foreign.SymbolLookup.libraryLookup CAPABILITY_CGO
+# These allocate / access memory, for passing but don't call anything.
+method java.lang.foreign.MemorySegment.reinterpret CAPABILITY_UNSAFE_POINTER
+method java.lang.foreign.Arena.ofAuto CAPABILITY_UNSAFE_POINTER
+method java.lang.foreign.Arena.ofConfined CAPABILITY_UNSAFE_POINTER
+method java.lang.foreign.Arena.ofShared CAPABILITY_UNSAFE_POINTER
+method java.lang.foreign.Arena.global CAPABILITY_UNSAFE_POINTER
+
+# ===== CAPABILITY_EXEC =====
+# From: java.lang.Runtime (checkExec)
+# NOTE: exec() also requires RUNTIME because JDK internally creates daemon threads
+method java.lang.Runtime.exec CAPABILITY_EXEC
+method java.lang.Runtime.exec CAPABILITY_RUNTIME
+
+# From: java.lang.ProcessBuilder (checkExec)
+# NOTE: start() also requires RUNTIME because JDK internally creates daemon threads
+method java.lang.ProcessBuilder.<init> CAPABILITY_EXEC
+method java.lang.ProcessBuilder.start CAPABILITY_EXEC
+method java.lang.ProcessBuilder.start CAPABILITY_RUNTIME
+method java.lang.ProcessBuilder.command CAPABILITY_EXEC
+method java.lang.ProcessBuilder.startPipeline CAPABILITY_EXEC
+method java.lang.ProcessBuilder.startPipeline CAPABILITY_RUNTIME
+
+# From: java.io.File (canExecute uses checkExec)
+method java.io.File.canExecute CAPABILITY_EXEC
+
+# From: java.nio.file.Files (isExecutable)
+method java.nio.file.Files.isExecutable CAPABILITY_EXEC
+
+# From: java.awt.Desktop
+method java.awt.Desktop.open CAPABILITY_EXEC
+method java.awt.Desktop.edit CAPABILITY_EXEC
+method java.awt.Desktop.print CAPABILITY_EXEC
+method java.awt.Desktop.browse CAPABILITY_EXEC
+method java.awt.Desktop.mail CAPABILITY_EXEC
+method java.awt.Desktop.browseFileDirectory CAPABILITY_EXEC
+
+# ===== CAPABILITY_REFLECT =====
+# From: java.lang.Class (checkMemberAccess)
+method java.lang.Class.getField CAPABILITY_REFLECT
+method java.lang.Class.getFields CAPABILITY_REFLECT
+method java.lang.Class.getMethods CAPABILITY_REFLECT
+method java.lang.Class.getMethod CAPABILITY_REFLECT
+method java.lang.Class.getConstructors CAPABILITY_REFLECT
+method java.lang.Class.getConstructor CAPABILITY_REFLECT
+method java.lang.Class.getClasses CAPABILITY_REFLECT
+method java.lang.Class.getDeclaredClasses CAPABILITY_REFLECT
+method java.lang.Class.getDeclaredFields CAPABILITY_REFLECT
+method java.lang.Class.getDeclaredField CAPABILITY_REFLECT
+method java.lang.Class.getDeclaredMethods CAPABILITY_REFLECT
+method java.lang.Class.getDeclaredMethod CAPABILITY_REFLECT
+method java.lang.Class.getDeclaredConstructors CAPABILITY_REFLECT
+method java.lang.Class.getDeclaredConstructor CAPABILITY_REFLECT
+method java.lang.Class.getEnclosingMethod CAPABILITY_REFLECT
+method java.lang.Class.getEnclosingConstructor CAPABILITY_REFLECT
+method java.lang.Class.getDeclaringClass CAPABILITY_REFLECT
+method java.lang.Class.getEnclosingClass CAPABILITY_REFLECT
+method java.lang.Class.getProtectionDomain CAPABILITY_REFLECT
+method java.lang.Class.getNestHost CAPABILITY_REFLECT
+method java.lang.Class.getNestMembers CAPABILITY_REFLECT
+method java.lang.Class.newInstance CAPABILITY_REFLECT
+method java.lang.Class.getClassLoader CAPABILITY_REFLECT
+method java.lang.Class.forName CAPABILITY_REFLECT
+
+# From: java.lang.reflect.AccessibleObject (checkPermission ReflectPermission)
+method java.lang.reflect.AccessibleObject.setAccessible CAPABILITY_REFLECT
+method java.lang.reflect.AccessibleObject.trySetAccessible CAPABILITY_REFLECT
+
+# From: java.lang.reflect.Field
+method java.lang.reflect.Field.setAccessible CAPABILITY_REFLECT
+method java.lang.reflect.Field.get CAPABILITY_REFLECT
+method java.lang.reflect.Field.set CAPABILITY_REFLECT
+
+# From: java.lang.reflect.Method
+method java.lang.reflect.Method.setAccessible CAPABILITY_REFLECT
+method java.lang.reflect.Method.invoke CAPABILITY_REFLECT
+
+# From: java.lang.reflect.Constructor
+method java.lang.reflect.Constructor.setAccessible CAPABILITY_REFLECT
+method java.lang.reflect.Constructor.newInstance CAPABILITY_REFLECT
+
+# From: java.lang.reflect.Proxy
+method java.lang.reflect.Proxy.newProxyInstance CAPABILITY_REFLECT
+method java.lang.reflect.Proxy.getProxyClass CAPABILITY_REFLECT
+
+# From: java.lang.invoke.MethodHandles.Lookup (checkSecurityManager)
+method java.lang.invoke.MethodHandles.lookup CAPABILITY_REFLECT
+method java.lang.invoke.MethodHandles.publicLookup CAPABILITY_REFLECT
+method java.lang.invoke.MethodHandles.privateLookupIn CAPABILITY_REFLECT
+method java.lang.invoke.MethodHandles$Lookup.findStatic CAPABILITY_REFLECT
+method java.lang.invoke.MethodHandles$Lookup.findVirtual CAPABILITY_REFLECT
+method java.lang.invoke.MethodHandles$Lookup.findConstructor CAPABILITY_REFLECT
+method java.lang.invoke.MethodHandles$Lookup.findClass CAPABILITY_REFLECT
+method java.lang.invoke.MethodHandles$Lookup.accessClass CAPABILITY_REFLECT
+method java.lang.invoke.MethodHandles$Lookup.findSpecial CAPABILITY_REFLECT
+method java.lang.invoke.MethodHandles$Lookup.findGetter CAPABILITY_REFLECT
+method java.lang.invoke.MethodHandles$Lookup.findSetter CAPABILITY_REFLECT
+method java.lang.invoke.MethodHandles$Lookup.findVarHandle CAPABILITY_REFLECT
+method java.lang.invoke.MethodHandles$Lookup.findStaticGetter CAPABILITY_REFLECT
+method java.lang.invoke.MethodHandles$Lookup.findStaticSetter CAPABILITY_REFLECT
+method java.lang.invoke.MethodHandles$Lookup.findStaticVarHandle CAPABILITY_REFLECT
+method java.lang.invoke.MethodHandles$Lookup.bind CAPABILITY_REFLECT
+method java.lang.invoke.MethodHandles$Lookup.unreflect CAPABILITY_REFLECT
+method java.lang.invoke.MethodHandles$Lookup.unreflectSpecial CAPABILITY_REFLECT
+method java.lang.invoke.MethodHandles$Lookup.unreflectConstructor CAPABILITY_REFLECT
+method java.lang.invoke.MethodHandles$Lookup.unreflectGetter CAPABILITY_REFLECT
+method java.lang.invoke.MethodHandles$Lookup.unreflectSetter CAPABILITY_REFLECT
+method java.lang.invoke.MethodHandles$Lookup.revealDirect CAPABILITY_REFLECT
+
+# From: java.lang.invoke.MethodHandle
+method java.lang.invoke.MethodHandle.invoke CAPABILITY_REFLECT
+method java.lang.invoke.MethodHandle.invokeExact CAPABILITY_REFLECT
+method java.lang.invoke.MethodHandle.invokeWithArguments CAPABILITY_REFLECT

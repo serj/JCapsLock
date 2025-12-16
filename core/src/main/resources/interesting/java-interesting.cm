@@ -2,13 +2,6 @@
 # Format: method <fully_qualified_method> <CAPABILITY>
 # Using standard Java notation with dots (.)
 
-# ===== java.awt =====
-method java.awt.Desktop.open CAPABILITY_EXEC
-method java.awt.Desktop.browse CAPABILITY_EXEC
-method java.awt.Desktop.mail CAPABILITY_EXEC
-method java.awt.Desktop.edit CAPABILITY_EXEC
-method java.awt.Desktop.print CAPABILITY_EXEC
-
 # ===== java.io =====
 method java.io.File.delete CAPABILITY_FILES
 method java.io.File.length CAPABILITY_FILES
@@ -37,6 +30,7 @@ method java.lang.Class.newInstance CAPABILITY_REFLECT
 
 method java.lang.ClassLoader.loadClass CAPABILITY_REFLECT
 method java.lang.ClassLoader.defineClass CAPABILITY_REFLECT
+method java.lang.ClassLoader.defineClass CAPABILITY_ARBITRARY_EXECUTION
 method java.lang.ClassLoader.findClass CAPABILITY_REFLECT
 
 method java.lang.ProcessBuilder.start CAPABILITY_EXEC
@@ -159,16 +153,16 @@ method java.nio.file.Files.size CAPABILITY_FILES
 method java.nio.file.Files.isDirectory CAPABILITY_FILES
 
 # ===== jdk.internal.misc =====
-method jdk.internal.misc.Unsafe.allocateMemory CAPABILITY_CGO
-method jdk.internal.misc.Unsafe.freeMemory CAPABILITY_CGO
-method jdk.internal.misc.Unsafe.setMemory CAPABILITY_CGO
-method jdk.internal.misc.Unsafe.copyMemory CAPABILITY_CGO
+method jdk.internal.misc.Unsafe.allocateMemory CAPABILITY_UNSAFE_POINTER
+method jdk.internal.misc.Unsafe.freeMemory CAPABILITY_UNSAFE_POINTER
+method jdk.internal.misc.Unsafe.setMemory CAPABILITY_UNSAFE_POINTER
+method jdk.internal.misc.Unsafe.copyMemory CAPABILITY_UNSAFE_POINTER
 
 # ===== sun.misc =====
-method sun.misc.Unsafe.allocateMemory CAPABILITY_CGO
-method sun.misc.Unsafe.freeMemory CAPABILITY_CGO
-method sun.misc.Unsafe.putAddress CAPABILITY_CGO
-method sun.misc.Unsafe.getAddress CAPABILITY_CGO
+method sun.misc.Unsafe.allocateMemory CAPABILITY_UNSAFE_POINTER
+method sun.misc.Unsafe.freeMemory CAPABILITY_UNSAFE_POINTER
+method sun.misc.Unsafe.putAddress CAPABILITY_UNSAFE_POINTER
+method sun.misc.Unsafe.getAddress CAPABILITY_UNSAFE_POINTER
 method sun.misc.Unsafe.allocateInstance CAPABILITY_UNSAFE_POINTER
 method sun.misc.Unsafe.objectFieldOffset CAPABILITY_UNSAFE_POINTER
 method sun.misc.Unsafe.compareAndSwapInt CAPABILITY_UNSAFE_POINTER

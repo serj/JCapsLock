@@ -2,9 +2,9 @@
   "capability_info": [{
     "package_name": "com.example",
     "capability": "CAPABILITY_FILES",
-    "dep_path": "com.example.CompressExample.checkAvailableFormats org.apache.commons.compress.archivers.zip.ExtraFieldUtils.\u003cclinit\u003e org.apache.commons.compress.archivers.zip.UnicodeCommentExtraField.\u003cclinit\u003e org.apache.commons.compress.archivers.zip.ZipShort.\u003cinit\u003e org.apache.commons.compress.archivers.zip.ZipShort.getValue org.apache.commons.compress.utils.ByteUtils.fromLittleEndian org.apache.commons.io.input.SwappedDataInputStream.readUnsignedByte com.github.luben.zstd.ZstdInputStreamNoFinalizer.read com.github.luben.zstd.ZstdInputStreamNoFinalizer.readInternal com.github.luben.zstd.ZstdInputStreamNoFinalizer.\u003cclinit\u003e com.github.luben.zstd.util.Native.load java.io.File.delete",
+    "dep_path": "com.example.CompressExample.checkAvailableFormats org.apache.commons.compress.archivers.zip.ExtraFieldUtils.\u003cclinit\u003e org.apache.commons.compress.archivers.zip.X0019_EncryptionRecipientCertificateList.\u003cclinit\u003e org.apache.commons.compress.archivers.zip.ZipShort.\u003cinit\u003e org.apache.commons.compress.archivers.zip.ZipShort.getValue org.apache.commons.compress.utils.ByteUtils.fromLittleEndian org.apache.commons.compress.utils.ByteUtils$InputStreamByteSupplier.getAsByte org.apache.commons.io.input.TeeInputStream.read org.apache.commons.compress.archivers.zip.ZipSplitOutputStream.write org.apache.commons.compress.archivers.zip.ZipSplitOutputStream.openNewSplitSegment java.nio.file.Files.move",
     "package_dir": "com.example",
-    "capability_type": "CAPABILITY_TYPE_TRANSITIVE_OPTIONAL",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE",
     "path": [{
       "name": "com.example.CompressExample.checkAvailableFormats",
       "package": "com.example"
@@ -12,7 +12,7 @@
       "name": "org.apache.commons.compress.archivers.zip.ExtraFieldUtils.\u003cclinit\u003e",
       "package": "org.apache.commons.compress.archivers.zip"
     }, {
-      "name": "org.apache.commons.compress.archivers.zip.UnicodeCommentExtraField.\u003cclinit\u003e",
+      "name": "org.apache.commons.compress.archivers.zip.X0019_EncryptionRecipientCertificateList.\u003cclinit\u003e",
       "package": "org.apache.commons.compress.archivers.zip"
     }, {
       "name": "org.apache.commons.compress.archivers.zip.ZipShort.\u003cinit\u003e",
@@ -24,101 +24,98 @@
       "name": "org.apache.commons.compress.utils.ByteUtils.fromLittleEndian",
       "package": "org.apache.commons.compress.utils"
     }, {
-      "name": "org.apache.commons.io.input.SwappedDataInputStream.readUnsignedByte",
+      "name": "org.apache.commons.compress.utils.ByteUtils$InputStreamByteSupplier.getAsByte",
+      "package": "org.apache.commons.compress.utils"
+    }, {
+      "name": "org.apache.commons.io.input.TeeInputStream.read",
       "package": "org.apache.commons.io.input"
     }, {
-      "name": "com.github.luben.zstd.ZstdInputStreamNoFinalizer.read",
-      "package": "com.github.luben.zstd"
+      "name": "org.apache.commons.compress.archivers.zip.ZipSplitOutputStream.write",
+      "package": "org.apache.commons.compress.archivers.zip"
     }, {
-      "name": "com.github.luben.zstd.ZstdInputStreamNoFinalizer.readInternal",
-      "package": "com.github.luben.zstd"
+      "name": "org.apache.commons.compress.archivers.zip.ZipSplitOutputStream.openNewSplitSegment",
+      "package": "org.apache.commons.compress.archivers.zip"
     }, {
-      "name": "com.github.luben.zstd.ZstdInputStreamNoFinalizer.\u003cclinit\u003e",
-      "package": "com.github.luben.zstd"
-    }, {
-      "name": "com.github.luben.zstd.util.Native.load",
-      "package": "com.github.luben.zstd.util"
-    }, {
-      "name": "java.io.File.delete",
-      "package": "java.io"
+      "name": "java.nio.file.Files.move",
+      "package": "java.nio.file"
     }]
   }, {
     "package_name": "com.example",
     "capability": "CAPABILITY_FILES",
-    "dep_path": "com.example.CompressExample.compressFileGzip java.io.FileInputStream.\u003cinit\u003e",
+    "dep_path": "com.example.CompressExample.compressFileGzip java.nio.file.Files.newInputStream",
     "package_dir": "com.example",
     "capability_type": "CAPABILITY_TYPE_DIRECT",
     "path": [{
       "name": "com.example.CompressExample.compressFileGzip",
       "package": "com.example"
     }, {
-      "name": "java.io.FileInputStream.\u003cinit\u003e",
-      "package": "java.io"
+      "name": "java.nio.file.Files.newInputStream",
+      "package": "java.nio.file"
     }]
   }, {
     "package_name": "com.example",
     "capability": "CAPABILITY_FILES",
-    "dep_path": "com.example.CompressExample.compressFileZstd java.io.FileInputStream.\u003cinit\u003e",
+    "dep_path": "com.example.CompressExample.compressFileZstd java.nio.file.Files.newInputStream",
     "package_dir": "com.example",
     "capability_type": "CAPABILITY_TYPE_DIRECT",
     "path": [{
       "name": "com.example.CompressExample.compressFileZstd",
       "package": "com.example"
     }, {
-      "name": "java.io.FileInputStream.\u003cinit\u003e",
-      "package": "java.io"
+      "name": "java.nio.file.Files.newInputStream",
+      "package": "java.nio.file"
     }]
   }, {
     "package_name": "com.example",
     "capability": "CAPABILITY_FILES",
-    "dep_path": "com.example.CompressExample.createTarArchive java.io.FileOutputStream.\u003cinit\u003e",
+    "dep_path": "com.example.CompressExample.createTarArchive java.nio.file.Files.newOutputStream",
     "package_dir": "com.example",
     "capability_type": "CAPABILITY_TYPE_DIRECT",
     "path": [{
       "name": "com.example.CompressExample.createTarArchive",
       "package": "com.example"
     }, {
-      "name": "java.io.FileOutputStream.\u003cinit\u003e",
-      "package": "java.io"
+      "name": "java.nio.file.Files.newOutputStream",
+      "package": "java.nio.file"
     }]
   }, {
     "package_name": "com.example",
     "capability": "CAPABILITY_FILES",
-    "dep_path": "com.example.CompressExample.createZipArchive java.io.FileOutputStream.\u003cinit\u003e",
+    "dep_path": "com.example.CompressExample.createZipArchive java.nio.file.Files.newOutputStream",
     "package_dir": "com.example",
     "capability_type": "CAPABILITY_TYPE_DIRECT",
     "path": [{
       "name": "com.example.CompressExample.createZipArchive",
       "package": "com.example"
     }, {
-      "name": "java.io.FileOutputStream.\u003cinit\u003e",
-      "package": "java.io"
+      "name": "java.nio.file.Files.newOutputStream",
+      "package": "java.nio.file"
     }]
   }, {
     "package_name": "com.example",
     "capability": "CAPABILITY_FILES",
-    "dep_path": "com.example.CompressExample.decompressFileGzip java.io.FileInputStream.\u003cinit\u003e",
-    "package_dir": "com.example",
-    "capability_type": "CAPABILITY_TYPE_DIRECT",
-    "path": [{
-      "name": "com.example.CompressExample.decompressFileGzip",
-      "package": "com.example"
-    }, {
-      "name": "java.io.FileInputStream.\u003cinit\u003e",
-      "package": "java.io"
-    }]
-  }, {
-    "package_name": "com.example",
-    "capability": "CAPABILITY_FILES",
-    "dep_path": "com.example.CompressExample.extractArchive java.io.FileInputStream.\u003cinit\u003e",
+    "dep_path": "com.example.CompressExample.extractArchive java.nio.file.Files.createDirectories",
     "package_dir": "com.example",
     "capability_type": "CAPABILITY_TYPE_DIRECT",
     "path": [{
       "name": "com.example.CompressExample.extractArchive",
       "package": "com.example"
     }, {
-      "name": "java.io.FileInputStream.\u003cinit\u003e",
-      "package": "java.io"
+      "name": "java.nio.file.Files.createDirectories",
+      "package": "java.nio.file"
+    }]
+  }, {
+    "package_name": "com.example",
+    "capability": "CAPABILITY_FILES",
+    "dep_path": "com.example.CompressExample.lambda$createTarArchive$0 java.nio.file.Files.isRegularFile",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_DIRECT",
+    "path": [{
+      "name": "com.example.CompressExample.lambda$createTarArchive$0",
+      "package": "com.example"
+    }, {
+      "name": "java.nio.file.Files.isRegularFile",
+      "package": "java.nio.file"
     }]
   }, {
     "package_name": "com.example",
@@ -131,6 +128,19 @@
       "package": "com.example"
     }, {
       "name": "java.nio.file.Files.copy",
+      "package": "java.nio.file"
+    }]
+  }, {
+    "package_name": "com.example",
+    "capability": "CAPABILITY_FILES",
+    "dep_path": "com.example.CompressExample.lambda$createZipArchive$0 java.nio.file.Files.isRegularFile",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_DIRECT",
+    "path": [{
+      "name": "com.example.CompressExample.lambda$createZipArchive$0",
+      "package": "com.example"
+    }, {
+      "name": "java.nio.file.Files.isRegularFile",
       "package": "java.nio.file"
     }]
   }, {
@@ -149,73 +159,64 @@
   }, {
     "package_name": "com.example",
     "capability": "CAPABILITY_FILES",
-    "dep_path": "com.example.CompressExample.listArchiveContents java.io.FileInputStream.\u003cinit\u003e",
+    "dep_path": "com.example.CompressExample.listArchiveContents java.nio.file.Files.newInputStream",
     "package_dir": "com.example",
     "capability_type": "CAPABILITY_TYPE_DIRECT",
     "path": [{
       "name": "com.example.CompressExample.listArchiveContents",
       "package": "com.example"
     }, {
-      "name": "java.io.FileInputStream.\u003cinit\u003e",
-      "package": "java.io"
+      "name": "java.nio.file.Files.newInputStream",
+      "package": "java.nio.file"
     }]
   }, {
     "package_name": "com.example",
     "capability": "CAPABILITY_FILES",
-    "dep_path": "com.example.CompressExample.main java.nio.file.Files.write",
+    "dep_path": "com.example.CompressExample.main java.nio.file.Files.createDirectories",
     "package_dir": "com.example",
     "capability_type": "CAPABILITY_TYPE_DIRECT",
     "path": [{
       "name": "com.example.CompressExample.main",
       "package": "com.example"
     }, {
-      "name": "java.nio.file.Files.write",
+      "name": "java.nio.file.Files.createDirectories",
       "package": "java.nio.file"
     }]
   }, {
     "package_name": "com.example",
     "capability": "CAPABILITY_FILES",
-    "dep_path": "com.example.ProcessRunner.compressAndExecute com.example.CompressExample.compressFileZstd java.io.FileInputStream.\u003cinit\u003e",
+    "dep_path": "com.example.ProcessRunner.compressAndExecute com.example.ProcessRunner.executeCommand java.lang.Runtime.exec",
     "package_dir": "com.example",
     "capability_type": "CAPABILITY_TYPE_DIRECT",
     "path": [{
       "name": "com.example.ProcessRunner.compressAndExecute",
       "package": "com.example"
     }, {
-      "name": "com.example.CompressExample.compressFileZstd",
+      "name": "com.example.ProcessRunner.executeCommand",
       "package": "com.example"
     }, {
-      "name": "java.io.FileInputStream.\u003cinit\u003e",
-      "package": "java.io"
+      "name": "java.lang.Runtime.exec",
+      "package": "java.lang"
     }]
   }, {
     "package_name": "com.example",
     "capability": "CAPABILITY_FILES",
-    "dep_path": "com.example.ProcessRunner.executeCommand org.apache.commons.io.input.UncheckedBufferedReader.readLine org.apache.commons.io.function.Uncheck.get org.apache.commons.compress.archivers.sevenz.SevenZFile$Builder.get java.nio.file.Files.newByteChannel",
+    "dep_path": "com.example.ProcessRunner.executeCommand java.lang.Runtime.exec",
     "package_dir": "com.example",
-    "capability_type": "CAPABILITY_TYPE_TRANSITIVE",
+    "capability_type": "CAPABILITY_TYPE_DIRECT",
     "path": [{
       "name": "com.example.ProcessRunner.executeCommand",
       "package": "com.example"
     }, {
-      "name": "org.apache.commons.io.input.UncheckedBufferedReader.readLine",
-      "package": "org.apache.commons.io.input"
-    }, {
-      "name": "org.apache.commons.io.function.Uncheck.get",
-      "package": "org.apache.commons.io.function"
-    }, {
-      "name": "org.apache.commons.compress.archivers.sevenz.SevenZFile$Builder.get",
-      "package": "org.apache.commons.compress.archivers.sevenz"
-    }, {
-      "name": "java.nio.file.Files.newByteChannel",
-      "package": "java.nio.file"
+      "name": "java.lang.Runtime.exec",
+      "package": "java.lang"
     }]
   }, {
     "package_name": "com.example",
     "capability": "CAPABILITY_FILES",
-    "dep_path": "com.example.ProcessRunner.main com.example.ProcessRunner.executeCommand org.apache.commons.io.input.UncheckedBufferedReader.readLine org.apache.commons.io.function.Uncheck.get org.apache.commons.compress.archivers.sevenz.SevenZFile$Builder.get java.nio.file.Files.newByteChannel",
+    "dep_path": "com.example.ProcessRunner.main com.example.ProcessRunner.executeCommand java.lang.Runtime.exec",
     "package_dir": "com.example",
-    "capability_type": "CAPABILITY_TYPE_TRANSITIVE",
+    "capability_type": "CAPABILITY_TYPE_DIRECT",
     "path": [{
       "name": "com.example.ProcessRunner.main",
       "package": "com.example"
@@ -223,22 +224,13 @@
       "name": "com.example.ProcessRunner.executeCommand",
       "package": "com.example"
     }, {
-      "name": "org.apache.commons.io.input.UncheckedBufferedReader.readLine",
-      "package": "org.apache.commons.io.input"
-    }, {
-      "name": "org.apache.commons.io.function.Uncheck.get",
-      "package": "org.apache.commons.io.function"
-    }, {
-      "name": "org.apache.commons.compress.archivers.sevenz.SevenZFile$Builder.get",
-      "package": "org.apache.commons.compress.archivers.sevenz"
-    }, {
-      "name": "java.nio.file.Files.newByteChannel",
-      "package": "java.nio.file"
+      "name": "java.lang.Runtime.exec",
+      "package": "java.lang"
     }]
   }, {
     "package_name": "com.example",
     "capability": "CAPABILITY_NETWORK",
-    "dep_path": "com.example.CompressExample.checkAvailableFormats org.apache.commons.compress.archivers.zip.ExtraFieldUtils.\u003cclinit\u003e org.apache.commons.compress.archivers.zip.UnicodeCommentExtraField.\u003cclinit\u003e org.apache.commons.compress.archivers.zip.ZipShort.\u003cinit\u003e org.apache.commons.compress.archivers.zip.ZipShort.getValue org.apache.commons.compress.utils.ByteUtils.fromLittleEndian org.apache.commons.io.input.SwappedDataInputStream.readUnsignedByte org.apache.commons.io.input.QueueInputStream.read org.apache.commons.io.function.UncheckedIOIterator.next org.apache.commons.io.function.Uncheck.get org.apache.commons.io.input.XmlStreamReader$Builder.get org.apache.commons.io.build.AbstractStreamBuilder.getInputStream org.apache.commons.io.build.AbstractOrigin$URIOrigin.getInputStream java.net.URL.openStream",
+    "dep_path": "com.example.CompressExample.checkAvailableFormats org.apache.commons.compress.archivers.zip.ExtraFieldUtils.\u003cclinit\u003e org.apache.commons.compress.archivers.zip.X0019_EncryptionRecipientCertificateList.\u003cclinit\u003e org.apache.commons.compress.archivers.zip.ZipShort.\u003cinit\u003e org.apache.commons.compress.archivers.zip.ZipShort.getValue org.apache.commons.compress.utils.ByteUtils.fromLittleEndian org.apache.commons.compress.utils.ByteUtils$InputStreamByteSupplier.getAsByte org.apache.commons.io.input.QueueInputStream.read org.apache.commons.io.function.UncheckedIOIterator.next org.apache.commons.io.function.Uncheck.get org.apache.commons.io.input.XmlStreamReader$Builder.get org.apache.commons.io.build.AbstractStreamBuilder.getInputStream org.apache.commons.io.build.AbstractOrigin$URIOrigin.getInputStream java.net.URL.openStream",
     "package_dir": "com.example",
     "capability_type": "CAPABILITY_TYPE_TRANSITIVE",
     "path": [{
@@ -248,7 +240,7 @@
       "name": "org.apache.commons.compress.archivers.zip.ExtraFieldUtils.\u003cclinit\u003e",
       "package": "org.apache.commons.compress.archivers.zip"
     }, {
-      "name": "org.apache.commons.compress.archivers.zip.UnicodeCommentExtraField.\u003cclinit\u003e",
+      "name": "org.apache.commons.compress.archivers.zip.X0019_EncryptionRecipientCertificateList.\u003cclinit\u003e",
       "package": "org.apache.commons.compress.archivers.zip"
     }, {
       "name": "org.apache.commons.compress.archivers.zip.ZipShort.\u003cinit\u003e",
@@ -260,8 +252,8 @@
       "name": "org.apache.commons.compress.utils.ByteUtils.fromLittleEndian",
       "package": "org.apache.commons.compress.utils"
     }, {
-      "name": "org.apache.commons.io.input.SwappedDataInputStream.readUnsignedByte",
-      "package": "org.apache.commons.io.input"
+      "name": "org.apache.commons.compress.utils.ByteUtils$InputStreamByteSupplier.getAsByte",
+      "package": "org.apache.commons.compress.utils"
     }, {
       "name": "org.apache.commons.io.input.QueueInputStream.read",
       "package": "org.apache.commons.io.input"
@@ -287,21 +279,15 @@
   }, {
     "package_name": "com.example",
     "capability": "CAPABILITY_NETWORK",
-    "dep_path": "com.example.CompressExample.compressFileGzip org.apache.commons.compress.compressors.gzip.GzipCompressorOutputStream.\u003cinit\u003e org.apache.commons.compress.compressors.gzip.GzipCompressorOutputStream.writeMemberHeader org.apache.commons.compress.compressors.gzip.ExtraField.toByteArray org.apache.commons.io.function.UncheckedIOIterator.next org.apache.commons.io.function.Uncheck.get org.apache.commons.io.input.XmlStreamReader$Builder.get org.apache.commons.io.build.AbstractStreamBuilder.getInputStream org.apache.commons.io.build.AbstractOrigin$URIOrigin.getInputStream java.net.URL.openStream",
+    "dep_path": "com.example.CompressExample.compressFileGzip org.apache.commons.compress.archivers.tar.TarArchiveInputStream.close org.apache.commons.io.function.UncheckedIOIterator.next org.apache.commons.io.function.Uncheck.get org.apache.commons.io.input.XmlStreamReader$Builder.get org.apache.commons.io.build.AbstractStreamBuilder.getInputStream org.apache.commons.io.build.AbstractOrigin$URIOrigin.getInputStream java.net.URL.openStream",
     "package_dir": "com.example",
     "capability_type": "CAPABILITY_TYPE_TRANSITIVE",
     "path": [{
       "name": "com.example.CompressExample.compressFileGzip",
       "package": "com.example"
     }, {
-      "name": "org.apache.commons.compress.compressors.gzip.GzipCompressorOutputStream.\u003cinit\u003e",
-      "package": "org.apache.commons.compress.compressors.gzip"
-    }, {
-      "name": "org.apache.commons.compress.compressors.gzip.GzipCompressorOutputStream.writeMemberHeader",
-      "package": "org.apache.commons.compress.compressors.gzip"
-    }, {
-      "name": "org.apache.commons.compress.compressors.gzip.ExtraField.toByteArray",
-      "package": "org.apache.commons.compress.compressors.gzip"
+      "name": "org.apache.commons.compress.archivers.tar.TarArchiveInputStream.close",
+      "package": "org.apache.commons.compress.archivers.tar"
     }, {
       "name": "org.apache.commons.io.function.UncheckedIOIterator.next",
       "package": "org.apache.commons.io.function"
@@ -324,27 +310,15 @@
   }, {
     "package_name": "com.example",
     "capability": "CAPABILITY_NETWORK",
-    "dep_path": "com.example.CompressExample.compressFileZstd org.apache.commons.compress.compressors.zstandard.ZstdCompressorOutputStream.write org.apache.commons.compress.compressors.snappy.FramedSnappyCompressorOutputStream.write org.apache.commons.compress.compressors.snappy.FramedSnappyCompressorOutputStream.flushBuffer org.apache.commons.compress.utils.FixedLengthBlockOutputStream.close org.apache.commons.compress.utils.MultiReadOnlySeekableByteChannel.close org.apache.commons.io.function.UncheckedIOIterator.next org.apache.commons.io.function.Uncheck.get org.apache.commons.io.input.XmlStreamReader$Builder.get org.apache.commons.io.build.AbstractStreamBuilder.getInputStream org.apache.commons.io.build.AbstractOrigin$URIOrigin.getInputStream java.net.URL.openStream",
+    "dep_path": "com.example.CompressExample.compressFileZstd org.apache.commons.compress.archivers.tar.TarArchiveInputStream.close org.apache.commons.io.function.UncheckedIOIterator.next org.apache.commons.io.function.Uncheck.get org.apache.commons.io.input.XmlStreamReader$Builder.get org.apache.commons.io.build.AbstractStreamBuilder.getInputStream org.apache.commons.io.build.AbstractOrigin$URIOrigin.getInputStream java.net.URL.openStream",
     "package_dir": "com.example",
     "capability_type": "CAPABILITY_TYPE_TRANSITIVE",
     "path": [{
       "name": "com.example.CompressExample.compressFileZstd",
       "package": "com.example"
     }, {
-      "name": "org.apache.commons.compress.compressors.zstandard.ZstdCompressorOutputStream.write",
-      "package": "org.apache.commons.compress.compressors.zstandard"
-    }, {
-      "name": "org.apache.commons.compress.compressors.snappy.FramedSnappyCompressorOutputStream.write",
-      "package": "org.apache.commons.compress.compressors.snappy"
-    }, {
-      "name": "org.apache.commons.compress.compressors.snappy.FramedSnappyCompressorOutputStream.flushBuffer",
-      "package": "org.apache.commons.compress.compressors.snappy"
-    }, {
-      "name": "org.apache.commons.compress.utils.FixedLengthBlockOutputStream.close",
-      "package": "org.apache.commons.compress.utils"
-    }, {
-      "name": "org.apache.commons.compress.utils.MultiReadOnlySeekableByteChannel.close",
-      "package": "org.apache.commons.compress.utils"
+      "name": "org.apache.commons.compress.archivers.tar.TarArchiveInputStream.close",
+      "package": "org.apache.commons.compress.archivers.tar"
     }, {
       "name": "org.apache.commons.io.function.UncheckedIOIterator.next",
       "package": "org.apache.commons.io.function"
@@ -367,7 +341,7 @@
   }, {
     "package_name": "com.example",
     "capability": "CAPABILITY_NETWORK",
-    "dep_path": "com.example.CompressExample.createTarArchive org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.close org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.finish com.github.luben.zstd.ZstdOutputStreamNoFinalizer.flush com.github.luben.zstd.Zstd.\u003cclinit\u003e com.github.luben.zstd.util.Native.load org.apache.commons.compress.archivers.tar.TarArchiveInputStream.close org.apache.commons.io.function.UncheckedIOIterator.next org.apache.commons.io.function.Uncheck.get org.apache.commons.io.input.XmlStreamReader$Builder.get org.apache.commons.io.build.AbstractStreamBuilder.getInputStream org.apache.commons.io.build.AbstractOrigin$URIOrigin.getInputStream java.net.URL.openStream",
+    "dep_path": "com.example.CompressExample.createTarArchive org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.close org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.finish com.github.luben.zstd.ZstdOutputStreamNoFinalizer.flush com.github.luben.zstd.ZstdOutputStreamNoFinalizer.\u003cclinit\u003e com.github.luben.zstd.util.Native.load org.apache.commons.compress.archivers.tar.TarArchiveInputStream.close org.apache.commons.io.function.UncheckedIOIterator.next org.apache.commons.io.function.Uncheck.get org.apache.commons.io.input.XmlStreamReader$Builder.get org.apache.commons.io.build.AbstractStreamBuilder.getInputStream org.apache.commons.io.build.AbstractOrigin$URIOrigin.getInputStream java.net.URL.openStream",
     "package_dir": "com.example",
     "capability_type": "CAPABILITY_TYPE_TRANSITIVE_OPTIONAL",
     "path": [{
@@ -383,7 +357,7 @@
       "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.flush",
       "package": "com.github.luben.zstd"
     }, {
-      "name": "com.github.luben.zstd.Zstd.\u003cclinit\u003e",
+      "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.\u003cclinit\u003e",
       "package": "com.github.luben.zstd"
     }, {
       "name": "com.github.luben.zstd.util.Native.load",
@@ -450,28 +424,6 @@
   }, {
     "package_name": "com.example",
     "capability": "CAPABILITY_NETWORK",
-    "dep_path": "com.example.CompressExample.decompressFileGzip org.apache.commons.compress.compressors.gzip.GzipCompressorInputStream.\u003cinit\u003e org.apache.commons.io.build.AbstractStreamBuilder.getInputStream org.apache.commons.io.build.AbstractOrigin$URIOrigin.getInputStream java.net.URL.openStream",
-    "package_dir": "com.example",
-    "capability_type": "CAPABILITY_TYPE_TRANSITIVE",
-    "path": [{
-      "name": "com.example.CompressExample.decompressFileGzip",
-      "package": "com.example"
-    }, {
-      "name": "org.apache.commons.compress.compressors.gzip.GzipCompressorInputStream.\u003cinit\u003e",
-      "package": "org.apache.commons.compress.compressors.gzip"
-    }, {
-      "name": "org.apache.commons.io.build.AbstractStreamBuilder.getInputStream",
-      "package": "org.apache.commons.io.build"
-    }, {
-      "name": "org.apache.commons.io.build.AbstractOrigin$URIOrigin.getInputStream",
-      "package": "org.apache.commons.io.build"
-    }, {
-      "name": "java.net.URL.openStream",
-      "package": "java.net"
-    }]
-  }, {
-    "package_name": "com.example",
-    "capability": "CAPABILITY_NETWORK",
     "dep_path": "com.example.CompressExample.extractArchive org.apache.commons.compress.archivers.arj.ArjArchiveInputStream.getNextEntry org.apache.commons.io.input.ChecksumInputStream$Builder.get org.apache.commons.io.input.ChecksumInputStream.\u003cinit\u003e org.apache.commons.io.build.AbstractStreamBuilder.getInputStream org.apache.commons.io.build.AbstractOrigin$URIOrigin.getInputStream java.net.URL.openStream",
     "package_dir": "com.example",
     "capability_type": "CAPABILITY_TYPE_TRANSITIVE",
@@ -500,7 +452,7 @@
   }, {
     "package_name": "com.example",
     "capability": "CAPABILITY_NETWORK",
-    "dep_path": "com.example.CompressExample.lambda$createTarArchive$1 org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.closeArchiveEntry org.apache.commons.compress.utils.FixedLengthBlockOutputStream.flushBlock org.apache.commons.compress.utils.FixedLengthBlockOutputStream.writeBlock org.apache.commons.compress.utils.FixedLengthBlockOutputStream$BufferAtATimeOutputChannel.write org.apache.commons.io.IOUtils.closeQuietly org.apache.commons.compress.utils.MultiReadOnlySeekableByteChannel.close org.apache.commons.io.function.UncheckedIOIterator.next org.apache.commons.io.function.Uncheck.get org.apache.commons.io.input.XmlStreamReader$Builder.get org.apache.commons.io.build.AbstractStreamBuilder.getInputStream org.apache.commons.io.build.AbstractOrigin$URIOrigin.getInputStream java.net.URL.openStream",
+    "dep_path": "com.example.CompressExample.lambda$createTarArchive$1 org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.closeArchiveEntry org.apache.commons.compress.utils.FixedLengthBlockOutputStream.flushBlock org.apache.commons.compress.utils.FixedLengthBlockOutputStream.writeBlock org.apache.commons.compress.utils.FixedLengthBlockOutputStream$BufferAtATimeOutputChannel.write org.apache.commons.io.IOUtils.closeQuietly org.apache.commons.compress.archivers.tar.TarArchiveInputStream.close org.apache.commons.io.function.UncheckedIOIterator.next org.apache.commons.io.function.Uncheck.get org.apache.commons.io.input.XmlStreamReader$Builder.get org.apache.commons.io.build.AbstractStreamBuilder.getInputStream org.apache.commons.io.build.AbstractOrigin$URIOrigin.getInputStream java.net.URL.openStream",
     "package_dir": "com.example",
     "capability_type": "CAPABILITY_TYPE_TRANSITIVE",
     "path": [{
@@ -522,8 +474,8 @@
       "name": "org.apache.commons.io.IOUtils.closeQuietly",
       "package": "org.apache.commons.io"
     }, {
-      "name": "org.apache.commons.compress.utils.MultiReadOnlySeekableByteChannel.close",
-      "package": "org.apache.commons.compress.utils"
+      "name": "org.apache.commons.compress.archivers.tar.TarArchiveInputStream.close",
+      "package": "org.apache.commons.compress.archivers.tar"
     }, {
       "name": "org.apache.commons.io.function.UncheckedIOIterator.next",
       "package": "org.apache.commons.io.function"
@@ -546,20 +498,20 @@
   }, {
     "package_name": "com.example",
     "capability": "CAPABILITY_NETWORK",
-    "dep_path": "com.example.CompressExample.lambda$createZipArchive$1 org.apache.commons.compress.archivers.zip.ZipArchiveEntry.\u003cinit\u003e org.apache.commons.compress.archivers.zip.ZipArchiveEntry.parseExtraFields org.apache.commons.compress.archivers.zip.ExtraFieldUtils.parse org.apache.commons.compress.archivers.zip.ZipShort.getValue org.apache.commons.compress.utils.ByteUtils.fromLittleEndian org.apache.commons.io.input.SwappedDataInputStream.readUnsignedByte org.apache.commons.io.input.QueueInputStream.read org.apache.commons.io.function.UncheckedIOIterator.next org.apache.commons.io.function.Uncheck.get org.apache.commons.io.input.XmlStreamReader$Builder.get org.apache.commons.io.build.AbstractStreamBuilder.getInputStream org.apache.commons.io.build.AbstractOrigin$URIOrigin.getInputStream java.net.URL.openStream",
+    "dep_path": "com.example.CompressExample.lambda$createZipArchive$1 org.apache.commons.compress.archivers.jar.JarArchiveOutputStream.putArchiveEntry org.apache.commons.compress.archivers.zip.JarMarker.\u003cclinit\u003e org.apache.commons.compress.archivers.zip.ZipShort.\u003cinit\u003e org.apache.commons.compress.archivers.zip.ZipShort.getValue org.apache.commons.compress.utils.ByteUtils.fromLittleEndian org.apache.commons.compress.utils.ByteUtils$InputStreamByteSupplier.getAsByte org.apache.commons.io.input.QueueInputStream.read org.apache.commons.io.function.UncheckedIOIterator.next org.apache.commons.io.function.Uncheck.get org.apache.commons.io.input.XmlStreamReader$Builder.get org.apache.commons.io.build.AbstractStreamBuilder.getInputStream org.apache.commons.io.build.AbstractOrigin$URIOrigin.getInputStream java.net.URL.openStream",
     "package_dir": "com.example",
     "capability_type": "CAPABILITY_TYPE_TRANSITIVE",
     "path": [{
       "name": "com.example.CompressExample.lambda$createZipArchive$1",
       "package": "com.example"
     }, {
-      "name": "org.apache.commons.compress.archivers.zip.ZipArchiveEntry.\u003cinit\u003e",
+      "name": "org.apache.commons.compress.archivers.jar.JarArchiveOutputStream.putArchiveEntry",
+      "package": "org.apache.commons.compress.archivers.jar"
+    }, {
+      "name": "org.apache.commons.compress.archivers.zip.JarMarker.\u003cclinit\u003e",
       "package": "org.apache.commons.compress.archivers.zip"
     }, {
-      "name": "org.apache.commons.compress.archivers.zip.ZipArchiveEntry.parseExtraFields",
-      "package": "org.apache.commons.compress.archivers.zip"
-    }, {
-      "name": "org.apache.commons.compress.archivers.zip.ExtraFieldUtils.parse",
+      "name": "org.apache.commons.compress.archivers.zip.ZipShort.\u003cinit\u003e",
       "package": "org.apache.commons.compress.archivers.zip"
     }, {
       "name": "org.apache.commons.compress.archivers.zip.ZipShort.getValue",
@@ -568,8 +520,8 @@
       "name": "org.apache.commons.compress.utils.ByteUtils.fromLittleEndian",
       "package": "org.apache.commons.compress.utils"
     }, {
-      "name": "org.apache.commons.io.input.SwappedDataInputStream.readUnsignedByte",
-      "package": "org.apache.commons.io.input"
+      "name": "org.apache.commons.compress.utils.ByteUtils$InputStreamByteSupplier.getAsByte",
+      "package": "org.apache.commons.compress.utils"
     }, {
       "name": "org.apache.commons.io.input.QueueInputStream.read",
       "package": "org.apache.commons.io.input"
@@ -623,14 +575,14 @@
   }, {
     "package_name": "com.example",
     "capability": "CAPABILITY_NETWORK",
-    "dep_path": "com.example.CompressExample.main com.example.CompressExample.extractArchive org.apache.commons.compress.archivers.arj.ArjArchiveInputStream.getNextEntry org.apache.commons.io.input.ChecksumInputStream$Builder.get org.apache.commons.io.input.ChecksumInputStream.\u003cinit\u003e org.apache.commons.io.build.AbstractStreamBuilder.getInputStream org.apache.commons.io.build.AbstractOrigin$URIOrigin.getInputStream java.net.URL.openStream",
+    "dep_path": "com.example.CompressExample.main com.example.CompressExample.listArchiveContents org.apache.commons.compress.archivers.arj.ArjArchiveInputStream.getNextEntry org.apache.commons.io.input.ChecksumInputStream$Builder.get org.apache.commons.io.input.ChecksumInputStream.\u003cinit\u003e org.apache.commons.io.build.AbstractStreamBuilder.getInputStream org.apache.commons.io.build.AbstractOrigin$URIOrigin.getInputStream java.net.URL.openStream",
     "package_dir": "com.example",
     "capability_type": "CAPABILITY_TYPE_TRANSITIVE",
     "path": [{
       "name": "com.example.CompressExample.main",
       "package": "com.example"
     }, {
-      "name": "com.example.CompressExample.extractArchive",
+      "name": "com.example.CompressExample.listArchiveContents",
       "package": "com.example"
     }, {
       "name": "org.apache.commons.compress.archivers.arj.ArjArchiveInputStream.getNextEntry",
@@ -743,6 +695,602 @@
     }]
   }, {
     "package_name": "com.example",
+    "capability": "CAPABILITY_RUNTIME",
+    "dep_path": "com.example.CompressExample.checkAvailableFormats org.apache.commons.compress.archivers.zip.ExtraFieldUtils.\u003cclinit\u003e org.apache.commons.compress.archivers.zip.X0019_EncryptionRecipientCertificateList.\u003cclinit\u003e org.apache.commons.compress.archivers.zip.ZipShort.\u003cinit\u003e org.apache.commons.compress.archivers.zip.ZipShort.getValue org.apache.commons.compress.utils.ByteUtils.fromLittleEndian org.apache.commons.compress.utils.ByteUtils$InputStreamByteSupplier.getAsByte org.apache.commons.io.input.QueueInputStream.read java.lang.Thread.interrupt",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE",
+    "path": [{
+      "name": "com.example.CompressExample.checkAvailableFormats",
+      "package": "com.example"
+    }, {
+      "name": "org.apache.commons.compress.archivers.zip.ExtraFieldUtils.\u003cclinit\u003e",
+      "package": "org.apache.commons.compress.archivers.zip"
+    }, {
+      "name": "org.apache.commons.compress.archivers.zip.X0019_EncryptionRecipientCertificateList.\u003cclinit\u003e",
+      "package": "org.apache.commons.compress.archivers.zip"
+    }, {
+      "name": "org.apache.commons.compress.archivers.zip.ZipShort.\u003cinit\u003e",
+      "package": "org.apache.commons.compress.archivers.zip"
+    }, {
+      "name": "org.apache.commons.compress.archivers.zip.ZipShort.getValue",
+      "package": "org.apache.commons.compress.archivers.zip"
+    }, {
+      "name": "org.apache.commons.compress.utils.ByteUtils.fromLittleEndian",
+      "package": "org.apache.commons.compress.utils"
+    }, {
+      "name": "org.apache.commons.compress.utils.ByteUtils$InputStreamByteSupplier.getAsByte",
+      "package": "org.apache.commons.compress.utils"
+    }, {
+      "name": "org.apache.commons.io.input.QueueInputStream.read",
+      "package": "org.apache.commons.io.input"
+    }, {
+      "name": "java.lang.Thread.interrupt",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.example",
+    "capability": "CAPABILITY_RUNTIME",
+    "dep_path": "com.example.CompressExample.compressFileGzip com.github.luben.zstd.ZstdOutputStreamNoFinalizer.close org.apache.commons.compress.utils.CountingOutputStream.write org.apache.commons.io.output.QueueOutputStream.write java.lang.Thread.interrupt",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE_OPTIONAL",
+    "path": [{
+      "name": "com.example.CompressExample.compressFileGzip",
+      "package": "com.example"
+    }, {
+      "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.close",
+      "package": "com.github.luben.zstd"
+    }, {
+      "name": "org.apache.commons.compress.utils.CountingOutputStream.write",
+      "package": "org.apache.commons.compress.utils"
+    }, {
+      "name": "org.apache.commons.io.output.QueueOutputStream.write",
+      "package": "org.apache.commons.io.output"
+    }, {
+      "name": "java.lang.Thread.interrupt",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.example",
+    "capability": "CAPABILITY_RUNTIME",
+    "dep_path": "com.example.CompressExample.compressFileZstd org.apache.commons.io.input.TeeInputStream.read org.apache.commons.io.output.QueueOutputStream.write java.lang.Thread.interrupt",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE",
+    "path": [{
+      "name": "com.example.CompressExample.compressFileZstd",
+      "package": "com.example"
+    }, {
+      "name": "org.apache.commons.io.input.TeeInputStream.read",
+      "package": "org.apache.commons.io.input"
+    }, {
+      "name": "org.apache.commons.io.output.QueueOutputStream.write",
+      "package": "org.apache.commons.io.output"
+    }, {
+      "name": "java.lang.Thread.interrupt",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.example",
+    "capability": "CAPABILITY_RUNTIME",
+    "dep_path": "com.example.CompressExample.createTarArchive org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.close org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.finish org.apache.commons.codec.binary.BaseNCodecOutputStream.flush org.apache.commons.compress.utils.CountingOutputStream.write org.apache.commons.io.output.QueueOutputStream.write java.lang.Thread.interrupt",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE",
+    "path": [{
+      "name": "com.example.CompressExample.createTarArchive",
+      "package": "com.example"
+    }, {
+      "name": "org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.close",
+      "package": "org.apache.commons.compress.archivers.tar"
+    }, {
+      "name": "org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.finish",
+      "package": "org.apache.commons.compress.archivers.tar"
+    }, {
+      "name": "org.apache.commons.codec.binary.BaseNCodecOutputStream.flush",
+      "package": "org.apache.commons.codec.binary"
+    }, {
+      "name": "org.apache.commons.compress.utils.CountingOutputStream.write",
+      "package": "org.apache.commons.compress.utils"
+    }, {
+      "name": "org.apache.commons.io.output.QueueOutputStream.write",
+      "package": "org.apache.commons.io.output"
+    }, {
+      "name": "java.lang.Thread.interrupt",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.example",
+    "capability": "CAPABILITY_RUNTIME",
+    "dep_path": "com.example.CompressExample.createZipArchive org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream.\u003cclinit\u003e org.apache.commons.compress.archivers.zip.ZipLong.getBytes org.apache.commons.compress.archivers.zip.ZipLong.putLong org.apache.commons.compress.utils.ByteUtils.toLittleEndian org.apache.commons.io.output.QueueOutputStream.write java.lang.Thread.interrupt",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE",
+    "path": [{
+      "name": "com.example.CompressExample.createZipArchive",
+      "package": "com.example"
+    }, {
+      "name": "org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream.\u003cclinit\u003e",
+      "package": "org.apache.commons.compress.archivers.zip"
+    }, {
+      "name": "org.apache.commons.compress.archivers.zip.ZipLong.getBytes",
+      "package": "org.apache.commons.compress.archivers.zip"
+    }, {
+      "name": "org.apache.commons.compress.archivers.zip.ZipLong.putLong",
+      "package": "org.apache.commons.compress.archivers.zip"
+    }, {
+      "name": "org.apache.commons.compress.utils.ByteUtils.toLittleEndian",
+      "package": "org.apache.commons.compress.utils"
+    }, {
+      "name": "org.apache.commons.io.output.QueueOutputStream.write",
+      "package": "org.apache.commons.io.output"
+    }, {
+      "name": "java.lang.Thread.interrupt",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.example",
+    "capability": "CAPABILITY_RUNTIME",
+    "dep_path": "com.example.CompressExample.extractArchive com.github.luben.zstd.ZstdOutputStreamNoFinalizer.close org.apache.commons.compress.utils.CountingOutputStream.write org.apache.commons.io.output.QueueOutputStream.write java.lang.Thread.interrupt",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE_OPTIONAL",
+    "path": [{
+      "name": "com.example.CompressExample.extractArchive",
+      "package": "com.example"
+    }, {
+      "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.close",
+      "package": "com.github.luben.zstd"
+    }, {
+      "name": "org.apache.commons.compress.utils.CountingOutputStream.write",
+      "package": "org.apache.commons.compress.utils"
+    }, {
+      "name": "org.apache.commons.io.output.QueueOutputStream.write",
+      "package": "org.apache.commons.io.output"
+    }, {
+      "name": "java.lang.Thread.interrupt",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.example",
+    "capability": "CAPABILITY_RUNTIME",
+    "dep_path": "com.example.CompressExample.lambda$createTarArchive$1 org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.putArchiveEntry org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.writeRecord org.apache.commons.compress.utils.CountingOutputStream.write org.apache.commons.io.output.QueueOutputStream.write java.lang.Thread.interrupt",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE",
+    "path": [{
+      "name": "com.example.CompressExample.lambda$createTarArchive$1",
+      "package": "com.example"
+    }, {
+      "name": "org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.putArchiveEntry",
+      "package": "org.apache.commons.compress.archivers.tar"
+    }, {
+      "name": "org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.writeRecord",
+      "package": "org.apache.commons.compress.archivers.tar"
+    }, {
+      "name": "org.apache.commons.compress.utils.CountingOutputStream.write",
+      "package": "org.apache.commons.compress.utils"
+    }, {
+      "name": "org.apache.commons.io.output.QueueOutputStream.write",
+      "package": "org.apache.commons.io.output"
+    }, {
+      "name": "java.lang.Thread.interrupt",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.example",
+    "capability": "CAPABILITY_RUNTIME",
+    "dep_path": "com.example.CompressExample.lambda$createZipArchive$1 org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream.putArchiveEntry org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream.writeLocalFileHeader org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream.createLocalFileHeader org.apache.commons.compress.archivers.zip.ZipLong.putLong org.apache.commons.compress.utils.ByteUtils.toLittleEndian org.apache.commons.io.output.QueueOutputStream.write java.lang.Thread.interrupt",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE",
+    "path": [{
+      "name": "com.example.CompressExample.lambda$createZipArchive$1",
+      "package": "com.example"
+    }, {
+      "name": "org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream.putArchiveEntry",
+      "package": "org.apache.commons.compress.archivers.zip"
+    }, {
+      "name": "org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream.writeLocalFileHeader",
+      "package": "org.apache.commons.compress.archivers.zip"
+    }, {
+      "name": "org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream.createLocalFileHeader",
+      "package": "org.apache.commons.compress.archivers.zip"
+    }, {
+      "name": "org.apache.commons.compress.archivers.zip.ZipLong.putLong",
+      "package": "org.apache.commons.compress.archivers.zip"
+    }, {
+      "name": "org.apache.commons.compress.utils.ByteUtils.toLittleEndian",
+      "package": "org.apache.commons.compress.utils"
+    }, {
+      "name": "org.apache.commons.io.output.QueueOutputStream.write",
+      "package": "org.apache.commons.io.output"
+    }, {
+      "name": "java.lang.Thread.interrupt",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.example",
+    "capability": "CAPABILITY_RUNTIME",
+    "dep_path": "com.example.CompressExample.listArchiveContents org.apache.commons.compress.archivers.arj.ArjArchiveInputStream.getNextEntry org.apache.commons.io.IOUtils.skip org.apache.commons.io.input.QueueInputStream.read java.lang.Thread.interrupt",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE",
+    "path": [{
+      "name": "com.example.CompressExample.listArchiveContents",
+      "package": "com.example"
+    }, {
+      "name": "org.apache.commons.compress.archivers.arj.ArjArchiveInputStream.getNextEntry",
+      "package": "org.apache.commons.compress.archivers.arj"
+    }, {
+      "name": "org.apache.commons.io.IOUtils.skip",
+      "package": "org.apache.commons.io"
+    }, {
+      "name": "org.apache.commons.io.input.QueueInputStream.read",
+      "package": "org.apache.commons.io.input"
+    }, {
+      "name": "java.lang.Thread.interrupt",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.example",
+    "capability": "CAPABILITY_RUNTIME",
+    "dep_path": "com.example.CompressExample.main com.example.CompressExample.compressFileGzip com.github.luben.zstd.ZstdOutputStreamNoFinalizer.close org.apache.commons.compress.utils.CountingOutputStream.write org.apache.commons.io.output.QueueOutputStream.write java.lang.Thread.interrupt",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE_OPTIONAL",
+    "path": [{
+      "name": "com.example.CompressExample.main",
+      "package": "com.example"
+    }, {
+      "name": "com.example.CompressExample.compressFileGzip",
+      "package": "com.example"
+    }, {
+      "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.close",
+      "package": "com.github.luben.zstd"
+    }, {
+      "name": "org.apache.commons.compress.utils.CountingOutputStream.write",
+      "package": "org.apache.commons.compress.utils"
+    }, {
+      "name": "org.apache.commons.io.output.QueueOutputStream.write",
+      "package": "org.apache.commons.io.output"
+    }, {
+      "name": "java.lang.Thread.interrupt",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.example",
+    "capability": "CAPABILITY_RUNTIME",
+    "dep_path": "com.example.ProcessRunner.compressAndExecute com.example.CompressExample.createTarArchive org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.close org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.finish org.apache.commons.codec.binary.BaseNCodecOutputStream.flush org.apache.commons.compress.utils.CountingOutputStream.write org.apache.commons.io.output.QueueOutputStream.write java.lang.Thread.interrupt",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE",
+    "path": [{
+      "name": "com.example.ProcessRunner.compressAndExecute",
+      "package": "com.example"
+    }, {
+      "name": "com.example.CompressExample.createTarArchive",
+      "package": "com.example"
+    }, {
+      "name": "org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.close",
+      "package": "org.apache.commons.compress.archivers.tar"
+    }, {
+      "name": "org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.finish",
+      "package": "org.apache.commons.compress.archivers.tar"
+    }, {
+      "name": "org.apache.commons.codec.binary.BaseNCodecOutputStream.flush",
+      "package": "org.apache.commons.codec.binary"
+    }, {
+      "name": "org.apache.commons.compress.utils.CountingOutputStream.write",
+      "package": "org.apache.commons.compress.utils"
+    }, {
+      "name": "org.apache.commons.io.output.QueueOutputStream.write",
+      "package": "org.apache.commons.io.output"
+    }, {
+      "name": "java.lang.Thread.interrupt",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.example",
+    "capability": "CAPABILITY_RUNTIME",
+    "dep_path": "com.example.ProcessRunner.executeCommand org.apache.commons.io.input.UncheckedBufferedReader.readLine org.apache.commons.io.function.Uncheck.get org.apache.commons.compress.compressors.lzma.LZMACompressorOutputStream$Builder.get org.apache.commons.compress.compressors.lzma.LZMACompressorOutputStream.\u003cinit\u003e org.tukaani.xz.LZMAOutputStream.\u003cinit\u003e org.apache.commons.io.output.QueueOutputStream.write java.lang.Thread.interrupt",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE_OPTIONAL",
+    "path": [{
+      "name": "com.example.ProcessRunner.executeCommand",
+      "package": "com.example"
+    }, {
+      "name": "org.apache.commons.io.input.UncheckedBufferedReader.readLine",
+      "package": "org.apache.commons.io.input"
+    }, {
+      "name": "org.apache.commons.io.function.Uncheck.get",
+      "package": "org.apache.commons.io.function"
+    }, {
+      "name": "org.apache.commons.compress.compressors.lzma.LZMACompressorOutputStream$Builder.get",
+      "package": "org.apache.commons.compress.compressors.lzma"
+    }, {
+      "name": "org.apache.commons.compress.compressors.lzma.LZMACompressorOutputStream.\u003cinit\u003e",
+      "package": "org.apache.commons.compress.compressors.lzma"
+    }, {
+      "name": "org.tukaani.xz.LZMAOutputStream.\u003cinit\u003e",
+      "package": "org.tukaani.xz"
+    }, {
+      "name": "org.apache.commons.io.output.QueueOutputStream.write",
+      "package": "org.apache.commons.io.output"
+    }, {
+      "name": "java.lang.Thread.interrupt",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.example",
+    "capability": "CAPABILITY_RUNTIME",
+    "dep_path": "com.example.ProcessRunner.main com.example.ProcessRunner.executeCommand org.apache.commons.io.input.UncheckedBufferedReader.readLine org.apache.commons.io.function.Uncheck.get org.apache.commons.compress.compressors.lzma.LZMACompressorOutputStream$Builder.get org.apache.commons.compress.compressors.lzma.LZMACompressorOutputStream.\u003cinit\u003e org.tukaani.xz.LZMAOutputStream.\u003cinit\u003e org.apache.commons.io.output.QueueOutputStream.write java.lang.Thread.interrupt",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE_OPTIONAL",
+    "path": [{
+      "name": "com.example.ProcessRunner.main",
+      "package": "com.example"
+    }, {
+      "name": "com.example.ProcessRunner.executeCommand",
+      "package": "com.example"
+    }, {
+      "name": "org.apache.commons.io.input.UncheckedBufferedReader.readLine",
+      "package": "org.apache.commons.io.input"
+    }, {
+      "name": "org.apache.commons.io.function.Uncheck.get",
+      "package": "org.apache.commons.io.function"
+    }, {
+      "name": "org.apache.commons.compress.compressors.lzma.LZMACompressorOutputStream$Builder.get",
+      "package": "org.apache.commons.compress.compressors.lzma"
+    }, {
+      "name": "org.apache.commons.compress.compressors.lzma.LZMACompressorOutputStream.\u003cinit\u003e",
+      "package": "org.apache.commons.compress.compressors.lzma"
+    }, {
+      "name": "org.tukaani.xz.LZMAOutputStream.\u003cinit\u003e",
+      "package": "org.tukaani.xz"
+    }, {
+      "name": "org.apache.commons.io.output.QueueOutputStream.write",
+      "package": "org.apache.commons.io.output"
+    }, {
+      "name": "java.lang.Thread.interrupt",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.example",
+    "capability": "CAPABILITY_READ_SYSTEM_STATE",
+    "dep_path": "com.example.CompressExample.checkAvailableFormats org.apache.commons.compress.archivers.zip.ExtraFieldUtils.\u003cclinit\u003e org.apache.commons.compress.archivers.zip.X0019_EncryptionRecipientCertificateList.\u003cclinit\u003e org.apache.commons.compress.archivers.zip.ZipShort.\u003cinit\u003e org.apache.commons.compress.archivers.zip.ZipShort.getValue org.apache.commons.compress.utils.ByteUtils.fromLittleEndian org.apache.commons.compress.utils.ByteUtils$InputStreamByteSupplier.getAsByte org.apache.commons.io.input.ProxyInputStream.read org.apache.commons.io.IOUtils.\u003cclinit\u003e java.lang.System.lineSeparator",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE",
+    "path": [{
+      "name": "com.example.CompressExample.checkAvailableFormats",
+      "package": "com.example"
+    }, {
+      "name": "org.apache.commons.compress.archivers.zip.ExtraFieldUtils.\u003cclinit\u003e",
+      "package": "org.apache.commons.compress.archivers.zip"
+    }, {
+      "name": "org.apache.commons.compress.archivers.zip.X0019_EncryptionRecipientCertificateList.\u003cclinit\u003e",
+      "package": "org.apache.commons.compress.archivers.zip"
+    }, {
+      "name": "org.apache.commons.compress.archivers.zip.ZipShort.\u003cinit\u003e",
+      "package": "org.apache.commons.compress.archivers.zip"
+    }, {
+      "name": "org.apache.commons.compress.archivers.zip.ZipShort.getValue",
+      "package": "org.apache.commons.compress.archivers.zip"
+    }, {
+      "name": "org.apache.commons.compress.utils.ByteUtils.fromLittleEndian",
+      "package": "org.apache.commons.compress.utils"
+    }, {
+      "name": "org.apache.commons.compress.utils.ByteUtils$InputStreamByteSupplier.getAsByte",
+      "package": "org.apache.commons.compress.utils"
+    }, {
+      "name": "org.apache.commons.io.input.ProxyInputStream.read",
+      "package": "org.apache.commons.io.input"
+    }, {
+      "name": "org.apache.commons.io.IOUtils.\u003cclinit\u003e",
+      "package": "org.apache.commons.io"
+    }, {
+      "name": "java.lang.System.lineSeparator",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.example",
+    "capability": "CAPABILITY_READ_SYSTEM_STATE",
+    "dep_path": "com.example.CompressExample.compressFileGzip org.apache.commons.io.output.DemuxOutputStream.close org.apache.commons.io.IOUtils.\u003cclinit\u003e java.lang.System.lineSeparator",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE",
+    "path": [{
+      "name": "com.example.CompressExample.compressFileGzip",
+      "package": "com.example"
+    }, {
+      "name": "org.apache.commons.io.output.DemuxOutputStream.close",
+      "package": "org.apache.commons.io.output"
+    }, {
+      "name": "org.apache.commons.io.IOUtils.\u003cclinit\u003e",
+      "package": "org.apache.commons.io"
+    }, {
+      "name": "java.lang.System.lineSeparator",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.example",
+    "capability": "CAPABILITY_READ_SYSTEM_STATE",
+    "dep_path": "com.example.CompressExample.compressFileZstd org.apache.commons.io.input.ProxyInputStream.read org.apache.commons.io.IOUtils.\u003cclinit\u003e java.lang.System.lineSeparator",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE",
+    "path": [{
+      "name": "com.example.CompressExample.compressFileZstd",
+      "package": "com.example"
+    }, {
+      "name": "org.apache.commons.io.input.ProxyInputStream.read",
+      "package": "org.apache.commons.io.input"
+    }, {
+      "name": "org.apache.commons.io.IOUtils.\u003cclinit\u003e",
+      "package": "org.apache.commons.io"
+    }, {
+      "name": "java.lang.System.lineSeparator",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.example",
+    "capability": "CAPABILITY_READ_SYSTEM_STATE",
+    "dep_path": "com.example.CompressExample.createTarArchive org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.close org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.finish com.github.luben.zstd.ZstdOutputStreamNoFinalizer.flush com.github.luben.zstd.ZstdOutputStreamNoFinalizer.\u003cclinit\u003e com.github.luben.zstd.util.Native.load java.lang.System.getProperty",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE_OPTIONAL",
+    "path": [{
+      "name": "com.example.CompressExample.createTarArchive",
+      "package": "com.example"
+    }, {
+      "name": "org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.close",
+      "package": "org.apache.commons.compress.archivers.tar"
+    }, {
+      "name": "org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.finish",
+      "package": "org.apache.commons.compress.archivers.tar"
+    }, {
+      "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.flush",
+      "package": "com.github.luben.zstd"
+    }, {
+      "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.\u003cclinit\u003e",
+      "package": "com.github.luben.zstd"
+    }, {
+      "name": "com.github.luben.zstd.util.Native.load",
+      "package": "com.github.luben.zstd.util"
+    }, {
+      "name": "java.lang.System.getProperty",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.example",
+    "capability": "CAPABILITY_READ_SYSTEM_STATE",
+    "dep_path": "com.example.CompressExample.createZipArchive org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream.close org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream.finish org.apache.commons.io.output.DemuxOutputStream.close org.apache.commons.io.IOUtils.\u003cclinit\u003e java.lang.System.lineSeparator",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE",
+    "path": [{
+      "name": "com.example.CompressExample.createZipArchive",
+      "package": "com.example"
+    }, {
+      "name": "org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream.close",
+      "package": "org.apache.commons.compress.archivers.zip"
+    }, {
+      "name": "org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream.finish",
+      "package": "org.apache.commons.compress.archivers.zip"
+    }, {
+      "name": "org.apache.commons.io.output.DemuxOutputStream.close",
+      "package": "org.apache.commons.io.output"
+    }, {
+      "name": "org.apache.commons.io.IOUtils.\u003cclinit\u003e",
+      "package": "org.apache.commons.io"
+    }, {
+      "name": "java.lang.System.lineSeparator",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.example",
+    "capability": "CAPABILITY_READ_SYSTEM_STATE",
+    "dep_path": "com.example.CompressExample.extractArchive org.apache.commons.compress.archivers.arj.ArjArchiveInputStream.getNextEntry org.apache.commons.io.IOUtils.\u003cclinit\u003e java.lang.System.lineSeparator",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE",
+    "path": [{
+      "name": "com.example.CompressExample.extractArchive",
+      "package": "com.example"
+    }, {
+      "name": "org.apache.commons.compress.archivers.arj.ArjArchiveInputStream.getNextEntry",
+      "package": "org.apache.commons.compress.archivers.arj"
+    }, {
+      "name": "org.apache.commons.io.IOUtils.\u003cclinit\u003e",
+      "package": "org.apache.commons.io"
+    }, {
+      "name": "java.lang.System.lineSeparator",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.example",
+    "capability": "CAPABILITY_READ_SYSTEM_STATE",
+    "dep_path": "com.example.CompressExample.lambda$createTarArchive$1 org.apache.commons.compress.archivers.tar.TarArchiveEntry.\u003cinit\u003e org.apache.commons.lang3.SystemProperties.getUserName org.apache.commons.lang3.SystemProperties.getProperty java.lang.System.getProperty",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE",
+    "path": [{
+      "name": "com.example.CompressExample.lambda$createTarArchive$1",
+      "package": "com.example"
+    }, {
+      "name": "org.apache.commons.compress.archivers.tar.TarArchiveEntry.\u003cinit\u003e",
+      "package": "org.apache.commons.compress.archivers.tar"
+    }, {
+      "name": "org.apache.commons.lang3.SystemProperties.getUserName",
+      "package": "org.apache.commons.lang3"
+    }, {
+      "name": "org.apache.commons.lang3.SystemProperties.getProperty",
+      "package": "org.apache.commons.lang3"
+    }, {
+      "name": "java.lang.System.getProperty",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.example",
+    "capability": "CAPABILITY_READ_SYSTEM_STATE",
+    "dep_path": "com.example.CompressExample.lambda$createZipArchive$1 org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream.putArchiveEntry org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream.writeLocalFileHeader org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream.createLocalFileHeader org.apache.commons.compress.archivers.zip.ZipLong.putLong org.apache.commons.compress.utils.ByteUtils.toLittleEndian org.apache.commons.io.output.ProxyOutputStream.write org.apache.commons.io.IOUtils.\u003cclinit\u003e java.lang.System.lineSeparator",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE",
+    "path": [{
+      "name": "com.example.CompressExample.lambda$createZipArchive$1",
+      "package": "com.example"
+    }, {
+      "name": "org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream.putArchiveEntry",
+      "package": "org.apache.commons.compress.archivers.zip"
+    }, {
+      "name": "org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream.writeLocalFileHeader",
+      "package": "org.apache.commons.compress.archivers.zip"
+    }, {
+      "name": "org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream.createLocalFileHeader",
+      "package": "org.apache.commons.compress.archivers.zip"
+    }, {
+      "name": "org.apache.commons.compress.archivers.zip.ZipLong.putLong",
+      "package": "org.apache.commons.compress.archivers.zip"
+    }, {
+      "name": "org.apache.commons.compress.utils.ByteUtils.toLittleEndian",
+      "package": "org.apache.commons.compress.utils"
+    }, {
+      "name": "org.apache.commons.io.output.ProxyOutputStream.write",
+      "package": "org.apache.commons.io.output"
+    }, {
+      "name": "org.apache.commons.io.IOUtils.\u003cclinit\u003e",
+      "package": "org.apache.commons.io"
+    }, {
+      "name": "java.lang.System.lineSeparator",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.example",
+    "capability": "CAPABILITY_READ_SYSTEM_STATE",
+    "dep_path": "com.example.CompressExample.listArchiveContents org.apache.commons.compress.archivers.arj.ArjArchiveInputStream.getNextEntry org.apache.commons.io.IOUtils.\u003cclinit\u003e java.lang.System.lineSeparator",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE",
+    "path": [{
+      "name": "com.example.CompressExample.listArchiveContents",
+      "package": "com.example"
+    }, {
+      "name": "org.apache.commons.compress.archivers.arj.ArjArchiveInputStream.getNextEntry",
+      "package": "org.apache.commons.compress.archivers.arj"
+    }, {
+      "name": "org.apache.commons.io.IOUtils.\u003cclinit\u003e",
+      "package": "org.apache.commons.io"
+    }, {
+      "name": "java.lang.System.lineSeparator",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.example",
+    "capability": "CAPABILITY_READ_SYSTEM_STATE",
+    "dep_path": "com.example.CompressExample.main com.example.CompressExample.listArchiveContents org.apache.commons.compress.archivers.arj.ArjArchiveInputStream.getNextEntry org.apache.commons.io.IOUtils.\u003cclinit\u003e java.lang.System.lineSeparator",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE",
+    "path": [{
+      "name": "com.example.CompressExample.main",
+      "package": "com.example"
+    }, {
+      "name": "com.example.CompressExample.listArchiveContents",
+      "package": "com.example"
+    }, {
+      "name": "org.apache.commons.compress.archivers.arj.ArjArchiveInputStream.getNextEntry",
+      "package": "org.apache.commons.compress.archivers.arj"
+    }, {
+      "name": "org.apache.commons.io.IOUtils.\u003cclinit\u003e",
+      "package": "org.apache.commons.io"
+    }, {
+      "name": "java.lang.System.lineSeparator",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.example",
     "capability": "CAPABILITY_READ_SYSTEM_STATE",
     "dep_path": "com.example.ProcessRunner.compressAndExecute com.example.ProcessRunner.executeCommand java.lang.Runtime.getRuntime",
     "package_dir": "com.example",
@@ -773,19 +1321,6 @@
   }, {
     "package_name": "com.example",
     "capability": "CAPABILITY_READ_SYSTEM_STATE",
-    "dep_path": "com.example.ProcessRunner.isCommandAvailable java.lang.Runtime.getRuntime",
-    "package_dir": "com.example",
-    "capability_type": "CAPABILITY_TYPE_DIRECT",
-    "path": [{
-      "name": "com.example.ProcessRunner.isCommandAvailable",
-      "package": "com.example"
-    }, {
-      "name": "java.lang.Runtime.getRuntime",
-      "package": "java.lang"
-    }]
-  }, {
-    "package_name": "com.example",
-    "capability": "CAPABILITY_READ_SYSTEM_STATE",
     "dep_path": "com.example.ProcessRunner.main com.example.ProcessRunner.executeCommand java.lang.Runtime.getRuntime",
     "package_dir": "com.example",
     "capability_type": "CAPABILITY_TYPE_DIRECT",
@@ -801,8 +1336,354 @@
     }]
   }, {
     "package_name": "com.example",
+    "capability": "CAPABILITY_ARBITRARY_EXECUTION",
+    "dep_path": "com.example.CompressExample.checkAvailableFormats org.apache.commons.compress.compressors.zstandard.ZstdUtils.isZstdCompressionAvailable org.apache.commons.compress.compressors.zstandard.ZstdUtils.internalIsZstdCompressionAvailable java.lang.Class.forName",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE",
+    "path": [{
+      "name": "com.example.CompressExample.checkAvailableFormats",
+      "package": "com.example"
+    }, {
+      "name": "org.apache.commons.compress.compressors.zstandard.ZstdUtils.isZstdCompressionAvailable",
+      "package": "org.apache.commons.compress.compressors.zstandard"
+    }, {
+      "name": "org.apache.commons.compress.compressors.zstandard.ZstdUtils.internalIsZstdCompressionAvailable",
+      "package": "org.apache.commons.compress.compressors.zstandard"
+    }, {
+      "name": "java.lang.Class.forName",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.example",
+    "capability": "CAPABILITY_ARBITRARY_EXECUTION",
+    "dep_path": "com.example.CompressExample.compressFileGzip com.github.luben.zstd.ZstdOutputStreamNoFinalizer.close com.github.luben.zstd.ZstdOutputStreamNoFinalizer.\u003cclinit\u003e com.github.luben.zstd.util.Native.load java.lang.Class.forName",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE_OPTIONAL",
+    "path": [{
+      "name": "com.example.CompressExample.compressFileGzip",
+      "package": "com.example"
+    }, {
+      "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.close",
+      "package": "com.github.luben.zstd"
+    }, {
+      "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.\u003cclinit\u003e",
+      "package": "com.github.luben.zstd"
+    }, {
+      "name": "com.github.luben.zstd.util.Native.load",
+      "package": "com.github.luben.zstd.util"
+    }, {
+      "name": "java.lang.Class.forName",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.example",
+    "capability": "CAPABILITY_ARBITRARY_EXECUTION",
+    "dep_path": "com.example.CompressExample.compressFileZstd com.github.luben.zstd.ZstdOutputStreamNoFinalizer.close com.github.luben.zstd.ZstdOutputStreamNoFinalizer.\u003cclinit\u003e com.github.luben.zstd.util.Native.load java.lang.Class.forName",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE_OPTIONAL",
+    "path": [{
+      "name": "com.example.CompressExample.compressFileZstd",
+      "package": "com.example"
+    }, {
+      "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.close",
+      "package": "com.github.luben.zstd"
+    }, {
+      "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.\u003cclinit\u003e",
+      "package": "com.github.luben.zstd"
+    }, {
+      "name": "com.github.luben.zstd.util.Native.load",
+      "package": "com.github.luben.zstd.util"
+    }, {
+      "name": "java.lang.Class.forName",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.example",
+    "capability": "CAPABILITY_ARBITRARY_EXECUTION",
+    "dep_path": "com.example.CompressExample.createTarArchive org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.close org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.finish com.github.luben.zstd.ZstdOutputStreamNoFinalizer.flush com.github.luben.zstd.ZstdOutputStreamNoFinalizer.\u003cclinit\u003e com.github.luben.zstd.util.Native.load java.lang.Class.forName",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE_OPTIONAL",
+    "path": [{
+      "name": "com.example.CompressExample.createTarArchive",
+      "package": "com.example"
+    }, {
+      "name": "org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.close",
+      "package": "org.apache.commons.compress.archivers.tar"
+    }, {
+      "name": "org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.finish",
+      "package": "org.apache.commons.compress.archivers.tar"
+    }, {
+      "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.flush",
+      "package": "com.github.luben.zstd"
+    }, {
+      "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.\u003cclinit\u003e",
+      "package": "com.github.luben.zstd"
+    }, {
+      "name": "com.github.luben.zstd.util.Native.load",
+      "package": "com.github.luben.zstd.util"
+    }, {
+      "name": "java.lang.Class.forName",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.example",
+    "capability": "CAPABILITY_ARBITRARY_EXECUTION",
+    "dep_path": "com.example.CompressExample.createZipArchive org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream.close org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream.finish com.github.luben.zstd.ZstdOutputStreamNoFinalizer.close com.github.luben.zstd.ZstdOutputStreamNoFinalizer.\u003cclinit\u003e com.github.luben.zstd.util.Native.load java.lang.Class.forName",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE_OPTIONAL",
+    "path": [{
+      "name": "com.example.CompressExample.createZipArchive",
+      "package": "com.example"
+    }, {
+      "name": "org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream.close",
+      "package": "org.apache.commons.compress.archivers.zip"
+    }, {
+      "name": "org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream.finish",
+      "package": "org.apache.commons.compress.archivers.zip"
+    }, {
+      "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.close",
+      "package": "com.github.luben.zstd"
+    }, {
+      "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.\u003cclinit\u003e",
+      "package": "com.github.luben.zstd"
+    }, {
+      "name": "com.github.luben.zstd.util.Native.load",
+      "package": "com.github.luben.zstd.util"
+    }, {
+      "name": "java.lang.Class.forName",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.example",
+    "capability": "CAPABILITY_ARBITRARY_EXECUTION",
+    "dep_path": "com.example.CompressExample.extractArchive com.github.luben.zstd.ZstdOutputStreamNoFinalizer.close com.github.luben.zstd.ZstdOutputStreamNoFinalizer.\u003cclinit\u003e com.github.luben.zstd.util.Native.load java.lang.Class.forName",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE_OPTIONAL",
+    "path": [{
+      "name": "com.example.CompressExample.extractArchive",
+      "package": "com.example"
+    }, {
+      "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.close",
+      "package": "com.github.luben.zstd"
+    }, {
+      "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.\u003cclinit\u003e",
+      "package": "com.github.luben.zstd"
+    }, {
+      "name": "com.github.luben.zstd.util.Native.load",
+      "package": "com.github.luben.zstd.util"
+    }, {
+      "name": "java.lang.Class.forName",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.example",
+    "capability": "CAPABILITY_ARBITRARY_EXECUTION",
+    "dep_path": "com.example.CompressExample.lambda$createTarArchive$1 org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.putArchiveEntry org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.writeRecord org.apache.commons.compress.utils.CountingOutputStream.write com.github.luben.zstd.ZstdOutputStreamNoFinalizer.write com.github.luben.zstd.ZstdOutputStreamNoFinalizer.\u003cclinit\u003e com.github.luben.zstd.util.Native.load java.lang.Class.forName",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE_OPTIONAL",
+    "path": [{
+      "name": "com.example.CompressExample.lambda$createTarArchive$1",
+      "package": "com.example"
+    }, {
+      "name": "org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.putArchiveEntry",
+      "package": "org.apache.commons.compress.archivers.tar"
+    }, {
+      "name": "org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.writeRecord",
+      "package": "org.apache.commons.compress.archivers.tar"
+    }, {
+      "name": "org.apache.commons.compress.utils.CountingOutputStream.write",
+      "package": "org.apache.commons.compress.utils"
+    }, {
+      "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.write",
+      "package": "com.github.luben.zstd"
+    }, {
+      "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.\u003cclinit\u003e",
+      "package": "com.github.luben.zstd"
+    }, {
+      "name": "com.github.luben.zstd.util.Native.load",
+      "package": "com.github.luben.zstd.util"
+    }, {
+      "name": "java.lang.Class.forName",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.example",
+    "capability": "CAPABILITY_ARBITRARY_EXECUTION",
+    "dep_path": "com.example.CompressExample.lambda$createZipArchive$1 org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream.putArchiveEntry org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream.writeLocalFileHeader org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream.createLocalFileHeader org.apache.commons.compress.archivers.zip.ZipLong.putLong org.apache.commons.compress.utils.ByteUtils.toLittleEndian com.github.luben.zstd.ZstdOutputStreamNoFinalizer.write com.github.luben.zstd.ZstdOutputStreamNoFinalizer.\u003cclinit\u003e com.github.luben.zstd.util.Native.load java.lang.Class.forName",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE_OPTIONAL",
+    "path": [{
+      "name": "com.example.CompressExample.lambda$createZipArchive$1",
+      "package": "com.example"
+    }, {
+      "name": "org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream.putArchiveEntry",
+      "package": "org.apache.commons.compress.archivers.zip"
+    }, {
+      "name": "org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream.writeLocalFileHeader",
+      "package": "org.apache.commons.compress.archivers.zip"
+    }, {
+      "name": "org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream.createLocalFileHeader",
+      "package": "org.apache.commons.compress.archivers.zip"
+    }, {
+      "name": "org.apache.commons.compress.archivers.zip.ZipLong.putLong",
+      "package": "org.apache.commons.compress.archivers.zip"
+    }, {
+      "name": "org.apache.commons.compress.utils.ByteUtils.toLittleEndian",
+      "package": "org.apache.commons.compress.utils"
+    }, {
+      "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.write",
+      "package": "com.github.luben.zstd"
+    }, {
+      "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.\u003cclinit\u003e",
+      "package": "com.github.luben.zstd"
+    }, {
+      "name": "com.github.luben.zstd.util.Native.load",
+      "package": "com.github.luben.zstd.util"
+    }, {
+      "name": "java.lang.Class.forName",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.example",
+    "capability": "CAPABILITY_ARBITRARY_EXECUTION",
+    "dep_path": "com.example.CompressExample.listArchiveContents com.github.luben.zstd.ZstdInputStreamNoFinalizer.close com.github.luben.zstd.ZstdInputStreamNoFinalizer.\u003cclinit\u003e com.github.luben.zstd.util.Native.load java.lang.Class.forName",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE_OPTIONAL",
+    "path": [{
+      "name": "com.example.CompressExample.listArchiveContents",
+      "package": "com.example"
+    }, {
+      "name": "com.github.luben.zstd.ZstdInputStreamNoFinalizer.close",
+      "package": "com.github.luben.zstd"
+    }, {
+      "name": "com.github.luben.zstd.ZstdInputStreamNoFinalizer.\u003cclinit\u003e",
+      "package": "com.github.luben.zstd"
+    }, {
+      "name": "com.github.luben.zstd.util.Native.load",
+      "package": "com.github.luben.zstd.util"
+    }, {
+      "name": "java.lang.Class.forName",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.example",
+    "capability": "CAPABILITY_ARBITRARY_EXECUTION",
+    "dep_path": "com.example.CompressExample.main org.apache.commons.compress.compressors.zstandard.ZstdUtils.isZstdCompressionAvailable org.apache.commons.compress.compressors.zstandard.ZstdUtils.internalIsZstdCompressionAvailable java.lang.Class.forName",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE",
+    "path": [{
+      "name": "com.example.CompressExample.main",
+      "package": "com.example"
+    }, {
+      "name": "org.apache.commons.compress.compressors.zstandard.ZstdUtils.isZstdCompressionAvailable",
+      "package": "org.apache.commons.compress.compressors.zstandard"
+    }, {
+      "name": "org.apache.commons.compress.compressors.zstandard.ZstdUtils.internalIsZstdCompressionAvailable",
+      "package": "org.apache.commons.compress.compressors.zstandard"
+    }, {
+      "name": "java.lang.Class.forName",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.example",
+    "capability": "CAPABILITY_ARBITRARY_EXECUTION",
+    "dep_path": "com.example.ProcessRunner.compressAndExecute com.example.CompressExample.checkAvailableFormats org.apache.commons.compress.compressors.zstandard.ZstdUtils.isZstdCompressionAvailable org.apache.commons.compress.compressors.zstandard.ZstdUtils.internalIsZstdCompressionAvailable java.lang.Class.forName",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE",
+    "path": [{
+      "name": "com.example.ProcessRunner.compressAndExecute",
+      "package": "com.example"
+    }, {
+      "name": "com.example.CompressExample.checkAvailableFormats",
+      "package": "com.example"
+    }, {
+      "name": "org.apache.commons.compress.compressors.zstandard.ZstdUtils.isZstdCompressionAvailable",
+      "package": "org.apache.commons.compress.compressors.zstandard"
+    }, {
+      "name": "org.apache.commons.compress.compressors.zstandard.ZstdUtils.internalIsZstdCompressionAvailable",
+      "package": "org.apache.commons.compress.compressors.zstandard"
+    }, {
+      "name": "java.lang.Class.forName",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.example",
+    "capability": "CAPABILITY_ARBITRARY_EXECUTION",
+    "dep_path": "com.example.ProcessRunner.executeCommand org.apache.commons.io.input.UncheckedBufferedReader.readLine org.apache.commons.io.function.Uncheck.get org.apache.commons.compress.archivers.zip.ZipFile$Builder.get org.apache.commons.compress.archivers.zip.ZipFile.\u003cinit\u003e org.apache.commons.io.IOUtils.closeQuietly com.github.luben.zstd.ZstdOutputStreamNoFinalizer.close com.github.luben.zstd.ZstdOutputStreamNoFinalizer.\u003cclinit\u003e com.github.luben.zstd.util.Native.load java.lang.Class.forName",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE_OPTIONAL",
+    "path": [{
+      "name": "com.example.ProcessRunner.executeCommand",
+      "package": "com.example"
+    }, {
+      "name": "org.apache.commons.io.input.UncheckedBufferedReader.readLine",
+      "package": "org.apache.commons.io.input"
+    }, {
+      "name": "org.apache.commons.io.function.Uncheck.get",
+      "package": "org.apache.commons.io.function"
+    }, {
+      "name": "org.apache.commons.compress.archivers.zip.ZipFile$Builder.get",
+      "package": "org.apache.commons.compress.archivers.zip"
+    }, {
+      "name": "org.apache.commons.compress.archivers.zip.ZipFile.\u003cinit\u003e",
+      "package": "org.apache.commons.compress.archivers.zip"
+    }, {
+      "name": "org.apache.commons.io.IOUtils.closeQuietly",
+      "package": "org.apache.commons.io"
+    }, {
+      "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.close",
+      "package": "com.github.luben.zstd"
+    }, {
+      "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.\u003cclinit\u003e",
+      "package": "com.github.luben.zstd"
+    }, {
+      "name": "com.github.luben.zstd.util.Native.load",
+      "package": "com.github.luben.zstd.util"
+    }, {
+      "name": "java.lang.Class.forName",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.example",
+    "capability": "CAPABILITY_ARBITRARY_EXECUTION",
+    "dep_path": "com.example.ProcessRunner.main org.apache.commons.lang3.exception.ContextedException.getMessage org.apache.commons.lang3.exception.ContextedException.getFormattedExceptionMessage org.apache.commons.lang3.exception.DefaultExceptionContext.getFormattedExceptionMessage org.apache.commons.io.LineIterator.hasNext org.apache.commons.io.IOUtils.closeQuietly com.github.luben.zstd.ZstdOutputStreamNoFinalizer.close com.github.luben.zstd.ZstdOutputStreamNoFinalizer.\u003cclinit\u003e com.github.luben.zstd.util.Native.load java.lang.Class.forName",
+    "package_dir": "com.example",
+    "capability_type": "CAPABILITY_TYPE_TRANSITIVE_OPTIONAL",
+    "path": [{
+      "name": "com.example.ProcessRunner.main",
+      "package": "com.example"
+    }, {
+      "name": "org.apache.commons.lang3.exception.ContextedException.getMessage",
+      "package": "org.apache.commons.lang3.exception"
+    }, {
+      "name": "org.apache.commons.lang3.exception.ContextedException.getFormattedExceptionMessage",
+      "package": "org.apache.commons.lang3.exception"
+    }, {
+      "name": "org.apache.commons.lang3.exception.DefaultExceptionContext.getFormattedExceptionMessage",
+      "package": "org.apache.commons.lang3.exception"
+    }, {
+      "name": "org.apache.commons.io.LineIterator.hasNext",
+      "package": "org.apache.commons.io"
+    }, {
+      "name": "org.apache.commons.io.IOUtils.closeQuietly",
+      "package": "org.apache.commons.io"
+    }, {
+      "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.close",
+      "package": "com.github.luben.zstd"
+    }, {
+      "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.\u003cclinit\u003e",
+      "package": "com.github.luben.zstd"
+    }, {
+      "name": "com.github.luben.zstd.util.Native.load",
+      "package": "com.github.luben.zstd.util"
+    }, {
+      "name": "java.lang.Class.forName",
+      "package": "java.lang"
+    }]
+  }, {
+    "package_name": "com.example",
     "capability": "CAPABILITY_CGO",
-    "dep_path": "com.example.CompressExample.checkAvailableFormats org.apache.commons.compress.archivers.zip.ExtraFieldUtils.\u003cclinit\u003e org.apache.commons.compress.archivers.zip.UnicodeCommentExtraField.\u003cclinit\u003e org.apache.commons.compress.archivers.zip.ZipShort.\u003cinit\u003e org.apache.commons.compress.archivers.zip.ZipShort.getValue org.apache.commons.compress.utils.ByteUtils.fromLittleEndian org.apache.commons.io.input.SwappedDataInputStream.readUnsignedByte com.github.luben.zstd.ZstdInputStreamNoFinalizer.read com.github.luben.zstd.ZstdInputStreamNoFinalizer.readInternal com.github.luben.zstd.Zstd.errCorruptionDetected",
+    "dep_path": "com.example.CompressExample.checkAvailableFormats org.apache.commons.compress.archivers.zip.ExtraFieldUtils.\u003cclinit\u003e org.apache.commons.compress.archivers.zip.X0019_EncryptionRecipientCertificateList.\u003cclinit\u003e org.apache.commons.compress.archivers.zip.ZipShort.\u003cinit\u003e org.apache.commons.compress.archivers.zip.ZipShort.getValue org.apache.commons.compress.utils.ByteUtils.fromLittleEndian org.apache.commons.compress.utils.ByteUtils$InputStreamByteSupplier.getAsByte com.github.luben.zstd.ZstdInputStreamNoFinalizer.read com.github.luben.zstd.ZstdInputStreamNoFinalizer.readInternal com.github.luben.zstd.Zstd.errCorruptionDetected",
     "package_dir": "com.example",
     "capability_type": "CAPABILITY_TYPE_TRANSITIVE_OPTIONAL",
     "path": [{
@@ -812,7 +1693,7 @@
       "name": "org.apache.commons.compress.archivers.zip.ExtraFieldUtils.\u003cclinit\u003e",
       "package": "org.apache.commons.compress.archivers.zip"
     }, {
-      "name": "org.apache.commons.compress.archivers.zip.UnicodeCommentExtraField.\u003cclinit\u003e",
+      "name": "org.apache.commons.compress.archivers.zip.X0019_EncryptionRecipientCertificateList.\u003cclinit\u003e",
       "package": "org.apache.commons.compress.archivers.zip"
     }, {
       "name": "org.apache.commons.compress.archivers.zip.ZipShort.\u003cinit\u003e",
@@ -824,8 +1705,8 @@
       "name": "org.apache.commons.compress.utils.ByteUtils.fromLittleEndian",
       "package": "org.apache.commons.compress.utils"
     }, {
-      "name": "org.apache.commons.io.input.SwappedDataInputStream.readUnsignedByte",
-      "package": "org.apache.commons.io.input"
+      "name": "org.apache.commons.compress.utils.ByteUtils$InputStreamByteSupplier.getAsByte",
+      "package": "org.apache.commons.compress.utils"
     }, {
       "name": "com.github.luben.zstd.ZstdInputStreamNoFinalizer.read",
       "package": "com.github.luben.zstd"
@@ -839,20 +1720,14 @@
   }, {
     "package_name": "com.example",
     "capability": "CAPABILITY_CGO",
-    "dep_path": "com.example.CompressExample.compressFileGzip org.apache.commons.compress.compressors.gzip.GzipCompressorOutputStream.\u003cinit\u003e org.apache.commons.compress.compressors.gzip.GzipCompressorOutputStream.writeMemberHeader com.github.luben.zstd.ZstdOutputStreamNoFinalizer.write com.github.luben.zstd.Zstd.isError",
+    "dep_path": "com.example.CompressExample.compressFileGzip com.github.luben.zstd.ZstdOutputStreamNoFinalizer.close com.github.luben.zstd.Zstd.isError",
     "package_dir": "com.example",
     "capability_type": "CAPABILITY_TYPE_TRANSITIVE_OPTIONAL",
     "path": [{
       "name": "com.example.CompressExample.compressFileGzip",
       "package": "com.example"
     }, {
-      "name": "org.apache.commons.compress.compressors.gzip.GzipCompressorOutputStream.\u003cinit\u003e",
-      "package": "org.apache.commons.compress.compressors.gzip"
-    }, {
-      "name": "org.apache.commons.compress.compressors.gzip.GzipCompressorOutputStream.writeMemberHeader",
-      "package": "org.apache.commons.compress.compressors.gzip"
-    }, {
-      "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.write",
+      "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.close",
       "package": "com.github.luben.zstd"
     }, {
       "name": "com.github.luben.zstd.Zstd.isError",
@@ -861,17 +1736,14 @@
   }, {
     "package_name": "com.example",
     "capability": "CAPABILITY_CGO",
-    "dep_path": "com.example.CompressExample.compressFileZstd org.apache.commons.compress.compressors.zstandard.ZstdCompressorOutputStream.write com.github.luben.zstd.ZstdOutputStreamNoFinalizer.write com.github.luben.zstd.Zstd.isError",
+    "dep_path": "com.example.CompressExample.compressFileZstd com.github.luben.zstd.ZstdOutputStreamNoFinalizer.close com.github.luben.zstd.Zstd.isError",
     "package_dir": "com.example",
     "capability_type": "CAPABILITY_TYPE_TRANSITIVE_OPTIONAL",
     "path": [{
       "name": "com.example.CompressExample.compressFileZstd",
       "package": "com.example"
     }, {
-      "name": "org.apache.commons.compress.compressors.zstandard.ZstdCompressorOutputStream.write",
-      "package": "org.apache.commons.compress.compressors.zstandard"
-    }, {
-      "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.write",
+      "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.close",
       "package": "com.github.luben.zstd"
     }, {
       "name": "com.github.luben.zstd.Zstd.isError",
@@ -924,25 +1796,6 @@
   }, {
     "package_name": "com.example",
     "capability": "CAPABILITY_CGO",
-    "dep_path": "com.example.CompressExample.decompressFileGzip org.apache.commons.compress.compressors.gzip.GzipCompressorInputStream.close com.github.luben.zstd.ZstdInputStreamNoFinalizer.close com.github.luben.zstd.ZstdInputStreamNoFinalizer.freeDStream",
-    "package_dir": "com.example",
-    "capability_type": "CAPABILITY_TYPE_TRANSITIVE_OPTIONAL",
-    "path": [{
-      "name": "com.example.CompressExample.decompressFileGzip",
-      "package": "com.example"
-    }, {
-      "name": "org.apache.commons.compress.compressors.gzip.GzipCompressorInputStream.close",
-      "package": "org.apache.commons.compress.compressors.gzip"
-    }, {
-      "name": "com.github.luben.zstd.ZstdInputStreamNoFinalizer.close",
-      "package": "com.github.luben.zstd"
-    }, {
-      "name": "com.github.luben.zstd.ZstdInputStreamNoFinalizer.freeDStream",
-      "package": "com.github.luben.zstd"
-    }]
-  }, {
-    "package_name": "com.example",
-    "capability": "CAPABILITY_CGO",
     "dep_path": "com.example.CompressExample.extractArchive com.github.luben.zstd.ZstdOutputStreamNoFinalizer.close com.github.luben.zstd.Zstd.isError",
     "package_dir": "com.example",
     "capability_type": "CAPABILITY_TYPE_TRANSITIVE_OPTIONAL",
@@ -959,7 +1812,7 @@
   }, {
     "package_name": "com.example",
     "capability": "CAPABILITY_CGO",
-    "dep_path": "com.example.CompressExample.lambda$createTarArchive$1 org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.putArchiveEntry org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.writeRecord org.apache.commons.io.output.ProxyOutputStream.write com.github.luben.zstd.ZstdOutputStreamNoFinalizer.write com.github.luben.zstd.Zstd.isError",
+    "dep_path": "com.example.CompressExample.lambda$createTarArchive$1 org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.putArchiveEntry org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.writeRecord org.apache.commons.compress.utils.CountingOutputStream.write com.github.luben.zstd.ZstdOutputStreamNoFinalizer.write com.github.luben.zstd.Zstd.isError",
     "package_dir": "com.example",
     "capability_type": "CAPABILITY_TYPE_TRANSITIVE_OPTIONAL",
     "path": [{
@@ -972,8 +1825,8 @@
       "name": "org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.writeRecord",
       "package": "org.apache.commons.compress.archivers.tar"
     }, {
-      "name": "org.apache.commons.io.output.ProxyOutputStream.write",
-      "package": "org.apache.commons.io.output"
+      "name": "org.apache.commons.compress.utils.CountingOutputStream.write",
+      "package": "org.apache.commons.compress.utils"
     }, {
       "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.write",
       "package": "com.github.luben.zstd"
@@ -1031,14 +1884,14 @@
   }, {
     "package_name": "com.example",
     "capability": "CAPABILITY_CGO",
-    "dep_path": "com.example.CompressExample.main com.example.CompressExample.extractArchive com.github.luben.zstd.ZstdOutputStreamNoFinalizer.close com.github.luben.zstd.Zstd.isError",
+    "dep_path": "com.example.CompressExample.main com.example.CompressExample.compressFileGzip com.github.luben.zstd.ZstdOutputStreamNoFinalizer.close com.github.luben.zstd.Zstd.isError",
     "package_dir": "com.example",
     "capability_type": "CAPABILITY_TYPE_TRANSITIVE_OPTIONAL",
     "path": [{
       "name": "com.example.CompressExample.main",
       "package": "com.example"
     }, {
-      "name": "com.example.CompressExample.extractArchive",
+      "name": "com.example.CompressExample.compressFileGzip",
       "package": "com.example"
     }, {
       "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.close",
@@ -1050,20 +1903,23 @@
   }, {
     "package_name": "com.example",
     "capability": "CAPABILITY_CGO",
-    "dep_path": "com.example.ProcessRunner.compressAndExecute com.example.CompressExample.compressFileZstd org.apache.commons.compress.compressors.zstandard.ZstdCompressorOutputStream.write com.github.luben.zstd.ZstdOutputStreamNoFinalizer.write com.github.luben.zstd.Zstd.isError",
+    "dep_path": "com.example.ProcessRunner.compressAndExecute com.example.CompressExample.createTarArchive org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.close org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.finish com.github.luben.zstd.ZstdOutputStreamNoFinalizer.flush com.github.luben.zstd.Zstd.isError",
     "package_dir": "com.example",
     "capability_type": "CAPABILITY_TYPE_TRANSITIVE_OPTIONAL",
     "path": [{
       "name": "com.example.ProcessRunner.compressAndExecute",
       "package": "com.example"
     }, {
-      "name": "com.example.CompressExample.compressFileZstd",
+      "name": "com.example.CompressExample.createTarArchive",
       "package": "com.example"
     }, {
-      "name": "org.apache.commons.compress.compressors.zstandard.ZstdCompressorOutputStream.write",
-      "package": "org.apache.commons.compress.compressors.zstandard"
+      "name": "org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.close",
+      "package": "org.apache.commons.compress.archivers.tar"
     }, {
-      "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.write",
+      "name": "org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.finish",
+      "package": "org.apache.commons.compress.archivers.tar"
+    }, {
+      "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.flush",
       "package": "com.github.luben.zstd"
     }, {
       "name": "com.github.luben.zstd.Zstd.isError",
@@ -1072,7 +1928,7 @@
   }, {
     "package_name": "com.example",
     "capability": "CAPABILITY_CGO",
-    "dep_path": "com.example.ProcessRunner.executeCommand org.apache.commons.io.input.UncheckedBufferedReader.readLine org.apache.commons.io.function.Uncheck.get org.apache.commons.compress.archivers.zip.ZipFile$Builder.get org.apache.commons.compress.archivers.zip.ZipFile.\u003cinit\u003e org.apache.commons.io.IOUtils.closeQuietly com.github.luben.zstd.ZstdOutputStreamNoFinalizer.close com.github.luben.zstd.Zstd.isError",
+    "dep_path": "com.example.ProcessRunner.executeCommand org.apache.commons.io.input.UncheckedBufferedReader.readLine org.apache.commons.io.function.Uncheck.get org.apache.commons.compress.archivers.zip.ZipFile$Builder.get org.apache.commons.compress.archivers.zip.ZipFile.\u003cinit\u003e org.apache.commons.io.IOUtils.closeQuietly com.github.luben.zstd.ZstdDirectBufferCompressingStreamNoFinalizer.close com.github.luben.zstd.Zstd.isError",
     "package_dir": "com.example",
     "capability_type": "CAPABILITY_TYPE_TRANSITIVE_OPTIONAL",
     "path": [{
@@ -1094,7 +1950,7 @@
       "name": "org.apache.commons.io.IOUtils.closeQuietly",
       "package": "org.apache.commons.io"
     }, {
-      "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.close",
+      "name": "com.github.luben.zstd.ZstdDirectBufferCompressingStreamNoFinalizer.close",
       "package": "com.github.luben.zstd"
     }, {
       "name": "com.github.luben.zstd.Zstd.isError",
@@ -1103,7 +1959,7 @@
   }, {
     "package_name": "com.example",
     "capability": "CAPABILITY_CGO",
-    "dep_path": "com.example.ProcessRunner.main org.apache.commons.lang3.exception.ContextedException.getMessage org.apache.commons.lang3.exception.ContextedException.getFormattedExceptionMessage org.apache.commons.lang3.exception.DefaultExceptionContext.getFormattedExceptionMessage org.apache.commons.io.LineIterator.hasNext org.apache.commons.io.IOUtils.closeQuietly com.github.luben.zstd.ZstdOutputStreamNoFinalizer.close com.github.luben.zstd.Zstd.isError",
+    "dep_path": "com.example.ProcessRunner.main org.apache.commons.lang3.exception.ContextedException.getMessage org.apache.commons.lang3.exception.ContextedException.getFormattedExceptionMessage org.apache.commons.lang3.exception.DefaultExceptionContext.getFormattedExceptionMessage org.apache.commons.io.LineIterator.hasNext org.apache.commons.io.IOUtils.closeQuietly com.github.luben.zstd.ZstdDirectBufferCompressingStreamNoFinalizer.close com.github.luben.zstd.Zstd.isError",
     "package_dir": "com.example",
     "capability_type": "CAPABILITY_TYPE_TRANSITIVE_OPTIONAL",
     "path": [{
@@ -1125,7 +1981,7 @@
       "name": "org.apache.commons.io.IOUtils.closeQuietly",
       "package": "org.apache.commons.io"
     }, {
-      "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.close",
+      "name": "com.github.luben.zstd.ZstdDirectBufferCompressingStreamNoFinalizer.close",
       "package": "com.github.luben.zstd"
     }, {
       "name": "com.github.luben.zstd.Zstd.isError",
@@ -1147,21 +2003,15 @@
   }, {
     "package_name": "com.example",
     "capability": "CAPABILITY_REFLECT",
-    "dep_path": "com.example.CompressExample.compressFileGzip org.apache.commons.compress.compressors.gzip.GzipCompressorOutputStream.\u003cinit\u003e org.apache.commons.compress.compressors.gzip.GzipCompressorOutputStream.writeMemberHeader org.apache.commons.compress.compressors.gzip.ExtraField.toByteArray org.apache.commons.compress.utils.ServiceLoaderIterator.next",
+    "dep_path": "com.example.CompressExample.compressFileGzip org.apache.commons.compress.archivers.tar.TarArchiveInputStream.close org.apache.commons.compress.utils.ServiceLoaderIterator.next",
     "package_dir": "com.example",
     "capability_type": "CAPABILITY_TYPE_TRANSITIVE",
     "path": [{
       "name": "com.example.CompressExample.compressFileGzip",
       "package": "com.example"
     }, {
-      "name": "org.apache.commons.compress.compressors.gzip.GzipCompressorOutputStream.\u003cinit\u003e",
-      "package": "org.apache.commons.compress.compressors.gzip"
-    }, {
-      "name": "org.apache.commons.compress.compressors.gzip.GzipCompressorOutputStream.writeMemberHeader",
-      "package": "org.apache.commons.compress.compressors.gzip"
-    }, {
-      "name": "org.apache.commons.compress.compressors.gzip.ExtraField.toByteArray",
-      "package": "org.apache.commons.compress.compressors.gzip"
+      "name": "org.apache.commons.compress.archivers.tar.TarArchiveInputStream.close",
+      "package": "org.apache.commons.compress.archivers.tar"
     }, {
       "name": "org.apache.commons.compress.utils.ServiceLoaderIterator.next",
       "package": "org.apache.commons.compress.utils"
@@ -1169,26 +2019,23 @@
   }, {
     "package_name": "com.example",
     "capability": "CAPABILITY_REFLECT",
-    "dep_path": "com.example.CompressExample.compressFileZstd org.apache.commons.compress.compressors.zstandard.ZstdCompressorOutputStream.\u003cinit\u003e org.apache.commons.compress.compressors.zstandard.ZstdCompressorOutputStream.toZstdOutputStream org.apache.commons.lang3.ArrayUtils.\u003cclinit\u003e",
+    "dep_path": "com.example.CompressExample.compressFileZstd org.apache.commons.compress.archivers.tar.TarArchiveInputStream.close org.apache.commons.compress.utils.ServiceLoaderIterator.next",
     "package_dir": "com.example",
     "capability_type": "CAPABILITY_TYPE_TRANSITIVE",
     "path": [{
       "name": "com.example.CompressExample.compressFileZstd",
       "package": "com.example"
     }, {
-      "name": "org.apache.commons.compress.compressors.zstandard.ZstdCompressorOutputStream.\u003cinit\u003e",
-      "package": "org.apache.commons.compress.compressors.zstandard"
+      "name": "org.apache.commons.compress.archivers.tar.TarArchiveInputStream.close",
+      "package": "org.apache.commons.compress.archivers.tar"
     }, {
-      "name": "org.apache.commons.compress.compressors.zstandard.ZstdCompressorOutputStream.toZstdOutputStream",
-      "package": "org.apache.commons.compress.compressors.zstandard"
-    }, {
-      "name": "org.apache.commons.lang3.ArrayUtils.\u003cclinit\u003e",
-      "package": "org.apache.commons.lang3"
+      "name": "org.apache.commons.compress.utils.ServiceLoaderIterator.next",
+      "package": "org.apache.commons.compress.utils"
     }]
   }, {
     "package_name": "com.example",
     "capability": "CAPABILITY_REFLECT",
-    "dep_path": "com.example.CompressExample.createTarArchive org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.close org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.finish com.github.luben.zstd.ZstdOutputStreamNoFinalizer.flush com.github.luben.zstd.Zstd.\u003cclinit\u003e com.github.luben.zstd.util.Native.load",
+    "dep_path": "com.example.CompressExample.createTarArchive org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.close org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.finish com.github.luben.zstd.ZstdOutputStreamNoFinalizer.flush com.github.luben.zstd.ZstdOutputStreamNoFinalizer.\u003cclinit\u003e com.github.luben.zstd.util.Native.load",
     "package_dir": "com.example",
     "capability_type": "CAPABILITY_TYPE_TRANSITIVE_OPTIONAL",
     "path": [{
@@ -1204,7 +2051,7 @@
       "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.flush",
       "package": "com.github.luben.zstd"
     }, {
-      "name": "com.github.luben.zstd.Zstd.\u003cclinit\u003e",
+      "name": "com.github.luben.zstd.ZstdOutputStreamNoFinalizer.\u003cclinit\u003e",
       "package": "com.github.luben.zstd"
     }, {
       "name": "com.github.luben.zstd.util.Native.load",
@@ -1235,25 +2082,6 @@
   }, {
     "package_name": "com.example",
     "capability": "CAPABILITY_REFLECT",
-    "dep_path": "com.example.CompressExample.decompressFileGzip org.apache.commons.compress.compressors.gzip.GzipCompressorInputStream.close org.apache.commons.compress.archivers.tar.TarArchiveInputStream.close org.apache.commons.compress.utils.ServiceLoaderIterator.next",
-    "package_dir": "com.example",
-    "capability_type": "CAPABILITY_TYPE_TRANSITIVE",
-    "path": [{
-      "name": "com.example.CompressExample.decompressFileGzip",
-      "package": "com.example"
-    }, {
-      "name": "org.apache.commons.compress.compressors.gzip.GzipCompressorInputStream.close",
-      "package": "org.apache.commons.compress.compressors.gzip"
-    }, {
-      "name": "org.apache.commons.compress.archivers.tar.TarArchiveInputStream.close",
-      "package": "org.apache.commons.compress.archivers.tar"
-    }, {
-      "name": "org.apache.commons.compress.utils.ServiceLoaderIterator.next",
-      "package": "org.apache.commons.compress.utils"
-    }]
-  }, {
-    "package_name": "com.example",
-    "capability": "CAPABILITY_REFLECT",
     "dep_path": "com.example.CompressExample.extractArchive org.apache.commons.compress.archivers.tar.TarArchiveInputStream.close org.apache.commons.compress.utils.ServiceLoaderIterator.next",
     "package_dir": "com.example",
     "capability_type": "CAPABILITY_TYPE_TRANSITIVE",
@@ -1270,7 +2098,7 @@
   }, {
     "package_name": "com.example",
     "capability": "CAPABILITY_REFLECT",
-    "dep_path": "com.example.CompressExample.lambda$createTarArchive$1 org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.putArchiveEntry org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.writeRecord org.apache.commons.io.output.ProxyOutputStream.write org.tukaani.xz.SimpleOutputStream.write org.tukaani.xz.SimpleOutputStream.\u003cclinit\u003e",
+    "dep_path": "com.example.CompressExample.lambda$createTarArchive$1 org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.putArchiveEntry org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.writeRecord org.apache.commons.compress.utils.CountingOutputStream.write org.tukaani.xz.SimpleOutputStream.write org.tukaani.xz.SimpleOutputStream.\u003cclinit\u003e",
     "package_dir": "com.example",
     "capability_type": "CAPABILITY_TYPE_TRANSITIVE_OPTIONAL",
     "path": [{
@@ -1283,8 +2111,8 @@
       "name": "org.apache.commons.compress.archivers.tar.TarArchiveOutputStream.writeRecord",
       "package": "org.apache.commons.compress.archivers.tar"
     }, {
-      "name": "org.apache.commons.io.output.ProxyOutputStream.write",
-      "package": "org.apache.commons.io.output"
+      "name": "org.apache.commons.compress.utils.CountingOutputStream.write",
+      "package": "org.apache.commons.compress.utils"
     }, {
       "name": "org.tukaani.xz.SimpleOutputStream.write",
       "package": "org.tukaani.xz"
@@ -1432,32 +2260,6 @@
   }, {
     "package_name": "com.example",
     "capability": "CAPABILITY_EXEC",
-    "dep_path": "com.example.ProcessRunner.executeWithBuilder java.lang.ProcessBuilder.\u003cinit\u003e",
-    "package_dir": "com.example",
-    "capability_type": "CAPABILITY_TYPE_DIRECT",
-    "path": [{
-      "name": "com.example.ProcessRunner.executeWithBuilder",
-      "package": "com.example"
-    }, {
-      "name": "java.lang.ProcessBuilder.\u003cinit\u003e",
-      "package": "java.lang"
-    }]
-  }, {
-    "package_name": "com.example",
-    "capability": "CAPABILITY_EXEC",
-    "dep_path": "com.example.ProcessRunner.isCommandAvailable java.lang.Runtime.exec",
-    "package_dir": "com.example",
-    "capability_type": "CAPABILITY_TYPE_DIRECT",
-    "path": [{
-      "name": "com.example.ProcessRunner.isCommandAvailable",
-      "package": "com.example"
-    }, {
-      "name": "java.lang.Runtime.exec",
-      "package": "java.lang"
-    }]
-  }, {
-    "package_name": "com.example",
-    "capability": "CAPABILITY_EXEC",
     "dep_path": "com.example.ProcessRunner.main com.example.ProcessRunner.executeCommand java.lang.Runtime.exec",
     "package_dir": "com.example",
     "capability_type": "CAPABILITY_TYPE_DIRECT",
@@ -1473,7 +2275,7 @@
     }]
   }],
   "module_info": [{
-    "path": "com.coverage:compress-test",
+    "path": "com.github.serj:compress-test",
     "version": "1.0-SNAPSHOT"
   }],
   "package_info": []

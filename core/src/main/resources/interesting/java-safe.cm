@@ -1,8 +1,8 @@
 # Java Safe Functions
-# Functions marked as SAFE block capability inheritance from callees.
+# Functions marked as CAPABILITY_SAFE block capability inheritance from callees.
 # This is similar to Go CapsLock's CAPABILITY_SAFE marking.
 #
-# Format: SAFE <fully.qualified.ClassName>.<methodName>
+# Format: method <fully.qualified.ClassName>.<methodName> CAPABILITY_SAFE
 # Use * as wildcard for all methods in a class
 #
 # A SAFE function:
@@ -11,242 +11,295 @@
 # - Is considered to have no security-relevant side effects
 
 # java.lang.String - All string operations are safe
-SAFE java.lang.String.*
+method java.lang.String.* CAPABILITY_SAFE
 
 # java.lang.Object - Basic object methods
-SAFE java.lang.Object.equals
-SAFE java.lang.Object.hashCode
-SAFE java.lang.Object.toString
-SAFE java.lang.Object.getClass
+method java.lang.Object.equals CAPABILITY_SAFE
+method java.lang.Object.hashCode CAPABILITY_SAFE
+method java.lang.Object.toString CAPABILITY_SAFE
+method java.lang.Object.getClass CAPABILITY_SAFE
 
 # Primitive wrapper classes - value operations
-SAFE java.lang.Integer.valueOf
-SAFE java.lang.Integer.parseInt
-SAFE java.lang.Integer.intValue
-SAFE java.lang.Integer.toString
-SAFE java.lang.Integer.compareTo
-SAFE java.lang.Integer.equals
-SAFE java.lang.Integer.hashCode
+method java.lang.Integer.valueOf CAPABILITY_SAFE
+method java.lang.Integer.parseInt CAPABILITY_SAFE
+method java.lang.Integer.intValue CAPABILITY_SAFE
+method java.lang.Integer.toString CAPABILITY_SAFE
+method java.lang.Integer.compareTo CAPABILITY_SAFE
+method java.lang.Integer.equals CAPABILITY_SAFE
+method java.lang.Integer.hashCode CAPABILITY_SAFE
 
-SAFE java.lang.Long.valueOf
-SAFE java.lang.Long.parseLong
-SAFE java.lang.Long.longValue
-SAFE java.lang.Long.toString
-SAFE java.lang.Long.compareTo
-SAFE java.lang.Long.equals
-SAFE java.lang.Long.hashCode
+method java.lang.Long.valueOf CAPABILITY_SAFE
+method java.lang.Long.parseLong CAPABILITY_SAFE
+method java.lang.Long.longValue CAPABILITY_SAFE
+method java.lang.Long.toString CAPABILITY_SAFE
+method java.lang.Long.compareTo CAPABILITY_SAFE
+method java.lang.Long.equals CAPABILITY_SAFE
+method java.lang.Long.hashCode CAPABILITY_SAFE
 
-SAFE java.lang.Double.valueOf
-SAFE java.lang.Double.parseDouble
-SAFE java.lang.Double.doubleValue
-SAFE java.lang.Double.toString
-SAFE java.lang.Double.compareTo
-SAFE java.lang.Double.equals
-SAFE java.lang.Double.hashCode
-SAFE java.lang.Double.isNaN
-SAFE java.lang.Double.isInfinite
+method java.lang.Double.valueOf CAPABILITY_SAFE
+method java.lang.Double.parseDouble CAPABILITY_SAFE
+method java.lang.Double.doubleValue CAPABILITY_SAFE
+method java.lang.Double.toString CAPABILITY_SAFE
+method java.lang.Double.compareTo CAPABILITY_SAFE
+method java.lang.Double.equals CAPABILITY_SAFE
+method java.lang.Double.hashCode CAPABILITY_SAFE
+method java.lang.Double.isNaN CAPABILITY_SAFE
+method java.lang.Double.isInfinite CAPABILITY_SAFE
 
-SAFE java.lang.Float.valueOf
-SAFE java.lang.Float.parseFloat
-SAFE java.lang.Float.floatValue
-SAFE java.lang.Float.toString
-SAFE java.lang.Float.compareTo
-SAFE java.lang.Float.equals
-SAFE java.lang.Float.hashCode
-SAFE java.lang.Float.isNaN
-SAFE java.lang.Float.isInfinite
+method java.lang.Float.valueOf CAPABILITY_SAFE
+method java.lang.Float.parseFloat CAPABILITY_SAFE
+method java.lang.Float.floatValue CAPABILITY_SAFE
+method java.lang.Float.toString CAPABILITY_SAFE
+method java.lang.Float.compareTo CAPABILITY_SAFE
+method java.lang.Float.equals CAPABILITY_SAFE
+method java.lang.Float.hashCode CAPABILITY_SAFE
+method java.lang.Float.isNaN CAPABILITY_SAFE
+method java.lang.Float.isInfinite CAPABILITY_SAFE
 
-SAFE java.lang.Boolean.valueOf
-SAFE java.lang.Boolean.parseBoolean
-SAFE java.lang.Boolean.booleanValue
-SAFE java.lang.Boolean.toString
-SAFE java.lang.Boolean.compareTo
-SAFE java.lang.Boolean.equals
-SAFE java.lang.Boolean.hashCode
+method java.lang.Boolean.valueOf CAPABILITY_SAFE
+method java.lang.Boolean.parseBoolean CAPABILITY_SAFE
+method java.lang.Boolean.booleanValue CAPABILITY_SAFE
+method java.lang.Boolean.toString CAPABILITY_SAFE
+method java.lang.Boolean.compareTo CAPABILITY_SAFE
+method java.lang.Boolean.equals CAPABILITY_SAFE
+method java.lang.Boolean.hashCode CAPABILITY_SAFE
 
-SAFE java.lang.Byte.valueOf
-SAFE java.lang.Byte.parseByte
-SAFE java.lang.Byte.byteValue
-SAFE java.lang.Byte.toString
+method java.lang.Byte.valueOf CAPABILITY_SAFE
+method java.lang.Byte.parseByte CAPABILITY_SAFE
+method java.lang.Byte.byteValue CAPABILITY_SAFE
+method java.lang.Byte.toString CAPABILITY_SAFE
 
-SAFE java.lang.Short.valueOf
-SAFE java.lang.Short.parseShort
-SAFE java.lang.Short.shortValue
-SAFE java.lang.Short.toString
+method java.lang.Short.valueOf CAPABILITY_SAFE
+method java.lang.Short.parseShort CAPABILITY_SAFE
+method java.lang.Short.shortValue CAPABILITY_SAFE
+method java.lang.Short.toString CAPABILITY_SAFE
 
-SAFE java.lang.Character.valueOf
-SAFE java.lang.Character.charValue
-SAFE java.lang.Character.toString
-SAFE java.lang.Character.isDigit
-SAFE java.lang.Character.isLetter
-SAFE java.lang.Character.isWhitespace
-SAFE java.lang.Character.toLowerCase
-SAFE java.lang.Character.toUpperCase
+method java.lang.Character.valueOf CAPABILITY_SAFE
+method java.lang.Character.charValue CAPABILITY_SAFE
+method java.lang.Character.toString CAPABILITY_SAFE
+method java.lang.Character.isDigit CAPABILITY_SAFE
+method java.lang.Character.isLetter CAPABILITY_SAFE
+method java.lang.Character.isWhitespace CAPABILITY_SAFE
+method java.lang.Character.toLowerCase CAPABILITY_SAFE
+method java.lang.Character.toUpperCase CAPABILITY_SAFE
 
 # java.lang.Math - All math operations are safe
-SAFE java.lang.Math.*
+method java.lang.Math.* CAPABILITY_SAFE
 
 # java.lang.StrictMath - All strict math operations are safe
-SAFE java.lang.StrictMath.*
+method java.lang.StrictMath.* CAPABILITY_SAFE
 
 # java.util.Objects - Utility methods
-SAFE java.util.Objects.requireNonNull
-SAFE java.util.Objects.equals
-SAFE java.util.Objects.deepEquals
-SAFE java.util.Objects.hashCode
-SAFE java.util.Objects.hash
-SAFE java.util.Objects.toString
-SAFE java.util.Objects.compare
-SAFE java.util.Objects.isNull
-SAFE java.util.Objects.nonNull
+method java.util.Objects.requireNonNull CAPABILITY_SAFE
+method java.util.Objects.equals CAPABILITY_SAFE
+method java.util.Objects.deepEquals CAPABILITY_SAFE
+method java.util.Objects.hashCode CAPABILITY_SAFE
+method java.util.Objects.hash CAPABILITY_SAFE
+method java.util.Objects.toString CAPABILITY_SAFE
+method java.util.Objects.compare CAPABILITY_SAFE
+method java.util.Objects.isNull CAPABILITY_SAFE
+method java.util.Objects.nonNull CAPABILITY_SAFE
 
 # java.util.Optional - Safe container operations
-SAFE java.util.Optional.*
-SAFE java.util.OptionalInt.*
-SAFE java.util.OptionalLong.*
-SAFE java.util.OptionalDouble.*
+method java.util.Optional.* CAPABILITY_SAFE
+method java.util.OptionalInt.* CAPABILITY_SAFE
+method java.util.OptionalLong.* CAPABILITY_SAFE
+method java.util.OptionalDouble.* CAPABILITY_SAFE
 
 # java.util.Arrays - Array utility methods (most are safe)
-SAFE java.util.Arrays.equals
-SAFE java.util.Arrays.deepEquals
-SAFE java.util.Arrays.hashCode
-SAFE java.util.Arrays.deepHashCode
-SAFE java.util.Arrays.toString
-SAFE java.util.Arrays.deepToString
-SAFE java.util.Arrays.binarySearch
-SAFE java.util.Arrays.copyOf
-SAFE java.util.Arrays.copyOfRange
-SAFE java.util.Arrays.fill
-SAFE java.util.Arrays.sort
-SAFE java.util.Arrays.asList
+method java.util.Arrays.equals CAPABILITY_SAFE
+method java.util.Arrays.deepEquals CAPABILITY_SAFE
+method java.util.Arrays.hashCode CAPABILITY_SAFE
+method java.util.Arrays.deepHashCode CAPABILITY_SAFE
+method java.util.Arrays.toString CAPABILITY_SAFE
+method java.util.Arrays.deepToString CAPABILITY_SAFE
+method java.util.Arrays.binarySearch CAPABILITY_SAFE
+method java.util.Arrays.copyOf CAPABILITY_SAFE
+method java.util.Arrays.copyOfRange CAPABILITY_SAFE
+method java.util.Arrays.fill CAPABILITY_SAFE
+method java.util.Arrays.sort CAPABILITY_SAFE
+method java.util.Arrays.asList CAPABILITY_SAFE
 
 # java.util.Collections - Unmodifiable wrappers are safe
-SAFE java.util.Collections.unmodifiableCollection
-SAFE java.util.Collections.unmodifiableList
-SAFE java.util.Collections.unmodifiableSet
-SAFE java.util.Collections.unmodifiableMap
-SAFE java.util.Collections.unmodifiableSortedSet
-SAFE java.util.Collections.unmodifiableSortedMap
-SAFE java.util.Collections.emptyList
-SAFE java.util.Collections.emptySet
-SAFE java.util.Collections.emptyMap
-SAFE java.util.Collections.singleton
-SAFE java.util.Collections.singletonList
-SAFE java.util.Collections.singletonMap
-SAFE java.util.Collections.sort
-SAFE java.util.Collections.binarySearch
-SAFE java.util.Collections.reverse
-SAFE java.util.Collections.shuffle
-SAFE java.util.Collections.min
-SAFE java.util.Collections.max
+method java.util.Collections.unmodifiableCollection CAPABILITY_SAFE
+method java.util.Collections.unmodifiableList CAPABILITY_SAFE
+method java.util.Collections.unmodifiableSet CAPABILITY_SAFE
+method java.util.Collections.unmodifiableMap CAPABILITY_SAFE
+method java.util.Collections.unmodifiableSortedSet CAPABILITY_SAFE
+method java.util.Collections.unmodifiableSortedMap CAPABILITY_SAFE
+method java.util.Collections.emptyList CAPABILITY_SAFE
+method java.util.Collections.emptySet CAPABILITY_SAFE
+method java.util.Collections.emptyMap CAPABILITY_SAFE
+method java.util.Collections.singleton CAPABILITY_SAFE
+method java.util.Collections.singletonList CAPABILITY_SAFE
+method java.util.Collections.singletonMap CAPABILITY_SAFE
+method java.util.Collections.sort CAPABILITY_SAFE
+method java.util.Collections.binarySearch CAPABILITY_SAFE
+method java.util.Collections.reverse CAPABILITY_SAFE
+method java.util.Collections.shuffle CAPABILITY_SAFE
+method java.util.Collections.min CAPABILITY_SAFE
+method java.util.Collections.max CAPABILITY_SAFE
 
 # Collection interface - Read-only operations
-SAFE java.util.Collection.size
-SAFE java.util.Collection.isEmpty
-SAFE java.util.Collection.contains
-SAFE java.util.Collection.containsAll
-SAFE java.util.Collection.iterator
-SAFE java.util.Collection.toArray
+method java.util.Collection.size CAPABILITY_SAFE
+method java.util.Collection.isEmpty CAPABILITY_SAFE
+method java.util.Collection.contains CAPABILITY_SAFE
+method java.util.Collection.containsAll CAPABILITY_SAFE
+method java.util.Collection.iterator CAPABILITY_SAFE
+method java.util.Collection.toArray CAPABILITY_SAFE
 
 # List interface - Read-only operations
-SAFE java.util.List.get
-SAFE java.util.List.indexOf
-SAFE java.util.List.lastIndexOf
-SAFE java.util.List.subList
+method java.util.List.get CAPABILITY_SAFE
+method java.util.List.indexOf CAPABILITY_SAFE
+method java.util.List.lastIndexOf CAPABILITY_SAFE
+method java.util.List.subList CAPABILITY_SAFE
 
 # Map interface - Read-only operations
-SAFE java.util.Map.size
-SAFE java.util.Map.isEmpty
-SAFE java.util.Map.containsKey
-SAFE java.util.Map.containsValue
-SAFE java.util.Map.get
-SAFE java.util.Map.getOrDefault
-SAFE java.util.Map.keySet
-SAFE java.util.Map.values
-SAFE java.util.Map.entrySet
+method java.util.Map.size CAPABILITY_SAFE
+method java.util.Map.isEmpty CAPABILITY_SAFE
+method java.util.Map.containsKey CAPABILITY_SAFE
+method java.util.Map.containsValue CAPABILITY_SAFE
+method java.util.Map.get CAPABILITY_SAFE
+method java.util.Map.getOrDefault CAPABILITY_SAFE
+method java.util.Map.keySet CAPABILITY_SAFE
+method java.util.Map.values CAPABILITY_SAFE
+method java.util.Map.entrySet CAPABILITY_SAFE
 
 # Set interface - Read-only operations
-SAFE java.util.Set.size
-SAFE java.util.Set.isEmpty
-SAFE java.util.Set.contains
-SAFE java.util.Set.containsAll
-SAFE java.util.Set.iterator
-SAFE java.util.Set.toArray
+method java.util.Set.size CAPABILITY_SAFE
+method java.util.Set.isEmpty CAPABILITY_SAFE
+method java.util.Set.contains CAPABILITY_SAFE
+method java.util.Set.containsAll CAPABILITY_SAFE
+method java.util.Set.iterator CAPABILITY_SAFE
+method java.util.Set.toArray CAPABILITY_SAFE
 
 # StringBuilder/StringBuffer - String building is safe
-SAFE java.lang.StringBuilder.*
-SAFE java.lang.StringBuffer.*
+method java.lang.StringBuilder.* CAPABILITY_SAFE
+method java.lang.StringBuffer.* CAPABILITY_SAFE
 
 # java.util.regex - Pattern matching (read-only)
-SAFE java.util.regex.Pattern.compile
-SAFE java.util.regex.Pattern.matcher
-SAFE java.util.regex.Pattern.matches
-SAFE java.util.regex.Pattern.pattern
-SAFE java.util.regex.Pattern.flags
-SAFE java.util.regex.Matcher.matches
-SAFE java.util.regex.Matcher.find
-SAFE java.util.regex.Matcher.group
-SAFE java.util.regex.Matcher.start
-SAFE java.util.regex.Matcher.end
-SAFE java.util.regex.Matcher.reset
-SAFE java.util.regex.Matcher.replaceAll
-SAFE java.util.regex.Matcher.replaceFirst
+method java.util.regex.Pattern.compile CAPABILITY_SAFE
+method java.util.regex.Pattern.matcher CAPABILITY_SAFE
+method java.util.regex.Pattern.matches CAPABILITY_SAFE
+method java.util.regex.Pattern.pattern CAPABILITY_SAFE
+method java.util.regex.Pattern.flags CAPABILITY_SAFE
+method java.util.regex.Matcher.matches CAPABILITY_SAFE
+method java.util.regex.Matcher.find CAPABILITY_SAFE
+method java.util.regex.Matcher.group CAPABILITY_SAFE
+method java.util.regex.Matcher.start CAPABILITY_SAFE
+method java.util.regex.Matcher.end CAPABILITY_SAFE
+method java.util.regex.Matcher.reset CAPABILITY_SAFE
+method java.util.regex.Matcher.replaceAll CAPABILITY_SAFE
+method java.util.regex.Matcher.replaceFirst CAPABILITY_SAFE
 
 # java.time - Immutable time classes are safe
-SAFE java.time.Instant.*
-SAFE java.time.LocalDate.*
-SAFE java.time.LocalTime.*
-SAFE java.time.LocalDateTime.*
-SAFE java.time.ZonedDateTime.*
-SAFE java.time.Duration.*
-SAFE java.time.Period.*
-SAFE java.time.ZoneId.*
-SAFE java.time.ZoneOffset.*
+method java.time.Instant.* CAPABILITY_SAFE
+method java.time.LocalDate.* CAPABILITY_SAFE
+method java.time.LocalTime.* CAPABILITY_SAFE
+method java.time.LocalDateTime.* CAPABILITY_SAFE
+method java.time.ZonedDateTime.* CAPABILITY_SAFE
+method java.time.Duration.* CAPABILITY_SAFE
+method java.time.Period.* CAPABILITY_SAFE
+method java.time.ZoneId.* CAPABILITY_SAFE
+method java.time.ZoneOffset.* CAPABILITY_SAFE
 
 # java.math - BigInteger and BigDecimal are safe
-SAFE java.math.BigInteger.*
-SAFE java.math.BigDecimal.*
-SAFE java.math.MathContext.*
+method java.math.BigInteger.* CAPABILITY_SAFE
+method java.math.BigDecimal.* CAPABILITY_SAFE
+method java.math.MathContext.* CAPABILITY_SAFE
 
 # java.util.UUID - UUID generation and parsing
-SAFE java.util.UUID.randomUUID
-SAFE java.util.UUID.fromString
-SAFE java.util.UUID.toString
-SAFE java.util.UUID.equals
-SAFE java.util.UUID.hashCode
-SAFE java.util.UUID.compareTo
+method java.util.UUID.randomUUID CAPABILITY_SAFE
+method java.util.UUID.fromString CAPABILITY_SAFE
+method java.util.UUID.toString CAPABILITY_SAFE
+method java.util.UUID.equals CAPABILITY_SAFE
+method java.util.UUID.hashCode CAPABILITY_SAFE
+method java.util.UUID.compareTo CAPABILITY_SAFE
 
 # java.nio - Buffer read operations
-SAFE java.nio.Buffer.position
-SAFE java.nio.Buffer.limit
-SAFE java.nio.Buffer.capacity
-SAFE java.nio.Buffer.remaining
-SAFE java.nio.Buffer.hasRemaining
-SAFE java.nio.ByteBuffer.get
-SAFE java.nio.ByteBuffer.getInt
-SAFE java.nio.ByteBuffer.getLong
-SAFE java.nio.ByteBuffer.getDouble
-SAFE java.nio.ByteBuffer.wrap
-SAFE java.nio.ByteBuffer.allocate
+method java.nio.Buffer.position CAPABILITY_SAFE
+method java.nio.Buffer.limit CAPABILITY_SAFE
+method java.nio.Buffer.capacity CAPABILITY_SAFE
+method java.nio.Buffer.remaining CAPABILITY_SAFE
+method java.nio.Buffer.hasRemaining CAPABILITY_SAFE
+method java.nio.ByteBuffer.get CAPABILITY_SAFE
+method java.nio.ByteBuffer.getInt CAPABILITY_SAFE
+method java.nio.ByteBuffer.getLong CAPABILITY_SAFE
+method java.nio.ByteBuffer.getDouble CAPABILITY_SAFE
+method java.nio.ByteBuffer.wrap CAPABILITY_SAFE
+method java.nio.ByteBuffer.allocate CAPABILITY_SAFE
 
 # Logging frameworks - Logging is generally safe
-SAFE java.util.logging.Logger.info
-SAFE java.util.logging.Logger.warning
-SAFE java.util.logging.Logger.severe
-SAFE java.util.logging.Logger.fine
-SAFE java.util.logging.Logger.finer
-SAFE java.util.logging.Logger.finest
-SAFE java.util.logging.Logger.log
-SAFE java.util.logging.Logger.isLoggable
+method java.util.logging.Logger.info CAPABILITY_SAFE
+method java.util.logging.Logger.warning CAPABILITY_SAFE
+method java.util.logging.Logger.severe CAPABILITY_SAFE
+method java.util.logging.Logger.fine CAPABILITY_SAFE
+method java.util.logging.Logger.finer CAPABILITY_SAFE
+method java.util.logging.Logger.finest CAPABILITY_SAFE
+method java.util.logging.Logger.log CAPABILITY_SAFE
+method java.util.logging.Logger.isLoggable CAPABILITY_SAFE
 
 # Common third-party logging (if used)
-SAFE org.slf4j.Logger.info
-SAFE org.slf4j.Logger.warn
-SAFE org.slf4j.Logger.error
-SAFE org.slf4j.Logger.debug
-SAFE org.slf4j.Logger.trace
-SAFE org.slf4j.Logger.isInfoEnabled
-SAFE org.slf4j.Logger.isDebugEnabled
-SAFE org.slf4j.Logger.isWarnEnabled
-SAFE org.slf4j.Logger.isErrorEnabled
-SAFE org.slf4j.Logger.isTraceEnabled
+method org.slf4j.Logger.info CAPABILITY_SAFE
+method org.slf4j.Logger.warn CAPABILITY_SAFE
+method org.slf4j.Logger.error CAPABILITY_SAFE
+method org.slf4j.Logger.debug CAPABILITY_SAFE
+method org.slf4j.Logger.trace CAPABILITY_SAFE
+method org.slf4j.Logger.isInfoEnabled CAPABILITY_SAFE
+method org.slf4j.Logger.isDebugEnabled CAPABILITY_SAFE
+method org.slf4j.Logger.isWarnEnabled CAPABILITY_SAFE
+method org.slf4j.Logger.isErrorEnabled CAPABILITY_SAFE
+method org.slf4j.Logger.isTraceEnabled CAPABILITY_SAFE
+
+# java.util.Iterator - Read-only iteration
+method java.util.Iterator.hasNext CAPABILITY_SAFE
+method java.util.Iterator.next CAPABILITY_SAFE
+
+# java.lang.Enum - Enum utilities (pure)
+method java.lang.Enum.name CAPABILITY_SAFE
+method java.lang.Enum.ordinal CAPABILITY_SAFE
+method java.lang.Enum.valueOf CAPABILITY_SAFE
+method java.lang.Enum.toString CAPABILITY_SAFE
+method java.lang.Enum.equals CAPABILITY_SAFE
+method java.lang.Enum.hashCode CAPABILITY_SAFE
+method java.lang.Enum.compareTo CAPABILITY_SAFE
+
+# java.util.Locale - Locale metadata
+method java.util.Locale.* CAPABILITY_SAFE
+
+# java.nio.charset.Charset - Charset metadata
+method java.nio.charset.Charset.forName CAPABILITY_SAFE
+method java.nio.charset.Charset.defaultCharset CAPABILITY_SAFE
+method java.nio.charset.Charset.availableCharsets CAPABILITY_SAFE
+method java.nio.charset.Charset.isSupported CAPABILITY_SAFE
+method java.nio.charset.Charset.name CAPABILITY_SAFE
+method java.nio.charset.Charset.aliases CAPABILITY_SAFE
+method java.nio.charset.Charset.displayName CAPABILITY_SAFE
+method java.nio.charset.Charset.contains CAPABILITY_SAFE
+method java.nio.charset.Charset.newEncoder CAPABILITY_SAFE
+method java.nio.charset.Charset.newDecoder CAPABILITY_SAFE
+method java.nio.charset.Charset.encode CAPABILITY_SAFE
+method java.nio.charset.Charset.decode CAPABILITY_SAFE
+
+# java.util.Base64 - Pure encoding/decoding
+method java.util.Base64.getEncoder CAPABILITY_SAFE
+method java.util.Base64.getDecoder CAPABILITY_SAFE
+method java.util.Base64.getMimeEncoder CAPABILITY_SAFE
+method java.util.Base64.getMimeDecoder CAPABILITY_SAFE
+method java.util.Base64.getUrlEncoder CAPABILITY_SAFE
+method java.util.Base64.getUrlDecoder CAPABILITY_SAFE
+method java.util.Base64$Encoder.encode CAPABILITY_SAFE
+method java.util.Base64$Encoder.encodeToString CAPABILITY_SAFE
+method java.util.Base64$Decoder.decode CAPABILITY_SAFE
+
+# java.net.URI - URI parsing (no network, unlike URL)
+method java.net.URI.* CAPABILITY_SAFE
+
+# java.util.StringJoiner - Pure string building
+method java.util.StringJoiner.* CAPABILITY_SAFE
+
+# java.text.MessageFormat - Pure string formatting
+method java.text.MessageFormat.format CAPABILITY_SAFE
+method java.text.MessageFormat.parse CAPABILITY_SAFE
+method java.text.MessageFormat.toPattern CAPABILITY_SAFE
+method java.text.MessageFormat.applyPattern CAPABILITY_SAFE

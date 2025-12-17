@@ -70,6 +70,37 @@ mvn clean package -pl agent -am
 
 The shaded JAR is at `agent/target/jcapslock-agent-1.0-SNAPSHOT.jar`.
 
+## DEFAULT Blocking Mode
+
+Use `DEFAULT` in the blocked list to block all capabilities NOT in the snapshot for a package:
+
+```yaml
+policies:
+  - package: com.example.myapp
+    blocked:
+      - DEFAULT  # blocks all capabilities not in snapshot.json
+```
+
+The agent loads `.capslock/snapshot.json` (relative to policy file) and allows only
+capabilities that exist in the snapshot for that package. Any capability usage not
+in the snapshot is blocked.
+
+## Limitations
+
+> **Proof of Concept**: The enforcement mode is experimental and can be evaded.
+> It should be used as one layer in a defense-in-depth strategy, not as a
+> complete security solution.
+
+Known evasion vectors:
+- **Async/threaded code**: Stack inspection won't show original caller after handoff to thread pool
+- **Reflection**: Dynamically invoked methods bypass static analysis
+- **Native code**: JNI and `sun.misc.Unsafe` can perform any operation
+- **External processes**: Code executed via `Runtime.exec` is not monitored
+- **Class loading tricks**: Custom classloaders can load uninstrumented code
+
+The static analysis also has inherent limitations:
+- Reflection targets cannot be determined statically and lead to overapproximations
+
 ## Capabilities
 
 Capabilities are loaded from `java-interesting.cm` in the core module.

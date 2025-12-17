@@ -19,14 +19,14 @@ import org.objectweb.asm.Type;
 
 /**
  * Static utility for mapping Java methods to capabilities.
- * Loads capability mappings once at startup from the interesting.cm format.
+ * Loads capability mappings once at startup from the .cm format.
  * Format: method <fully_qualified_method> <CAPABILITY>
  *
- * Also loads safe function mappings that block capability inheritance.
- * Format: SAFE <fully_qualified_method>
+ * CAPABILITY_SAFE is special - it marks functions and their callees as safe.
  */
 public final class CapabilityMapper {
     public static final String DEFAULT_RESOURCE = "interesting/java-interesting.cm";
+    public static final String OPENJDK_SEC_MANAGER_RESOURCE = "interesting/openjdk-sec-manager.cm";
     public static final String SAFE_FUNCTIONS_RESOURCE = "interesting/java-safe.cm";
 
     private static final Logger LOGGER = Logger.getLogger(CapabilityMapper.class.getName());
@@ -39,88 +39,39 @@ public final class CapabilityMapper {
         SAFE_METHODS = ConcurrentHashMap.newKeySet();
         SAFE_CLASSES = ConcurrentHashMap.newKeySet();
         loadDefaultMappings();
-        loadSafeFunctions();
     }
-    
+
     private CapabilityMapper() {
         // Prevent instantiation
     }
-    
+
     /**
-     * Load default capability mappings from the classpath resource.
+     * Load default capability mappings from classpath resources.
+     * Loads manually crafted mappings, SecurityManager mappings, and safe function mappings.
      */
     private static void loadDefaultMappings() {
+        // Load manually crafted mappings (required)
         try {
             loadFromResource(DEFAULT_RESOURCE);
         } catch (IOException e) {
             LOGGER.severe("Failed to load default capability mappings: " + e.getMessage());
         }
-    }
 
-    /**
-     * Load safe function mappings from the classpath resource.
-     */
-    private static void loadSafeFunctions() {
+        // Load auto-generated SecurityManager-derived mappings
         try {
-            loadSafeFromResource(SAFE_FUNCTIONS_RESOURCE);
+            loadFromResource(OPENJDK_SEC_MANAGER_RESOURCE);
         } catch (IOException e) {
-            LOGGER.warning("Failed to load safe function mappings: " + e.getMessage());
-            // Not fatal - safe functions are optional
+            LOGGER.fine("OpenJDK SecurityManager mappings not found (optional): " + e.getMessage());
+        }
+
+        // Load safe function mappings
+        try {
+            loadFromResource(SAFE_FUNCTIONS_RESOURCE);
+        } catch (IOException e) {
+            LOGGER.fine("Safe function mappings not found (optional): " + e.getMessage());
         }
     }
 
-    /**
-     * Load safe function mappings from a classpath resource.
-     */
-    public static void loadSafeFromResource(String resourcePath) throws IOException {
-        ClassLoader cl = CapabilityMapper.class.getClassLoader();
-        InputStream is = (cl != null)
-            ? cl.getResourceAsStream(resourcePath)
-            : ClassLoader.getSystemResourceAsStream(resourcePath);
-        if (is == null) {
-            throw new IOException("Resource not found: " + resourcePath);
-        }
-
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(is))) {
-            processSafeLines(reader.lines());
-            LOGGER.info("Loaded safe function mappings from resource: " + resourcePath);
-        }
-    }
-
-    /**
-     * Process lines from the safe functions file.
-     */
-    private static void processSafeLines(Stream<String> lines) {
-        lines.map(String::trim)
-             .filter(line -> !line.isEmpty() && !line.startsWith("#"))
-             .forEach(CapabilityMapper::parseSafeLine);
-    }
-
-    /**
-     * Parse a single line from the safe functions file.
-     * Format: SAFE <fully.qualified.ClassName>.<methodName>
-     * Use * as wildcard for all methods in a class.
-     */
-    private static void parseSafeLine(String line) {
-        String[] parts = line.split("\\s+");
-        if (parts.length != 2 || !parts[0].equals("SAFE")) {
-            LOGGER.warning("Invalid safe function line format: " + line);
-            return;
-        }
-
-        String methodSignature = parts[1];
-
-        // Check for wildcard (class.*)
-        if (methodSignature.endsWith(".*")) {
-            String className = methodSignature.substring(0, methodSignature.length() - 2);
-            SAFE_CLASSES.add(className);
-            LOGGER.fine("Added safe class: " + className);
-        } else {
-            SAFE_METHODS.add(methodSignature);
-            LOGGER.fine("Added safe method: " + methodSignature);
-        }
-    }
-    
     /**
      * Load additional capability mappings from a file.
      * Can be called to supplement the default mappings.
@@ -168,10 +119,24 @@ public final class CapabilityMapper {
             LOGGER.warning("Invalid line format: " + line);
             return;
         }
-        
+
         String methodSignature = parts[1];
         String capabilityName = parts[2];
-        
+
+        // Handle manually-crafted CAPABILITY_SAFE specially
+        // it goes into SAFE_METHODS/SAFE_CLASSES
+        if ("CAPABILITY_SAFE".equals(capabilityName)) {
+            if (methodSignature.endsWith(".*")) {
+                String className = methodSignature.substring(0, methodSignature.length() - 2);
+                SAFE_CLASSES.add(className);
+                LOGGER.fine("Added safe class: " + className);
+            } else {
+                SAFE_METHODS.add(methodSignature);
+                LOGGER.fine("Added safe method: " + methodSignature);
+            }
+            return;
+        }
+
         try {
             Capability capability = Capability.valueOf(capabilityName);
             METHOD_CAPABILITIES.computeIfAbsent(methodSignature, k -> ConcurrentHashMap.newKeySet())
@@ -221,7 +186,7 @@ public final class CapabilityMapper {
 
     /**
      * Check if a method is marked as SAFE.
-     * Safe methods block capability inheritance from their callees.
+     * Safe methods assumes also safe callees.
      *
      * @param className Fully qualified class name (e.g., "java.lang.String")
      * @param methodName Method name (e.g., "length")
@@ -274,7 +239,6 @@ public final class CapabilityMapper {
         SAFE_METHODS.clear();
         SAFE_CLASSES.clear();
         loadDefaultMappings();
-        loadSafeFunctions();
     }
 
     /**

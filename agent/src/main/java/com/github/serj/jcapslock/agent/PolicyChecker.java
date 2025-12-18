@@ -45,7 +45,9 @@ public class PolicyChecker {
 
     private static void doCheck(String capability) {
         String blocked = System.getProperty(PROP_PREFIX + capability);
-        String[] blockedPackages = (blocked != null) ? blocked.split(",") : null;
+        String[] blockedPackages = (blocked != null)
+            ? java.util.Arrays.stream(blocked.split(",")).map(String::trim).toArray(String[]::new)
+            : null;
 
         List<StackTraceElement> appFrames = collectAppFrames();
         if (appFrames.isEmpty()) {
@@ -94,7 +96,7 @@ public class PolicyChecker {
         for (StackTraceElement frame : frames) {
             String className = frame.getClassName();
             for (String pkg : blockedPackages) {
-                if (className.startsWith(pkg)) {
+                if (className.equals(pkg) || className.startsWith(pkg + ".")) {
                     return className;
                 }
             }

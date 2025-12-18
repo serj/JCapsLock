@@ -112,6 +112,8 @@ public final class CapabilityMapper {
     
     /**
      * Parse a single line from the capability mapping file.
+     * Format: method <fully_qualified_method> <CAPABILITY>
+     * CAPABILITY_SAFE is handled specially - adds to SAFE_METHODS/SAFE_CLASSES.
      */
     private static void parseLine(String line) {
         String[] parts = line.split("\\s+");

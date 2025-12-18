@@ -11,6 +11,15 @@
 
     <name>JCapsLock Parent</name>
     <description>Java capability analysis tool for Maven dependencies</description>
+    <url>https://github.com/serj/jcapslock</url>
+
+    <licenses>
+        <license>
+            <name>Apache License 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
 
     <modules>
         <module>core</module>

@@ -180,7 +180,11 @@ public class OptionalDependencyResolver {
      */
     private File downloadJarDirectly(OptionalDependency optDep) {
         String relativePath = JavaUtils.getArtifactPath(optDep.groupId(), optDep.artifactId(), optDep.version(), "jar");
-        Path localPath = Path.of(localRepositoryPath, relativePath);
+        Path localPath = Path.of(localRepositoryPath, relativePath).normalize();
+        if (!localPath.startsWith(Path.of(localRepositoryPath))) {
+            log.warn("Skipping suspicious artifact path: " + relativePath);
+            return null;
+        }
 
         if (Files.exists(localPath)) {
             log.debug("Found in local repository: " + localPath);
@@ -257,7 +261,10 @@ public class OptionalDependencyResolver {
      */
     private List<OptionalDependency> fetchFromLocalPom(Artifact artifact) {
         Path pomPath = Path.of(localRepositoryPath,
-            JavaUtils.getArtifactPath(artifact.getGroupId(), artifact.getArtifactId(), artifact.getVersion(), "pom"));
+            JavaUtils.getArtifactPath(artifact.getGroupId(), artifact.getArtifactId(), artifact.getVersion(), "pom")).normalize();
+        if (!pomPath.startsWith(Path.of(localRepositoryPath))) {
+            return Collections.emptyList();
+        }
 
         if (Files.exists(pomPath)) {
             try {

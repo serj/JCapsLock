@@ -6,6 +6,7 @@ import com.google.protobuf.util.JsonFormat;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.Path;
 
 /**
  * Manages reading and writing capability snapshots.
@@ -79,16 +80,14 @@ public class SnapshotManager {
      * @throws IOException if writing fails
      */
     public void writeSnapshotToFile(File snapshotFile, CapabilityInfoList snapshot) throws IOException {
-        // Create parent directory if needed
-        File parentDir = snapshotFile.getParentFile();
-        if (parentDir != null && !parentDir.exists()) {
-            if (!parentDir.mkdirs()) {
-                throw new IOException("Failed to create directory: " + parentDir);
-            }
+        Path path = snapshotFile.toPath();
+        Path parentDir = path.getParent();
+        if (parentDir != null) {
+            Files.createDirectories(parentDir);
         }
 
         String json = jsonPrinter.print(snapshot);
-        Files.writeString(snapshotFile.toPath(), json);
+        Files.writeString(path, json);
     }
 
     /**

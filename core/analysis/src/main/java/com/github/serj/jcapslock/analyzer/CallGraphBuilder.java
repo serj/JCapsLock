@@ -188,7 +188,7 @@ public class CallGraphBuilder {
 
             // Create SootGraphBuilder for SootUp-aware graph construction
             SootGraphBuilder sootBuilder = new SootGraphBuilder();
-            GraphProtoBuilder graphBuilder = sootBuilder.getBuilder();
+            GraphProtoBuilder graphBuilder = sootBuilder.builder();
             Map<MethodSignature, Integer> methodToFunctionId = new HashMap<>();
 
             // Create implicit capability detector

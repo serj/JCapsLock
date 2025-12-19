@@ -3,33 +3,30 @@ package com.github.serj.jcapslock.analyzer;
 import capslock.proto.CapabilityOuterClass.Capability;
 import capslock.proto.GraphOuterClass.Graph;
 import sootup.core.model.SootMethod;
+import sootup.core.signatures.PackageName;
 import sootup.core.types.ClassType;
 
 /**
  * Extension of GraphProtoBuilder that adds SootUp-specific methods.
  * Wraps GraphProtoBuilder for use in static analysis with SootUp.
  */
-public class SootGraphBuilder {
-
-    private final GraphProtoBuilder builder;
+public record SootGraphBuilder(GraphProtoBuilder builder) {
 
     public SootGraphBuilder() {
-        this.builder = new GraphProtoBuilder();
-    }
-
-    public SootGraphBuilder(GraphProtoBuilder builder) {
-        this.builder = builder;
+        this(new GraphProtoBuilder());
     }
 
     /**
      * Get the underlying GraphProtoBuilder.
      */
-    public GraphProtoBuilder getBuilder() {
+    @Override
+    public GraphProtoBuilder builder() {
         return builder;
     }
 
     /**
      * Add a function from a SootUp SootMethod.
+     *
      * @param method The SootMethod to add
      * @return The index of the added function
      */
@@ -49,7 +46,7 @@ public class SootGraphBuilder {
      */
     public int addRootFunction(SootMethod method) {
         ClassType classType = method.getDeclaringClassType();
-        sootup.core.signatures.PackageName pkg = classType.getPackageName();
+        PackageName pkg = classType.getPackageName();
         String packageName = pkg != null ? pkg.getName() : "";
         builder.markPackageAsRoot(packageName);
         return addFunction(method);
@@ -88,7 +85,7 @@ public class SootGraphBuilder {
         return builder.getFunctionIndex(fullyQualifiedName);
     }
 
-    public capslock.proto.GraphOuterClass.Graph build() {
+    public Graph build() {
         return builder.build();
     }
 

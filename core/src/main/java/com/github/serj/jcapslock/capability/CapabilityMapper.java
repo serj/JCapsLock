@@ -9,7 +9,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Collections;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -241,21 +240,5 @@ public final class CapabilityMapper {
         SAFE_METHODS.clear();
         SAFE_CLASSES.clear();
         loadDefaultMappings();
-    }
-
-    /**
-     * Get all safe methods.
-     * Returns an immutable view.
-     */
-    public static Set<String> getSafeMethods() {
-        return Collections.unmodifiableSet(new HashSet<>(SAFE_METHODS));
-    }
-
-    /**
-     * Get all safe classes (classes where all methods are safe).
-     * Returns an immutable view.
-     */
-    public static Set<String> getSafeClasses() {
-        return Collections.unmodifiableSet(new HashSet<>(SAFE_CLASSES));
     }
 }

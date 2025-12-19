@@ -7,13 +7,10 @@ import org.apache.commons.compress.archivers.tar.TarArchiveEntry;
 import org.apache.commons.compress.archivers.tar.TarArchiveOutputStream;
 import org.apache.commons.compress.archivers.zip.ZipArchiveEntry;
 import org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream;
-import org.apache.commons.compress.compressors.gzip.GzipCompressorInputStream;
 import org.apache.commons.compress.compressors.gzip.GzipCompressorOutputStream;
-import org.apache.commons.compress.utils.IOUtils;
 import org.apache.commons.compress.compressors.zstandard.ZstdUtils;
 import org.apache.commons.compress.compressors.zstandard.ZstdCompressorOutputStream;
 import org.apache.commons.compress.compressors.brotli.BrotliUtils;
-import org.apache.commons.compress.archivers.zip.ExtraFieldUtils;
 
 import java.io.*;
 import java.nio.file.Files;
@@ -32,22 +29,16 @@ public class CompressExample {
      */
     public void createZipArchive(Path sourceDir, Path outputFile) throws IOException {
         try (ZipArchiveOutputStream zipOut = new ZipArchiveOutputStream(
-                Files.newOutputStream(outputFile))) {
+                Files.newOutputStream(outputFile));
+             var paths = Files.walk(sourceDir)) {
 
-            Files.walk(sourceDir)
-                .filter(Files::isRegularFile)
-                .forEach(path -> {
-                    try {
-                        ZipArchiveEntry entry = new ZipArchiveEntry(
-                            sourceDir.relativize(path).toString());
-                        entry.setSize(Files.size(path));
-                        zipOut.putArchiveEntry(entry);
-                        Files.copy(path, zipOut);
-                        zipOut.closeArchiveEntry();
-                    } catch (IOException e) {
-                        System.err.println("Error adding file to zip: " + e.getMessage());
-                    }
-                });
+            for (Path path : paths.filter(Files::isRegularFile).toList()) {
+                ZipArchiveEntry entry = new ZipArchiveEntry(sourceDir.relativize(path).toString());
+                entry.setSize(Files.size(path));
+                zipOut.putArchiveEntry(entry);
+                Files.copy(path, zipOut);
+                zipOut.closeArchiveEntry();
+            }
         }
     }
 
@@ -68,13 +59,17 @@ public class CompressExample {
                     continue;
                 }
 
-                Path outputPath = destDir.resolve(entry.getName());
+                // in case of refactoring we want to avid path traversals
+                Path outputPath = destDir.resolve(entry.getName()).normalize();
+                if (!outputPath.startsWith(destDir)) {
+                    throw new IOException("Archive entry is outside of the target directory: " + entry.getName());
+                }
                 if (entry.isDirectory()) {
                     Files.createDirectories(outputPath);
                 } else {
                     Files.createDirectories(outputPath.getParent());
                     try (OutputStream out = Files.newOutputStream(outputPath)) {
-                        IOUtils.copy(archiveIn, out);
+                        archiveIn.transferTo(out);
                     }
                 }
             }
@@ -90,7 +85,7 @@ public class CompressExample {
              OutputStream out = Files.newOutputStream(outputFile);
              GzipCompressorOutputStream gzipOut = new GzipCompressorOutputStream(out)) {
 
-            IOUtils.copy(in, gzipOut);
+            in.transferTo(gzipOut);
         }
     }
 
@@ -100,23 +95,18 @@ public class CompressExample {
      */
     public void createTarArchive(Path sourceDir, Path outputFile) throws IOException {
         try (TarArchiveOutputStream tarOut = new TarArchiveOutputStream(
-                Files.newOutputStream(outputFile))) {
+                Files.newOutputStream(outputFile));
+             var paths = Files.walk(sourceDir)) {
             tarOut.setLongFileMode(TarArchiveOutputStream.LONGFILE_POSIX);
 
-            Files.walk(sourceDir)
-                .filter(Files::isRegularFile)
-                .forEach(path -> {
-                    try {
-                        TarArchiveEntry entry = new TarArchiveEntry(
-                            path.toFile(),
-                            sourceDir.relativize(path).toString());
-                        tarOut.putArchiveEntry(entry);
-                        Files.copy(path, tarOut);
-                        tarOut.closeArchiveEntry();
-                    } catch (IOException e) {
-                        System.err.println("Error adding file to tar: " + e.getMessage());
-                    }
-                });
+            for (Path path : paths.filter(Files::isRegularFile).toList()) {
+                TarArchiveEntry entry = new TarArchiveEntry(
+                    path.toFile(),
+                    sourceDir.relativize(path).toString());
+                tarOut.putArchiveEntry(entry);
+                Files.copy(path, tarOut);
+                tarOut.closeArchiveEntry();
+            }
         }
     }
 
@@ -134,15 +124,6 @@ public class CompressExample {
 
         System.out.println("  Zstandard (zstd) support: " + zstdAvailable);
         System.out.println("  Brotli support: " + brotliAvailable);
-
-        // ExtraFieldUtils also uses reflection for registering handlers
-        // This also triggers CAPABILITY_REFLECT
-        try {
-            // Register a custom extra field (uses reflection internally)
-            ExtraFieldUtils.register(ZipArchiveEntry.class);
-        } catch (Exception e) {
-            // Expected - just demonstrating the reflection usage
-        }
     }
 
     /**

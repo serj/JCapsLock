@@ -18,10 +18,13 @@ import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 
 import com.github.serj.jcapslock.util.JavaUtils;
+import org.xml.sax.SAXException;
 
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
 import java.io.File;
+import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -306,20 +309,29 @@ public class OptionalDependencyResolver {
     }
 
     /**
+     * Creates a secure DocumentBuilder with XXE protections enabled.
+     * Screw XML and all those design patterns below
+     */
+    @SuppressWarnings("HttpUrlsUsage") // These are XML feature URIs, not network URLs
+    private static Document createSecureDocument(InputStream is) throws ParserConfigurationException, IOException, SAXException {
+        DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+        factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+        factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
+        factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
+        factory.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
+        factory.setXIncludeAware(false);
+        factory.setExpandEntityReferences(false);
+        factory.setNamespaceAware(true);
+        DocumentBuilder builder = factory.newDocumentBuilder();
+        return builder.parse(is);
+    }
+
+    /**
      * Parse POM to extract optional dependencies.
      */
     private List<OptionalDependency> parsePom(InputStream is) {
         try {
-            DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
-            factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
-            factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
-            factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
-            factory.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
-            factory.setXIncludeAware(false);
-            factory.setExpandEntityReferences(false);
-            factory.setNamespaceAware(true);
-            DocumentBuilder builder = factory.newDocumentBuilder();
-            Document doc = builder.parse(is);
+            Document doc = createSecureDocument(is);
 
             List<OptionalDependency> result = new ArrayList<>();
             NodeList dependencies = doc.getElementsByTagName("dependency");

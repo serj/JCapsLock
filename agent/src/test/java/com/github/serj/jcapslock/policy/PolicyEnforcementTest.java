@@ -1,6 +1,7 @@
-package com.github.serj.jcapslock.agent;
+package com.github.serj.jcapslock.policy;
 
 import capslock.proto.CapabilityOuterClass.Capability;
+import com.github.serj.jcapslock.agent.PolicyChecker;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -9,6 +10,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Tests for PolicyChecker enforcement.
+ * This test is outside the agent package so it's not excluded from capability checks.
  */
 class PolicyEnforcementTest {
 

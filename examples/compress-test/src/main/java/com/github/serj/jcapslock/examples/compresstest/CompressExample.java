@@ -1,4 +1,4 @@
-package com.example;
+package com.github.serj.jcapslock.examples.compresstest;
 
 import org.apache.commons.compress.archivers.ArchiveEntry;
 import org.apache.commons.compress.archivers.ArchiveInputStream;

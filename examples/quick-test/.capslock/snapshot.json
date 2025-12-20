@@ -242,19 +242,6 @@
     }]
   }, {
     "package_name": "com.github.serj.jcapslock.examples.quicktest",
-    "capability": "CAPABILITY_ARBITRARY_EXECUTION",
-    "dep_path": "com.github.serj.jcapslock.examples.quicktest.SimpleApp.useReflection java.lang.Class.forName",
-    "package_dir": "com.github.serj.jcapslock.examples.quicktest",
-    "capability_type": "CAPABILITY_TYPE_DIRECT",
-    "path": [{
-      "name": "com.github.serj.jcapslock.examples.quicktest.SimpleApp.useReflection",
-      "package": "com.github.serj.jcapslock.examples.quicktest"
-    }, {
-      "name": "java.lang.Class.forName",
-      "package": "java.lang"
-    }]
-  }, {
-    "package_name": "com.github.serj.jcapslock.examples.quicktest",
     "capability": "CAPABILITY_REFLECT",
     "dep_path": "com.github.serj.jcapslock.examples.quicktest.SimpleApp.useReflection",
     "package_dir": "com.github.serj.jcapslock.examples.quicktest",

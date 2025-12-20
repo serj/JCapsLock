@@ -153,25 +153,22 @@ public class CapabilityDiffer {
             }
         }
 
-        if (!diff.addedCapabilities().isEmpty()) {
-            sb.append("\nNew capabilities:\n");
-            for (Map.Entry<String, Set<Capability>> entry : diff.addedCapabilities().entrySet()) {
-                String pkg = entry.getKey();
-                for (Capability cap : entry.getValue()) {
-                    sb.append("  + ").append(cap.name())
-                      .append(" in ").append(pkg).append("\n");
-                }
+        // Use same wording as Go CapsLock (compare.go)
+        for (Map.Entry<String, Set<Capability>> entry : diff.addedCapabilities().entrySet()) {
+            String pkg = entry.getKey();
+            for (Capability cap : entry.getValue()) {
+                sb.append("Package ").append(pkg)
+                  .append(" has new capability ").append(cap.name())
+                  .append(" compared to the baseline.\n");
             }
         }
 
-        if (!diff.removedCapabilities().isEmpty()) {
-            sb.append("\nRemoved capabilities:\n");
-            for (Map.Entry<String, Set<Capability>> entry : diff.removedCapabilities().entrySet()) {
-                String pkg = entry.getKey();
-                for (Capability cap : entry.getValue()) {
-                    sb.append("  - ").append(cap.name())
-                      .append(" in ").append(pkg).append("\n");
-                }
+        for (Map.Entry<String, Set<Capability>> entry : diff.removedCapabilities().entrySet()) {
+            String pkg = entry.getKey();
+            for (Capability cap : entry.getValue()) {
+                sb.append("Package ").append(pkg)
+                  .append(" no longer has capability ").append(cap.name())
+                  .append(" which was in the baseline.\n");
             }
         }
 

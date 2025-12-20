@@ -26,4 +26,4 @@ jobs:
         cache: maven
 
     - name: Build and Test
-      run: mvn verify --batch-mode
+      run: mvn clean test verify --batch-mode

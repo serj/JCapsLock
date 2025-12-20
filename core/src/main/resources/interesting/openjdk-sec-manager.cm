@@ -302,19 +302,16 @@ method java.awt.Desktop.print CAPABILITY_EXEC
 
 # ===== CAPABILITY_ARBITRARY_EXECUTION =====
 # From: java.lang.ClassLoader (checkCreateClassLoader)
+# Note: Only methods that load/define new code are ARBITRARY_EXECUTION.
+# Accessors (getParent, get*ClassLoader) and Class.forName are REFLECT,
+# similar to Go CapsLock treating reflect.Value.Call as REFLECT, not ARBITRARY.
 method java.lang.ClassLoader.<init> CAPABILITY_ARBITRARY_EXECUTION
 method java.lang.ClassLoader.defineClass CAPABILITY_ARBITRARY_EXECUTION
-method java.lang.ClassLoader.getParent CAPABILITY_ARBITRARY_EXECUTION
-method java.lang.ClassLoader.getPlatformClassLoader CAPABILITY_ARBITRARY_EXECUTION
-method java.lang.ClassLoader.getSystemClassLoader CAPABILITY_ARBITRARY_EXECUTION
 
 # From: java.net.URLClassLoader
 method java.net.URLClassLoader.<init> CAPABILITY_ARBITRARY_EXECUTION
 method java.net.URLClassLoader.newInstance CAPABILITY_ARBITRARY_EXECUTION
 method java.net.URLClassLoader.addURL CAPABILITY_ARBITRARY_EXECUTION
-
-# From: java.lang.Class.forName (with custom classloader)
-method java.lang.Class.forName CAPABILITY_ARBITRARY_EXECUTION
 
 # From: java.lang.invoke.MethodHandles.Lookup (RuntimePermission defineClass)
 method java.lang.invoke.MethodHandles$Lookup.defineClass CAPABILITY_ARBITRARY_EXECUTION
@@ -398,6 +395,12 @@ method java.lang.Class.getNestMembers CAPABILITY_REFLECT
 method java.lang.Class.newInstance CAPABILITY_REFLECT
 method java.lang.Class.getClassLoader CAPABILITY_REFLECT
 method java.lang.Class.forName CAPABILITY_REFLECT
+
+# From: java.lang.ClassLoader (accessors only - not code loading)
+# Similar to Go's reflect.Value.Call - works with existing classpath, not arbitrary code
+method java.lang.ClassLoader.getParent CAPABILITY_REFLECT
+method java.lang.ClassLoader.getPlatformClassLoader CAPABILITY_REFLECT
+method java.lang.ClassLoader.getSystemClassLoader CAPABILITY_REFLECT
 
 # From: java.lang.reflect.AccessibleObject (checkPermission ReflectPermission)
 method java.lang.reflect.AccessibleObject.setAccessible CAPABILITY_REFLECT

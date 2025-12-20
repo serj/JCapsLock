@@ -135,7 +135,7 @@ class CapabilityDifferTest {
         String formatted = differ.formatDiff(diff);
 
         assertNotNull(formatted);
-        assertTrue(formatted.contains("New capabilities"));
+        assertTrue(formatted.contains("has new capability"));
         assertTrue(formatted.contains("CAPABILITY_NETWORK"));
         assertTrue(formatted.contains("com.example:lib:1.0"));
     }

@@ -78,7 +78,7 @@ The `CompressExample.java` demonstrates various compression operations:
 
 Run the example:
 ```bash
-mvn compile exec:java -Dexec.mainClass="com.example.CompressExample" -Dexec.args="list myarchive.zip"
+mvn compile exec:java -Dexec.mainClass="com.github.serj.jcapslock.examples.compresstest.CompressExample" -Dexec.args="list myarchive.zip"
 ```
 
 ## Understanding the Output

@@ -16,10 +16,8 @@ public class PolicyChecker {
     /**
      * Reentrancy guard to prevent infinite recursion when instrumented methods
      * (like System.getProperty, Thread.getStackTrace) are called from within check().
-     * NOTE: Cannot use ThreadLocal.withInitial(() -> false) because lambda creation
-     * triggers instrumented methods before IN_CHECK is initialized.
      */
-    private static final ThreadLocal<Boolean> IN_CHECK = new ThreadLocal<Boolean>() {
+    private static final ThreadLocal<Boolean> IN_CHECK = new ThreadLocal<>() {
         @Override
         protected Boolean initialValue() {
             return Boolean.FALSE;
@@ -68,15 +66,16 @@ public class PolicyChecker {
         }
     }
 
-    private static final String POLICY_CHECKER_CLASS = PolicyChecker.class.getName();
+    /** Prefix for excluding all agent package classes from capability checks */
+    private static final String AGENT_PACKAGE_PREFIX = PolicyChecker.class.getPackageName() + ".";
 
     private static List<StackTraceElement> collectAppFrames() {
         StackTraceElement[] stack = Thread.currentThread().getStackTrace();
         List<StackTraceElement> appFrames = new ArrayList<>();
         for (int i = 2; i < stack.length; i++) {
             String className = stack[i].getClassName();
-            // Filter out JDK packages and PolicyChecker itself (to avoid self-reference in logs)
-            if (!JavaUtils.isJdkPackage(className) && !className.equals(POLICY_CHECKER_CLASS)) {
+            // Filter out JDK packages and agent classes (to avoid self-reference and recursion)
+            if (!JavaUtils.isJdkPackage(className) && !className.startsWith(AGENT_PACKAGE_PREFIX)) {
                 appFrames.add(stack[i]);
             }
         }
